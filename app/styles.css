@@ -2272,3 +2272,14 @@ input.tm-num { display: block; }
 .hs-google-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 0 auto 10px; max-width: 760px; text-align: left; font-size: clamp(16px, 2.6vh, 22px); color: #f3e6c2; }
 .hs-google-opts b { color: #ffd23f; margin-right: 6px; }
 @media (max-width: 760px) { .hs-google-opts { grid-template-columns: 1fr; font-size: 15px; } .hs-life { width: 50px; } }
+
+/* Gratitude Jar — the cat that fetches slips */
+.gj-left { position: relative; }
+.gj-crane { position: absolute; top: 0; z-index: 30; width: 0; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.gj-crane::before { content: ''; position: absolute; bottom: 100%; left: -1.5px; width: 3px; height: 120vh; background: linear-gradient(#d9c7a0, #b9a37a); border-radius: 2px; }
+.gj-crane-cat { font-size: clamp(64px, 12vh, 104px); line-height: 1; transform: rotate(-90deg); margin: -0.05em 0; animation: gjSway 1.1s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0,0,0,.4)); }
+@keyframes gjSway { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+.gj-crane-slip { width: clamp(30px, 5vh, 44px); height: clamp(16px, 2.6vh, 22px); border-radius: 3px; background: var(--c); margin-top: -0.6em; transform: rotate(8deg) scale(0); transition: transform .25s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.gj-crane.grab .gj-crane-slip { transform: rotate(8deg) scale(1); }
+.gj-lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+.gj-jar.open .gj-lid { transform: translate(-6px, -22px) rotate(-12deg); }

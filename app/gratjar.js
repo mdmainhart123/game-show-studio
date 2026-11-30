@@ -41,7 +41,7 @@ App.screens.gratjar = (el) => {
     phase = 'idle';
     $('#gjSlip', el).className = 'gj-slip idle';
     $('#gjSlip', el).innerHTML = `<div class="gj-big">🫙 ${filled.length ? 'Pull another slip!' : 'Pull a slip!'}</div>
-      <div class="gj-sub">Finish the sentence out loud, then add it to the jar.</div>`;
+      <div class="gj-sub">Finish the sentence out loud, then press Done to add it to the jar.</div>`;
     acts(`<button class="btn xl pink" id="gjPull">🫙 Pull a slip <kbd>Space</kbd></button>
       ${filled.length ? `<button class="btn lg ghost" id="gjDone">🎉 Look at our jar!</button>` : ''}
       <div class="gf-files gj-print" id="gjPrint"><button class="btn ghost sm gf-toggle">🖨 Print ▾</button>
@@ -51,13 +51,44 @@ App.screens.gratjar = (el) => {
     $('.gf-toggle', bar).onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
     $$('.gf-item', menu).forEach(b => b.onclick = () => { menu.hidden = true; gjPrint(b.dataset.p); });
   }
+  // 🐈 the jar cat: lowered in from above the screen (meowing twice), grabs a slip in its mouth,
+  // then gets pulled back up and out of sight — and the slip it fetched unfolds.
+  function catFetch(done) {
+    const left = $('.gj-left', el), jar = $('.gj-jar', el);
+    if (!left || !jar || !Element.prototype.animate) return done();
+    const L = left.getBoundingClientRect(), J = jar.getBoundingClientRect();
+    const crane = document.createElement('div'); crane.className = 'gj-crane';
+    crane.innerHTML = `<div class="gj-crane-cat">🐈</div><div class="gj-crane-slip" style="--c:${COLORS[filled.length % COLORS.length]}"></div>`;
+    left.appendChild(crane); jar.classList.add('open');   // pop the lid off for the cat
+    const ch = crane.getBoundingClientRect().height;
+    crane.style.left = (J.left - L.left + J.width / 2) + 'px';
+    const off = -(L.top + ch + 40);                       // fully above the top of the screen
+    const inside = (J.top - L.top) + J.height * 0.84 - ch;   // mouth reaches down to the slips
+    if (typeof tmMeow === 'function') { tmMeow(0.05); tmMeow(0.8); }
+    const down = crane.animate([{ transform: `translateY(${off}px)` }, { transform: `translateY(${inside}px)` }], { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+    down.onfinish = () => {
+      crane.classList.add('grab'); Sfx.click();
+      setTimeout(() => {
+        const up = crane.animate([{ transform: `translateY(${inside}px)` }, { transform: `translateY(${inside + 10}px)`, offset: .12 }, { transform: `translateY(${off}px)` }], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
+        up.onfinish = () => { crane.remove(); jar.classList.remove('open'); done(); };
+      }, 550);
+    };
+  }
   function pull() {
+    if (phase === 'fetch') return;
+    phase = 'fetch';
+    $$('#gjActs button', el).forEach(b => b.disabled = true);
+    $('#gjSlip', el).className = 'gj-slip idle';
+    $('#gjSlip', el).innerHTML = `<div class="gj-big">🐈 Fetching a slip…</div>`;
+    catFetch(showSlip);
+  }
+  function showSlip() {
     if (di >= deck.length) { deck = shuffle(S.slice()); di = 0; }
     slip = deck[di++]; phase = 'slip'; Sfx.click();
     const sl = $('#gjSlip', el);
     sl.className = 'gj-slip open'; void sl.offsetWidth;
     sl.innerHTML = `<div class="gj-paper" style="--c:${COLORS[filled.length % COLORS.length]}"><small>I’m grateful for…</small><div>${esc(slip)}</div></div>`;
-    acts(`<button class="btn xl green" id="gjAdd">💛 We shared — add it to the jar! <kbd>Space</kbd></button>
+    acts(`<button class="btn xl green" id="gjAdd">✅ Done <kbd>Space</kbd></button>
       <button class="btn lg ghost" id="gjSwap">🔁 Different slip</button>`, { gjAdd: add, gjSwap: pull });
   }
   function add() {
