@@ -2226,18 +2226,18 @@ body.theme-recovery .act-card.tmr { background: linear-gradient(145deg, #9cc9e8,
 .tm-acts { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 .tm-presets { display: flex; gap: 8px; }
 .tm-presets[hidden] { display: none; }
-.tm-track { position: relative; width: min(1500px, 94vw); height: clamp(70px, 13vh, 120px); margin-top: auto; margin-bottom: clamp(6px, 2vh, 20px); }
+.tm-track { position: relative; width: min(1500px, 94vw); height: clamp(90px, 16vh, 150px); margin-top: auto; margin-bottom: clamp(6px, 2vh, 20px); }
 .tm-lane { position: absolute; left: 0; right: 0; bottom: 12px; height: 16px; border-radius: 99px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 26px, transparent 26px 44px), rgba(0,0,0,.3); }
 .tm-start { position: absolute; left: 4px; bottom: -10px; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--muted); }
 .tm-finish { position: absolute; right: 0; bottom: 0; width: 28px; height: calc(100% - 4px); border-radius: 4px; background: conic-gradient(#fff 25%, #111 0 50%, #fff 0 75%, #111 0) 0 0 / 14px 14px; box-shadow: 0 0 0 3px rgba(255,255,255,.3); }
-.tm-runner { --p: 0; position: absolute; bottom: 18px; left: calc(var(--p) * (100% - 28px - 1.3em)); font-size: clamp(44px, 8vh, 76px); line-height: 1; background: none; border: 0; padding: 0; cursor: pointer; transform: scaleX(-1); transition: left .25s linear; }
+.tm-runner { --p: 0; position: absolute; bottom: 18px; left: calc(var(--p) * (100% - 28px - 1.3em)); font-size: clamp(62px, 12vh, 110px); line-height: 1; background: none; border: 0; padding: 0; cursor: pointer; transform: scaleX(-1); transition: left .25s linear; }
 .tm-runner[data-r="🚀"] { transform: rotate(45deg); }
 .tm-runner.moving { animation: tmBob .45s ease-in-out infinite; }
 .tm-runner[data-r="🚀"].moving { animation: none; }
 @keyframes tmBob { 50% { translate: 0 -8px; } }
 body.theme-classic .tm-clock { border-radius: 14px; }
 @media (max-width: 760px) { .tm-num { font-size: 21vw; } .tm-colon { font-size: 16vw; } .tm-clock { padding: 10px 12px; } .tm-presets { flex-wrap: wrap; justify-content: center; } }
-@media (max-height: 500px) { .tm-num { font-size: 26vh; } .tm-track { height: 60px; } }
+@media (max-height: 500px) { .tm-num { font-size: 26vh; } .tm-track { height: 70px; } .tm-runner { font-size: 50px; } }
 
 .act-card small { white-space: nowrap; }
 .home-acts { flex-wrap: wrap; }

@@ -2,10 +2,11 @@
 // travels along a track to the finish line over the length of the timer.
 // The timer keeps running if you leave the screen and come back.
 const BigTimer = { total: 0, left: 0, endAt: 0, running: false, done: false, h: 0, m: 10 };
-const TM_RUNNERS = ['🏃', '🐢', '🐎', '🚗', '🚀', '🐌', '🦆', '🚂'];
+const TM_RUNNERS = ['🐈', '🏃', '🐢', '🐎', '🚗', '🚀', '🐌', '🦆', '🚂'];
 
 App.screens.timer = (el) => {
   const T = BigTimer, s = App.data.settings;
+  if (!s.tmCat) { s.tmCat = 1; s.tmRunner = '🐈'; }  // the cat is the default runner
   let runner = TM_RUNNERS.includes(s.tmRunner) ? s.tmRunner : TM_RUNNERS[0];
   if (!T.total) { T.h = s.tmH ?? 0; T.m = s.tmM ?? 10; }
   App.gameBar({ title: '⏱ Timer' });
