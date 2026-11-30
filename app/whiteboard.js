@@ -73,12 +73,13 @@ App.screens.whiteboard = (el) => {
   };
   const paintPage = (ctx, W, H, page) => { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); page.forEach(st => line(ctx, W, H, st, 0)); };
   function redraw() { paintPage(g, cv.width, cv.height, strokes()); pager(); }
+  const pgEl = $('#wbPg', el), prevB = $('#wbPrev', el), nextB = $('#wbNext', el), delB = $('#wbDelPage', el);
   function pager() {
     const n = WB.pages.length;
-    $('#wbPg', el).textContent = `Page ${WB.at + 1} of ${n}`;
-    $('#wbPrev', el).disabled = WB.at === 0;
-    $('#wbNext', el).disabled = WB.at >= n - 1;
-    $('#wbDelPage', el).disabled = n === 1 && !strokes().length;
+    pgEl.textContent = `Page ${WB.at + 1} of ${n}`;
+    prevB.disabled = WB.at === 0;
+    nextB.disabled = WB.at >= n - 1;
+    delB.disabled = n === 1 && !strokes().length;
   }
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
   let cur = null;
@@ -162,8 +163,20 @@ App.screens.whiteboard = (el) => {
     else if ((e.ctrlKey || e.metaKey) && /^z$/i.test(e.key)) { e.preventDefault(); strokes().pop(); redraw(); }
   };
   document.addEventListener('keydown', onKey);
+  // In full screen, the page arrows, ＋ New page and ✅ Finished move up into the top bar
+  // (more room to write); Options stays on the board.
+  const tr = $('.wb-tr', el), trHome = tr.parentElement;
+  const isFull = () => !!document.fullscreenElement || (Math.abs(window.innerHeight - screen.height) < 3 && Math.abs(window.innerWidth - screen.width) < 3);
+  function place() {
+    const top = $('#topActions'), full = isFull() && top;
+    if (full && tr.parentElement !== top) { top.appendChild(tr); tr.classList.add('in-top'); }
+    else if (!full && tr.parentElement !== trHome) { trHome.appendChild(tr); tr.classList.remove('in-top'); }
+  }
+  const onFs = () => setTimeout(place, 120);
+  document.addEventListener('fullscreenchange', onFs); window.addEventListener('resize', onFs);
+  place();
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
-  return () => { ro.disconnect(); document.body.classList.remove('wb-drawing'); document.removeEventListener('keydown', onKey); document.removeEventListener('click', closeMenu); };
+  return () => { document.removeEventListener('fullscreenchange', onFs); window.removeEventListener('resize', onFs); tr.remove(); ro.disconnect(); document.body.classList.remove('wb-drawing'); document.removeEventListener('keydown', onKey); document.removeEventListener('click', closeMenu); };
 };
 
 // A small PDF writer: one landscape letter page per board page, each holding a JPEG of the board.

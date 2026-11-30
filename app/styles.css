@@ -2312,3 +2312,9 @@ body.theme-recovery .act-card.wbd { background: linear-gradient(145deg, #9ad8bf,
   .wbx .wb-tl { top: auto; bottom: 10px; }
   .wbx .wb-menu { position: absolute; bottom: 100%; margin: 0 0 8px; }
 }
+/* Whiteboard in full screen: page controls live in the top bar */
+.wb-tr.in-top { position: static; display: flex; flex-direction: row; gap: 8px; align-items: center; }
+.wb-tr.in-top .wb-tr-row { gap: 8px; }
+.wb-tr.in-top .wb-side, .wb-tr.in-top .wb-got.btn { height: 44px; box-shadow: none; }
+.wb-tr.in-top .wb-got.btn { font-size: 18px; padding: 0 18px; }
+.wb-tr.in-top .wbx-pager { box-shadow: none; }
