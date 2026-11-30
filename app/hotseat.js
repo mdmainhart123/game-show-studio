@@ -248,10 +248,13 @@ App.screens.hotseatPlay = (el, opts) => {
     const over = $('#hOver', el); over.hidden = false;
     const draw = () => {
       const tot = votes.reduce((a, b) => a + b, 0) || 1;
-      over.innerHTML = `<div class="hs-pop"><h2>👥 Ask the Group</h2><p>Everyone votes with a show of hands — tap a letter to count each vote.</p>
+      over.innerHTML = `<div class="hs-pop hs-askpop"><h2>👥 Ask the Group</h2>
+        <div class="hs-askq">${esc(q.question)}</div>
+        <p>Show of hands — tap a bar to count each vote.</p>
         <div class="hs-poll">${L.map((l, i) => hidden.has(i) ? '' : `
-          <button class="hs-bar" data-i="${i}"><span class="hs-bar-fill" style="height:${Math.round(votes[i] / tot * 100)}%"></span>
-          <span class="hs-bar-n">${votes[i]}</span><span class="hs-bar-l">${l}</span></button>`).join('')}</div>
+          <div class="hs-pollcol"><button class="hs-bar" data-i="${i}"><span class="hs-bar-fill" style="height:${Math.round(votes[i] / tot * 100)}%"></span>
+          <span class="hs-bar-n">${votes[i]}</span><span class="hs-bar-l">${l}</span></button>
+          <div class="hs-bar-a">${esc(answers[i])}</div></div>`).join('')}</div>
         <div class="hs-pop-btns"><button class="btn ghost" id="hReset">Reset</button><button class="btn lg pink" id="hDone">Done ✓</button></div></div>`;
       $$('.hs-bar', over).forEach(b => b.onclick = () => { votes[+b.dataset.i]++; Sfx.click(); draw(); });
       $('#hReset', over).onclick = () => { votes.fill(0); draw(); };

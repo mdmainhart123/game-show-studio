@@ -2259,3 +2259,13 @@ input.tm-num { display: block; }
 @keyframes tmNom { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; transform: translateY(-14px) scale(1); } 100% { opacity: 0; transform: translateY(-60px) scale(1.1); } }
 @media (max-height: 500px) { .tm-num { font-size: 26vh; } .tm-track { height: 70px; --bowl: 70px; } .tm-runner { font-size: 50px; } }
 @media (max-width: 760px) { .tm-track { --bowl: 74px; } .tm-runner { font-size: 56px; } }
+
+/* Hot Seat — Ask the Group keeps the question and answers on screen */
+.hs-askpop { max-width: 1040px; padding: 18px 26px; }
+.hs-askq { font-size: clamp(20px, 3.2vh, 30px); font-weight: 700; line-height: 1.25; color: #fff; background: rgba(0,0,0,.25); border: 1px solid rgba(201,165,74,.5); border-radius: 14px; padding: 10px 16px; margin: 4px 0 8px; }
+.hs-askpop p { margin: 0 0 10px; font-size: 16px; }
+.hs-askpop .hs-poll { height: auto; align-items: stretch; gap: 14px; }
+.hs-pollcol { flex: 1 1 0; max-width: 220px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hs-askpop .hs-bar { width: 100%; max-width: 110px; height: clamp(110px, 22vh, 180px); }
+.hs-bar-a { font-size: clamp(16px, 2.9vh, 24px); font-weight: 600; line-height: 1.25; color: #f3e6c2; }
+@media (max-width: 760px) { .hs-askpop { padding: 14px 12px; } .hs-askpop .hs-poll { gap: 8px; } .hs-bar-a { font-size: 13px; } .hs-askpop .hs-bar { height: 110px; } }
