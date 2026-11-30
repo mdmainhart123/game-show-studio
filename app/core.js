@@ -1,4 +1,4 @@
-const APP_VERSION = '20261130-1830'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261130-1835'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -576,6 +576,7 @@ App.screens.home = (el) => {
       <button class="act-card prompts" data-s="prompts"><span class="emoji">✍️</span><span><b>Prompt Studio</b><small>Letter &amp; journal prompts</small></span></button>
       <button class="act-card gratjar" data-s="gratjar"><span class="emoji">🫙</span><span><b>Gratitude Jar</b><small>Pull a slip &amp; share</small></span></button>
       <button class="act-card tmr" data-s="timer"><span class="emoji">⏱</span><span><b>Timer</b><small>Countdown race to the finish</small></span></button>
+      <button class="act-card wbd" data-s="whiteboard"><span class="emoji">🧑‍🏫</span><span><b>Whiteboard</b><small>Teach it · save as PDF</small></span></button>
     </div>
     <div class="home-teams">${App.data.teams.map(t => `<span style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}</div>
     <div class="home-hint">Host: teams, questions, settings and demos are in the <b>☰ Menu</b> (top right)</div>`;
@@ -602,6 +603,7 @@ function showHelp() {
       <p><b>🧐 Myth or Fact?</b> — a fun statement pops up; teams (or the whole room) call MYTH or FACT, then see the reveal and the "here's why." Keys: <b>M</b> / <b>F</b>, Space for next. 🖨 Print gives you MYTH/FACT paddles, a fold-over card set and an answer sheet.</p>
       <p><b>✍️ Prompt Studio</b> — upbeat letter-writing and journal prompts on the big screen. 🎰 Random (or Space) flashes through prompts and lands on one — no repeats until every prompt has had a turn. 📋 Pick a specific prompt from the dropdown. ⏱ Quiet writing timer. 📁 Import your own prompts from a .txt file (download the sample to see the format). 🖨 Print a writing sheet for the prompt on screen, a take-home list of 10, or every prompt.</p>
       <p><b>⏱ Timer</b> — a big countdown for the board. It starts at 3:00 — tap the hours, minutes or seconds (or use ▲▼) to change it, then Start. Click the food bowl to name the cat. The cat walks to its food bowl as time runs out — then meows twice and eats. Drag the cat back and forth to change the time left. Space starts/pauses, R resets. It keeps running if you visit another screen.</p>
+      <p><b>🧑‍🏫 Whiteboard</b> — a big board for teaching. Same pens as Draw It (Options: colors, pen sizes, eraser, undo, clear). <b>＋ New page</b> adds a blank page; ◀ ▶ (or the arrow keys) flip between pages. When you're done, <b>✅ Finished</b> asks <i>Save as PDF</i> (every page goes into one PDF in your Downloads) or <i>Don't save</i>. Your pages stay put if you visit another screen.</p>
       <p><b>🫙 Gratitude Jar</b> — press Pull a slip and the jar cat fetches one for you (two meows on the way down!). Finish the sentence out loud, then press ✅ Done. The number on the jar counts how many you've shared. No scores, just good feelings. 🖨 Print slips to cut out and a jar label.</p>
       <p><b style="color:var(--yellow)">🏆 Final Round</b> — after the Quiz Board, there's one last question. Teams secretly bet points (anyone under 1,000 can still bet up to 1,000), you type the bets in, then reveal and mark each team right or wrong. Turn it off in ☰ Menu → Settings.</p>
       <p><b>Getting around:</b> every game has <b>◀ Back</b> and <b>Next ▶</b> (or the <kbd>←</kbd> <kbd>→</kbd> keys) for questions, boards or puzzles, and the <b>☰ Menu</b> has 🏁 End game, 🏠 Quit to Home and ⏸ Pause. In Everyone-answers Trivia, going back to a scored question lets you fix who got it right.</p>

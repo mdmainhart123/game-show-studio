@@ -47,7 +47,7 @@ App.screens.gratjar = (el) => {
     $('#gjSlip', el).innerHTML = `<div class="gj-big">🫙 ${shared ? 'Pull another slip!' : 'Pull a slip!'}</div>
       <div class="gj-sub">Finish the sentence out loud, then press Done.</div>`;
     acts(`<button class="btn xl pink" id="gjPull">🫙 Pull a slip <kbd>Space</kbd></button>
-      ${shared ? `<button class="btn lg ghost" id="gjDone">🎉 Look at our jar!</button>` : ''}
+      ${shared ? `<button class="btn lg ghost" id="gjDone">🎉 Wrap it up</button>` : ''}
       <div class="gf-files gj-print" id="gjPrint"><button class="btn ghost sm gf-toggle">🖨 Print ▾</button>
         <div class="gf-menu" hidden><button class="gf-item" data-p="slips">✂ Slips to cut out</button><button class="gf-item" data-p="label">🏷 Jar label</button></div></div>`,
       { gjPull: pull, gjDone: celebrate });
@@ -106,8 +106,8 @@ App.screens.gratjar = (el) => {
   function celebrate() {
     phase = 'done'; confetti(3000); Sfx.fanfare?.();
     $('#gjSlip', el).className = 'gj-slip idle';
-    $('#gjSlip', el).innerHTML = `<div class="gj-big">🎉 Look at our jar!</div>
-      <div class="gj-score">${shared}</div><div class="gj-sub">moments of gratitude shared today. Be proud of this group — and of yourself! 💛</div>`;
+    $('#gjSlip', el).innerHTML = `<div class="gj-big">🎉 We shared</div>
+      <div class="gj-score">${shared}</div><div class="gj-sub">moment${shared === 1 ? '' : 's'} of gratitude today. Be proud of this group — and of yourself! 💛</div>`;
     acts(`<button class="btn lg pink" id="gjMore">🫙 Keep going</button>`, { gjMore: home });
   }
   const onKey = e => {
