@@ -1,7 +1,7 @@
 // ⏱ Standalone timer — big editable hours/minutes, seconds count down, and a cat that walks
 // to its food bowl over the length of the timer. When it gets there: two meows and dinner time.
 // Drag the cat back and forth to change the time left. Keeps running if you leave the screen.
-const BigTimer = { total: 0, left: 0, endAt: 0, running: false, done: false, h: 0, m: 10 };
+const BigTimer = { total: 0, left: 0, endAt: 0, running: false, done: false, h: 0, m: 10, sec: 0 };
 
 // a synthesized "meow": a quick pitch rise then a long fall, through a soft filter
 function tmMeow(when = 0) {
@@ -29,7 +29,7 @@ function tmMeow(when = 0) {
 
 App.screens.timer = (el) => {
   const T = BigTimer, s = App.data.settings;
-  if (!T.total) { T.h = s.tmH ?? 0; T.m = s.tmM ?? 10; }
+  if (!T.total) { T.h = s.tmH ?? 0; T.m = s.tmM ?? 10; T.sec = s.tmS ?? 0; }
   App.gameBar({ title: '⏱ Timer' });
   el.innerHTML = `
     <div class="tm">
@@ -40,7 +40,8 @@ App.screens.timer = (el) => {
         <div class="tm-unit"><button class="tm-step" data-u="m" data-d="1" aria-label="More minutes">▲</button>
           <input class="tm-num" id="tmM" inputmode="numeric" aria-label="Minutes"><button class="tm-step" data-u="m" data-d="-1" aria-label="Fewer minutes">▼</button><small>minutes</small></div>
         <span class="tm-colon">:</span>
-        <div class="tm-unit"><span class="tm-step ghost"></span><div class="tm-num sec" id="tmS">00</div><span class="tm-step ghost"></span><small>seconds</small></div>
+        <div class="tm-unit"><button class="tm-step" data-u="s" data-d="1" aria-label="More seconds">▲</button>
+          <input class="tm-num sec" id="tmS" inputmode="numeric" aria-label="Seconds"><button class="tm-step" data-u="s" data-d="-1" aria-label="Fewer seconds">▼</button><small>seconds</small></div>
       </div>
       <div class="tm-msg" id="tmMsg"></div>
       <div class="tm-acts">
@@ -77,12 +78,12 @@ App.screens.timer = (el) => {
     clock.classList.toggle('editing', editing);
     clock.classList.toggle('running', T.running);
     let h, m, sec;
-    if (editing) { h = T.h; m = T.m; sec = 0; }
+    if (editing) { h = T.h; m = T.m; sec = T.sec; }
     else { const t = Math.ceil(T.left); h = Math.floor(t / 3600); m = Math.floor(t % 3600 / 60); sec = t % 60; }
     if (document.activeElement !== $h) $h.value = pad(h);
     if (document.activeElement !== $m) $m.value = pad(m);
-    $h.readOnly = $m.readOnly = !editing;
-    $s.textContent = pad(sec);
+    if (document.activeElement !== $s) $s.value = pad(sec);
+    $h.readOnly = $m.readOnly = $s.readOnly = !editing;
     clock.classList.toggle('warn', !!(T.total && !T.done && T.left <= 60));
     clock.classList.toggle('last', !!(T.total && !T.done && T.left <= 10));
     clock.classList.toggle('done', T.done);
@@ -91,9 +92,9 @@ App.screens.timer = (el) => {
     cat.classList.toggle('eating', T.done);
     track.classList.toggle('done', T.done);
     $('#tmGo', el).innerHTML = T.done ? '🔁 Run it again' : T.running ? '⏸ Pause <kbd>Space</kbd>' : T.total ? '▶ Resume <kbd>Space</kbd>' : '▶ Start <kbd>Space</kbd>';
-    $('#tmGo', el).disabled = editing && !(T.h || T.m);
+    $('#tmGo', el).disabled = editing && !(T.h || T.m || T.sec);
     $('#tmPresets', el).hidden = !editing;
-    $('#tmMsg', el).innerHTML = T.done ? '🐈 Dinner time! Time’s up!' : !T.total ? 'Tap the hours or minutes to set the timer — or drag the cat' : T.running ? '' : '⏸ Paused';
+    $('#tmMsg', el).innerHTML = T.done ? '🐈 Dinner time! Time’s up!' : !T.total ? 'Tap the hours, minutes or seconds to set the timer — or drag the cat' : T.running ? '' : '⏸ Paused';
   }
   function loop() {
     if (!T.running || dragging) return;
@@ -103,9 +104,9 @@ App.screens.timer = (el) => {
   }
   function ensureTotal() {
     if (T.total) return true;
-    T.total = T.h * 3600 + T.m * 60; T.left = T.total;
+    T.total = T.h * 3600 + T.m * 60 + T.sec; T.left = T.total;
     if (!T.total) return false;
-    s.tmH = T.h; s.tmM = T.m; App.save(); return true;
+    s.tmH = T.h; s.tmM = T.m; s.tmS = T.sec; App.save(); return true;
   }
   function start() {
     if (T.done) reset();
@@ -172,11 +173,11 @@ App.screens.timer = (el) => {
   $$('.tm-step[data-u]', el).forEach(b => b.onclick = () => {
     if (T.running || T.total) return;
     const u = b.dataset.u, d = +b.dataset.d;
-    if (u === 'h') T.h = (T.h + d + 100) % 100; else T.m = (T.m + d + 60) % 60;
+    if (u === 'h') T.h = (T.h + d + 100) % 100; else if (u === 'm') T.m = (T.m + d + 60) % 60; else T.sec = (T.sec + d + 60) % 60;
     Sfx.click(); paint();
   });
-  const commit = () => { T.h = clamp($h.value, 99); T.m = clamp($m.value, 59); paint(); };
-  [$h, $m].forEach(inp => {
+  const commit = () => { T.h = clamp($h.value, 99); T.m = clamp($m.value, 59); T.sec = clamp($s.value, 59); paint(); };
+  [$h, $m, $s].forEach(inp => {
     let before = '', fresh = false;
     inp.onfocus = () => { if (inp.readOnly) return; before = inp.value; fresh = true; inp.select(); setTimeout(() => inp.select(), 0); };
     // the first digit typed replaces what's there; after that the last two digits are kept
@@ -188,7 +189,7 @@ App.screens.timer = (el) => {
     inp.onblur = commit;
     inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
   });
-  $$('#tmPresets .ps-chip', el).forEach(b => b.onclick = () => { T.h = +b.dataset.h; T.m = +b.dataset.m; Sfx.click(); paint(); });
+  $$('#tmPresets .ps-chip', el).forEach(b => b.onclick = () => { T.h = +b.dataset.h; T.m = +b.dataset.m; T.sec = 0; Sfx.click(); paint(); });
   const onKey = e => {
     if (Modal.stack.length || Menu.isOpen() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code === 'Space') { e.preventDefault(); e.target.blur?.(); toggle(); }

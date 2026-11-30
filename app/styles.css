@@ -2211,7 +2211,7 @@ body.theme-recovery .act-card.tmr { background: linear-gradient(145deg, #9cc9e8,
 .tm-colon { font-family: inherit; font-weight: 800; font-size: clamp(60px, 18vh, 180px); line-height: 1; opacity: .6; margin-top: -0.25em; }
 .tm-clock.editing input.tm-num { background: rgba(255,255,255,.07); cursor: text; box-shadow: inset 0 0 0 2px rgba(255,255,255,.15); }
 .tm-clock.editing input.tm-num:focus { box-shadow: inset 0 0 0 3px var(--yellow); }
-.tm-clock .tm-num.sec { opacity: .85; }
+.tm-clock:not(.editing) .tm-num.sec { opacity: .85; }
 .tm-step { font: inherit; font-size: clamp(16px, 2.6vh, 24px); width: clamp(44px, 6vh, 60px); height: clamp(30px, 4.4vh, 42px); border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: inherit; cursor: pointer; }
 .tm-step.ghost { visibility: hidden; display: block; }
 .tm-clock:not(.editing) .tm-step { visibility: hidden; }
