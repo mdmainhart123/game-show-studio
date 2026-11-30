@@ -3,12 +3,12 @@
 App.screens.gratjar = (el) => {
   const S = window.GS_ACTIVITIES.gratitude;
   const COLORS = ['#ffd23f', '#ff8fab', '#7bdff2', '#b2f7a5', '#cdb4ff', '#ffb38a'];
-  let deck = shuffle(S.slice()), di = 0, slip = null, filled = [], phase = 'idle';
+  let deck = shuffle(S.slice()), di = 0, slip = null, shared = 0, phase = 'idle';   // shared = slips finished today
   // the jar starts about half full of folded slips, so the cat has a pile to pick from
   const PILE_ROWS = 6, PER_ROW = 5;
   const pile = Array.from({ length: PILE_ROWS * PER_ROW }, (_, k) => ({ c: COLORS[(k * 7 + 3) % COLORS.length], r: Math.round(Math.random() * 40 - 20), dx: Math.round(Math.random() * 8 - 4) }));
   const slipXY = (k, dx = 0) => { const row = Math.floor(k / PER_ROW), col = k % PER_ROW; return [40 + col * 34 + (row % 2 ? 14 : 0) + dx, 268 - row * 16]; };
-  const pileTopY = () => slipXY(pile.length + filled.length - 1)[1];   // top of the heap, in jar units
+  const pileTopY = () => slipXY(pile.length - 1)[1];   // top of the heap, in jar units
   el.innerHTML = `
     <div class="gj">
       <div class="gj-left">
@@ -22,7 +22,7 @@ App.screens.gratjar = (el) => {
           <text class="gj-tag-txt" x="120" y="104" text-anchor="middle">Gratitude</text>
           <text class="gj-tag-n" x="120" y="122" text-anchor="middle" id="gjN">0</text>
         </svg>
-        <div class="gj-count" id="gjCount">Let’s fill our jar!</div>
+        <div class="gj-count" id="gjCount">Pick a slip!</div>
       </div>
       <div class="gj-right">
         <div class="gj-slip" id="gjSlip"></div>
@@ -37,20 +37,17 @@ App.screens.gratjar = (el) => {
     g.innerHTML = pile.map((f, k) => {
       const [x, y] = slipXY(k, f.dx);
       return `<rect class="gj-s pile" x="${x}" y="${y}" width="30" height="14" rx="3" fill="${f.c}" transform="rotate(${f.r} ${x + 15} ${y + 7})"/>`;
-    }).join('') + filled.map((f, k) => {
-      const [x, y] = slipXY(pile.length + k);
-      return `<rect class="gj-s${dropNew && k === filled.length - 1 ? ' drop' : ''}" x="${x}" y="${y}" width="30" height="14" rx="3" fill="${f.c}" transform="rotate(${f.r} ${x + 15} ${y + 7})"/>`;
     }).join('');
-    $('#gjN', el).textContent = filled.length;
-    $('#gjCount', el).innerHTML = filled.length ? `<b>${filled.length}</b> moment${filled.length === 1 ? '' : 's'} of gratitude today 💛` : 'Let’s fill our jar!';
+    $('#gjN', el).textContent = shared;
+    $('#gjCount', el).textContent = 'Pick a slip!';
   }
   function home() {
     phase = 'idle';
     $('#gjSlip', el).className = 'gj-slip idle';
-    $('#gjSlip', el).innerHTML = `<div class="gj-big">🫙 ${filled.length ? 'Pull another slip!' : 'Pull a slip!'}</div>
-      <div class="gj-sub">Finish the sentence out loud, then press Done to add it to the jar.</div>`;
+    $('#gjSlip', el).innerHTML = `<div class="gj-big">🫙 ${shared ? 'Pull another slip!' : 'Pull a slip!'}</div>
+      <div class="gj-sub">Finish the sentence out loud, then press Done.</div>`;
     acts(`<button class="btn xl pink" id="gjPull">🫙 Pull a slip <kbd>Space</kbd></button>
-      ${filled.length ? `<button class="btn lg ghost" id="gjDone">🎉 Look at our jar!</button>` : ''}
+      ${shared ? `<button class="btn lg ghost" id="gjDone">🎉 Look at our jar!</button>` : ''}
       <div class="gf-files gj-print" id="gjPrint"><button class="btn ghost sm gf-toggle">🖨 Print ▾</button>
         <div class="gf-menu" hidden><button class="gf-item" data-p="slips">✂ Slips to cut out</button><button class="gf-item" data-p="label">🏷 Jar label</button></div></div>`,
       { gjPull: pull, gjDone: celebrate });
@@ -65,7 +62,7 @@ App.screens.gratjar = (el) => {
     if (!left || !jar || !Element.prototype.animate) return done();
     const L = left.getBoundingClientRect(), J = jar.getBoundingClientRect();
     const crane = document.createElement('div'); crane.className = 'gj-crane';
-    crane.innerHTML = `<div class="gj-crane-cat">🐈</div><div class="gj-crane-slip" style="--c:${COLORS[filled.length % COLORS.length]}"></div>`;
+    crane.innerHTML = `<div class="gj-crane-cat">🐈</div><div class="gj-crane-slip" style="--c:${COLORS[shared % COLORS.length]}"></div>`;
     left.appendChild(crane); jar.classList.add('open');   // pop the lid off for the cat
     const ch = crane.getBoundingClientRect().height;
     crane.style.left = (J.left - L.left + J.width / 2) + 'px';
@@ -94,23 +91,23 @@ App.screens.gratjar = (el) => {
     slip = deck[di++]; phase = 'slip'; Sfx.click();
     const sl = $('#gjSlip', el);
     sl.className = 'gj-slip open'; void sl.offsetWidth;
-    sl.innerHTML = `<div class="gj-paper" style="--c:${COLORS[filled.length % COLORS.length]}"><small>I’m grateful for…</small><div>${esc(slip)}</div></div>`;
+    sl.innerHTML = `<div class="gj-paper" style="--c:${COLORS[shared % COLORS.length]}"><small>I’m grateful for…</small><div>${esc(slip)}</div></div>`;
     acts(`<button class="btn xl green" id="gjAdd">✅ Done <kbd>Space</kbd></button>
       <button class="btn lg ghost" id="gjSwap">🔁 Different slip</button>`, { gjAdd: add, gjSwap: pull });
   }
   function add() {
     if (phase !== 'slip') return;
-    filled.push({ c: COLORS[filled.length % COLORS.length], r: Math.round(Math.random() * 30 - 15) });
-    Sfx.ding(); paintJar(true);
-    if ([10, 20, 30, 40].includes(filled.length)) confetti(1500);
-    $('#gjSlip', el).className = 'gj-slip fly';
+    shared++;
+    Sfx.ding(); paintJar();
+    if ([10, 20, 30, 40].includes(shared)) confetti(1500);
+    $('#gjSlip', el).className = 'gj-slip away';
     setTimeout(home, 450);
   }
   function celebrate() {
     phase = 'done'; confetti(3000); Sfx.fanfare?.();
     $('#gjSlip', el).className = 'gj-slip idle';
     $('#gjSlip', el).innerHTML = `<div class="gj-big">🎉 Look at our jar!</div>
-      <div class="gj-score">${filled.length}</div><div class="gj-sub">moments of gratitude shared today. Be proud of this group — and of yourself! 💛</div>`;
+      <div class="gj-score">${shared}</div><div class="gj-sub">moments of gratitude shared today. Be proud of this group — and of yourself! 💛</div>`;
     acts(`<button class="btn lg pink" id="gjMore">🫙 Keep going</button>`, { gjMore: home });
   }
   const onKey = e => {
