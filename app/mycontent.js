@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-11-27-december-eight",
+ "id": "matt-2026-11-30-early-warning-system",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -3204,6 +3204,72 @@ window.GS_MY_CONTENT = {
       {
        "word": "cbt",
        "clue": "Talk therapy often used for SAD (abbr.)"
+      }
+     ]
+    },
+    {
+     "id": "fidaaeq7w72d",
+     "title": "Early Warning System",
+     "entries": [
+      {
+       "word": "warning",
+       "clue": "A ___ sign: a signal that something needs attention"
+      },
+      {
+       "word": "notice",
+       "clue": "Step 1 of the skill ladder"
+      },
+      {
+       "word": "name",
+       "clue": "Step 2: put words to it"
+      },
+      {
+       "word": "halt",
+       "clue": "Hungry, Angry, Lonely, Tired"
+      },
+      {
+       "word": "hungry",
+       "clue": "The H in HALT"
+      },
+      {
+       "word": "lonely",
+       "clue": "The L in HALT"
+      },
+      {
+       "word": "tired",
+       "clue": "The T in HALT"
+      },
+      {
+       "word": "physical",
+       "clue": "Warning signs in your body"
+      },
+      {
+       "word": "emotional",
+       "clue": "Mood swings and feeling numb are this type"
+      },
+      {
+       "word": "behavioral",
+       "clue": "Skipping routines or withdrawing are this type"
+      },
+      {
+       "word": "relational",
+       "clue": "Warning signs in your relationships"
+      },
+      {
+       "word": "rationalize",
+       "clue": "'It's not a big deal — everyone feels this way'"
+      },
+      {
+       "word": "normalize",
+       "clue": "'This is just how I am'"
+      },
+      {
+       "word": "subtle",
+       "clue": "Most warning signs are this — not dramatic"
+      },
+      {
+       "word": "checkin",
+       "clue": "A regular self-___ helps you catch signs (one word)"
       }
      ]
     }
@@ -11408,6 +11474,206 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "Exercise can help with winter mood",
      "answer": "Fact"
+    },
+    {
+     "id": "nzjjcfwga36a",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 100,
+     "clue": "Tiredness, headaches, changes in sleep or appetite",
+     "answer": "Physical"
+    },
+    {
+     "id": "v498amrhfl24",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 200,
+     "clue": "Mood swings, feeling numb, irritable or flat",
+     "answer": "Emotional"
+    },
+    {
+     "id": "nudyoegt8esy",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 300,
+     "clue": "Skipping routines, withdrawing, impulsive choices",
+     "answer": "Behavioral"
+    },
+    {
+     "id": "tauz51i8ckqc",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 400,
+     "clue": "Pushing people away or more conflict with others",
+     "answer": "Relational"
+    },
+    {
+     "id": "rfob0cejotrh",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 500,
+     "clue": "You fill in your own signs for each type on this",
+     "answer": "A self-mapping grid"
+    },
+    {
+     "id": "dbetf3kei94r",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 100,
+     "clue": "Step 1: pay attention to the signal",
+     "answer": "Notice"
+    },
+    {
+     "id": "7rz4jg5qzbrx",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 200,
+     "clue": "Step 2: put words to what you're feeling",
+     "answer": "Name it"
+    },
+    {
+     "id": "4v6a60y4y8ua",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 300,
+     "clue": "Step 3: reach out to a trusted person",
+     "answer": "Tell someone"
+    },
+    {
+     "id": "nanonka7kdje",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 400,
+     "clue": "Step 4: go to group, call support or change your environment",
+     "answer": "Take action"
+    },
+    {
+     "id": "doq4kuoljr6d",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 500,
+     "clue": "The goal: use the ladder BEFORE things reach this",
+     "answer": "A crisis"
+    },
+    {
+     "id": "209oz7l1vass",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 100,
+     "clue": "The H in HALT",
+     "answer": "Hungry"
+    },
+    {
+     "id": "qfttvzw8i2ok",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 200,
+     "clue": "The A in HALT",
+     "answer": "Angry"
+    },
+    {
+     "id": "nuekd2cnjzib",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 300,
+     "clue": "The L in HALT",
+     "answer": "Lonely"
+    },
+    {
+     "id": "wrtewm855kav",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 400,
+     "clue": "The T in HALT",
+     "answer": "Tired"
+    },
+    {
+     "id": "oi0z76ak1w5x",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 500,
+     "clue": "HALT is a quick one of these",
+     "answer": "Self-check-in"
+    },
+    {
+     "id": "c9rd1ztjxl2u",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 100,
+     "clue": "'This is just how I am' — treating a sign as normal",
+     "answer": "Normalizing"
+    },
+    {
+     "id": "tr7qgkm1sd4o",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 200,
+     "clue": "'It's not a big deal — everyone feels this way'",
+     "answer": "Rationalizing"
+    },
+    {
+     "id": "3oh7o5cxni8w",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 300,
+     "clue": "Just getting through the day leaves no room to check in",
+     "answer": "Survival mode"
+    },
+    {
+     "id": "27mvup1xwnnr",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 400,
+     "clue": "Most warning signs are this — not dramatic",
+     "answer": "Subtle"
+    },
+    {
+     "id": "cguohfj6sulu",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 500,
+     "clue": "Warning signs can be present even when you feel this on the surface",
+     "answer": "Fine / okay"
+    },
+    {
+     "id": "vjtb41imucg1",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 100,
+     "clue": "Warning signs mean your recovery is failing",
+     "answer": "Myth"
+    },
+    {
+     "id": "luhmfesgx2of",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 200,
+     "clue": "Warning signs are different for every person",
+     "answer": "Fact"
+    },
+    {
+     "id": "r4vaa02ompgr",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 300,
+     "clue": "Acting on a small warning sign is overreacting",
+     "answer": "Myth"
+    },
+    {
+     "id": "dooku9y8hyqn",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 400,
+     "clue": "Warning signs can change over time",
+     "answer": "Fact"
+    },
+    {
+     "id": "tm2zu29tgn1e",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 500,
+     "clue": "Telling someone about a warning sign is weakness",
+     "answer": "Myth"
     }
    ],
    "wheel": [
@@ -16707,6 +16973,126 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Winter SAD"
      ]
+    },
+    {
+     "id": "6gdh0031kjux",
+     "category": "Phrase",
+     "phrase": "CATCH IT EARLY",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "njqjt4122l8t",
+     "category": "Phrase",
+     "phrase": "NOTICE NAME TELL ACT",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "3qtsygwuwazb",
+     "category": "Thing",
+     "phrase": "HUNGRY ANGRY LONELY TIRED",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "j4y01ldo0psa",
+     "category": "Thing",
+     "phrase": "A DAILY CHECK IN",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4ncosence6cd",
+     "category": "Phrase",
+     "phrase": "SMALL SIGNALS MATTER",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "zw9gtufshh3f",
+     "category": "Phrase",
+     "phrase": "YOUR SYSTEM IS WORKING",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "x1wqfzogidfb",
+     "category": "Phrase",
+     "phrase": "TELL SOMEONE YOU TRUST",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "e6gsjwztt6ov",
+     "category": "Thing",
+     "phrase": "A CHECK ENGINE LIGHT",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "t9gpplfkpydh",
+     "category": "Thing",
+     "phrase": "A SMOKE DETECTOR",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "mylzam3vgg6a",
+     "category": "Phrase",
+     "phrase": "PAY ATTENTION TO YOURSELF",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "fme3u4amyr3z",
+     "category": "Thing",
+     "phrase": "SELF AWARENESS",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "q0mhm6fyk0jp",
+     "category": "Phrase",
+     "phrase": "TAKE ACTION EARLY",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "nsla58qpemqy",
+     "category": "Thing",
+     "phrase": "AN EARLY WARNING SYSTEM",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "gbi8m83xfqlf",
+     "category": "Phrase",
+     "phrase": "LISTEN TO YOUR BODY",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vttt54t4aroh",
+     "category": "Phrase",
+     "phrase": "KNOW YOUR SIGNS",
+     "sets": [
+      "Early Warning System"
+     ]
     }
    ],
    "words": [
@@ -20793,6 +21179,102 @@ window.GS_MY_CONTENT = {
      "hint": "Winter Wellness",
      "sets": [
       "Winter SAD"
+     ]
+    },
+    {
+     "id": "ovzynyvm00et",
+     "word": "ALERT",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "w9j8vyzvkzsg",
+     "word": "SIGNS",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "tl5k7ed5jvs7",
+     "word": "CHECK",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "quv9a2zksr4m",
+     "word": "TIRED",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "x3zf9q1h7kww",
+     "word": "ANGRY",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "veohj3vft6vv",
+     "word": "ALONE",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "axxgtl95azi4",
+     "word": "EARLY",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "pi52jcfeo1jq",
+     "word": "SLEEP",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "5ahtz32uew02",
+     "word": "MOODS",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "v7kf4axrlg0x",
+     "word": "CLUES",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ghtk0gp9c3tv",
+     "word": "NAMED",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "l8dtcjd25ejp",
+     "word": "AWARE",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
      ]
     }
    ],
@@ -29509,6 +29991,286 @@ window.GS_MY_CONTENT = {
      ],
      "sets": [
       "Winter SAD"
+     ]
+    },
+    {
+     "id": "ixdb96pcjh1n",
+     "word": "a smoke detector",
+     "level": "easy",
+     "banned": [
+      "smoke",
+      "alarm",
+      "beep",
+      "fire"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4y885b75vbjc",
+     "word": "a traffic light",
+     "level": "easy",
+     "banned": [
+      "red",
+      "yellow",
+      "green",
+      "stop"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "nidh82pl25yf",
+     "word": "an alarm clock",
+     "level": "easy",
+     "banned": [
+      "alarm",
+      "wake",
+      "clock",
+      "ring"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "xs43bjcuswzn",
+     "word": "a thermometer",
+     "level": "easy",
+     "banned": [
+      "temperature",
+      "fever",
+      "hot",
+      "degrees"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "2blu3btchzy2",
+     "word": "a stop sign",
+     "level": "easy",
+     "banned": [
+      "stop",
+      "red",
+      "octagon",
+      "traffic"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ycy4zgdxss5z",
+     "word": "a flashlight",
+     "level": "easy",
+     "banned": [
+      "light",
+      "dark",
+      "beam",
+      "battery"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "pirrfeocgr2k",
+     "word": "a lighthouse",
+     "level": "easy",
+     "banned": [
+      "light",
+      "ocean",
+      "beacon",
+      "tower"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "mnas6cfz2ihd",
+     "word": "a magnifying glass",
+     "level": "easy",
+     "banned": [
+      "search",
+      "look",
+      "zoom",
+      "detective"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ie9au38d0b3b",
+     "word": "a storm cloud",
+     "level": "easy",
+     "banned": [
+      "storm",
+      "rain",
+      "thunder",
+      "cloud"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "rnpo47kd6p6s",
+     "word": "a yawn",
+     "level": "easy",
+     "banned": [
+      "tired",
+      "sleepy",
+      "mouth",
+      "bored"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "tx08br9hso69",
+     "word": "a check engine light",
+     "level": "medium",
+     "banned": [
+      "car",
+      "engine",
+      "dashboard",
+      "light"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "b2pecdt3z84o",
+     "word": "feeling tired",
+     "level": "medium",
+     "banned": [
+      "tired",
+      "sleepy",
+      "yawn",
+      "exhausted"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "y8qd1qz6zct3",
+     "word": "feeling lonely",
+     "level": "medium",
+     "banned": [
+      "alone",
+      "lonely",
+      "sad",
+      "nobody"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "mqya1dd72do7",
+     "word": "being hungry",
+     "level": "medium",
+     "banned": [
+      "food",
+      "stomach",
+      "growl",
+      "eat"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "o14efgmishut",
+     "word": "getting angry",
+     "level": "medium",
+     "banned": [
+      "mad",
+      "angry",
+      "red",
+      "yell"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "8x1ky2yxw6jp",
+     "word": "calling a friend",
+     "level": "medium",
+     "banned": [
+      "phone",
+      "call",
+      "friend",
+      "talk"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "95lk4y6nvnjp",
+     "word": "a flat tire",
+     "level": "medium",
+     "banned": [
+      "tire",
+      "car",
+      "flat",
+      "air"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vhunyjze9vou",
+     "word": "taking your temperature",
+     "level": "medium",
+     "banned": [
+      "thermometer",
+      "fever",
+      "sick",
+      "mouth"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "6h3aag03dceh",
+     "word": "a weather forecast",
+     "level": "medium",
+     "banned": [
+      "weather",
+      "rain",
+      "news",
+      "sun"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "w0xije7frqf6",
+     "word": "pushing people away",
+     "level": "medium",
+     "banned": [
+      "push",
+      "away",
+      "hands",
+      "shove"
+     ],
+     "sets": [
+      "Early Warning System"
      ]
     }
    ],
@@ -42896,6 +43658,411 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Winter SAD"
      ]
+    },
+    {
+     "id": "lhngzke79gj1",
+     "question": "What is a warning sign?",
+     "answer": "A signal from your body, emotions, behavior or relationships that something needs attention",
+     "wrong": [
+      "A sign a crisis is definitely coming",
+      "A formal clinical assessment",
+      "A feeling of immediate danger"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vlwbap4mzlw3",
+     "question": "True or false: Warning signs only appear when things are very serious.",
+     "answer": "False — they're early, often subtle signals",
+     "wrong": [
+      "True — they only show up in a crisis",
+      "True — they're late-stage signals",
+      "False — but only after prior treatment"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "yh2p9c8p4all",
+     "question": "Which of these is a PHYSICAL warning sign?",
+     "answer": "Tiredness that doesn't improve with rest",
+     "wrong": [
+      "Feeling irritable with people you like",
+      "Withdrawing from activities you enjoy",
+      "Pushing people away"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "551mjrdobbmv",
+     "question": "Which of these is an EMOTIONAL warning sign?",
+     "answer": "Mood swings that feel hard to explain",
+     "wrong": [
+      "Sleeping more without feeling rested",
+      "Skipping routines that ground you",
+      "Picking fights with people you're close to"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "eq18idhc2w8x",
+     "question": "Which of these is a BEHAVIORAL warning sign?",
+     "answer": "Withdrawing from people or activities you enjoy",
+     "wrong": [
+      "Feeling numb or disconnected",
+      "Headaches with no clear cause",
+      "Feeling like a burden"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "a8tprcoxkbcz",
+     "question": "Which of these is a RELATIONAL warning sign?",
+     "answer": "Pushing people away or more conflict with others",
+     "wrong": [
+      "Changes in sleep and appetite",
+      "Feeling emotionally flat",
+      "Making impulsive decisions"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "esgn0te6p35f",
+     "question": "What's the most common reason people miss their own warning signs?",
+     "answer": "They normalize them — 'this is just how I am'",
+     "wrong": [
+      "Warning signs are always physical",
+      "Only professionals can spot them",
+      "They only happen at night"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ax8j2ayqmmws",
+     "question": "True or false: Warning signs mean your recovery is failing.",
+     "answer": "False — they mean your system is working",
+     "wrong": [
+      "True — the goal is to have none",
+      "True — they count as setbacks",
+      "False — unless they happen 3+ times a month"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4got5v2y3q3p",
+     "question": "What does 'rationalizing' a warning sign sound like?",
+     "answer": "'It's not a big deal — everyone feels this way'",
+     "wrong": [
+      "Calling a support line when you notice it",
+      "Telling a trusted person early",
+      "Writing it down to share in group"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ab60f9iou6ef",
+     "question": "In the 4-step skill ladder, what comes FIRST?",
+     "answer": "Notice",
+     "wrong": [
+      "Name",
+      "Tell someone",
+      "Take action"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4h8uh2m2ul6k",
+     "question": "In the skill ladder, what comes right after Notice?",
+     "answer": "Name it",
+     "wrong": [
+      "Take action",
+      "Ignore it",
+      "Wait and see"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "efw1ddmciies",
+     "question": "What does naming a warning sign do?",
+     "answer": "Gives it words — which makes it real and less powerful",
+     "wrong": [
+      "Instantly makes it go away",
+      "Fills out a required form",
+      "Alerts staff to step in"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4d50ekyewjg8",
+     "question": "True or false: Wait until a warning sign becomes a crisis before telling someone.",
+     "answer": "False — tell someone BEFORE it gets that far",
+     "wrong": [
+      "True — telling early causes alarm",
+      "True — wait 72 hours first",
+      "False — but only after filling out a worksheet"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "u753g21gca0y",
+     "question": "Which is an example of TAKING ACTION on a warning sign?",
+     "answer": "Going to group, calling a support person or changing your environment",
+     "wrong": [
+      "Waiting to see if it passes",
+      "Filing a formal report",
+      "Ignoring it until it's bigger"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "dskgicm9gy1z",
+     "question": "Why know YOUR warning signs, not just general ones?",
+     "answer": "Warning signs look different for every person",
+     "wrong": [
+      "General ones are too broad",
+      "It qualifies you for more services",
+      "Generic signs only matter in year one"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "rldov16mxjn6",
+     "question": "True or false: If you can't name any warning signs, you don't have any.",
+     "answer": "False — they probably just haven't been mapped yet",
+     "wrong": [
+      "True — that means strong progress",
+      "True — only some people have them",
+      "False — but only after trauma"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "5vh9qsix8saz",
+     "question": "How does 'survival mode' make warning signs easy to miss?",
+     "answer": "When you're just getting through the day, there's no room to check in",
+     "wrong": [
+      "It turns on a warning detector",
+      "It switches warning signs off",
+      "It makes you notice more"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vqfm5yi5ejnz",
+     "question": "What does it mean that warning signs are 'adaptive signals'?",
+     "answer": "Your body and mind are doing their job — giving you a heads-up",
+     "wrong": [
+      "They're old habits that only cause harm",
+      "They can never change",
+      "They depend on your diagnosis"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "9ccs768yk5rg",
+     "question": "True or false: Telling someone about a warning sign is weakness.",
+     "answer": "False — reaching out is strength",
+     "wrong": [
+      "True — handle it on your own",
+      "True — it burdens the group",
+      "False — but only with a clinician"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "d55avb4bn3no",
+     "question": "Which warning sign is EASIEST to overlook?",
+     "answer": "Feeling a little more tired than usual",
+     "wrong": [
+      "A panic attack during an activity",
+      "Three nights of no sleep",
+      "An angry outburst in group"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "lbaf42r36r59",
+     "question": "What is a warning sign self-mapping grid for?",
+     "answer": "Listing YOUR signs in each of the 4 categories, in your own words",
+     "wrong": [
+      "Creating a record for your file",
+      "Comparing yourself to others",
+      "A mandatory assessment"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "d818g0mvwozc",
+     "question": "True or false: Small warning signs don't deserve attention.",
+     "answer": "False — catching small signals early prevents bigger problems",
+     "wrong": [
+      "True — save attention for big ones",
+      "True — it creates anxiety",
+      "False — but only if they happen twice a week"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "meuyfymcibsm",
+     "question": "What role does self-awareness play?",
+     "answer": "It's the foundation — you can only notice what you're tuned in to",
+     "wrong": [
+      "It must be taught by a clinician first",
+      "It means you'll have fewer warning signs",
+      "It only matters in the first 90 days"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "9aq089h2fbpb",
+     "question": "What does HALT stand for?",
+     "answer": "Hungry, Angry, Lonely, Tired",
+     "wrong": [
+      "Help, Ask, Listen, Talk",
+      "Hurt, Alone, Lost, Tense",
+      "Hope, Action, Love, Trust"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vv1ks8dj0zo5",
+     "question": "What is HALT used for?",
+     "answer": "A quick self-check for common warning sign states",
+     "wrong": [
+      "An emergency crisis protocol",
+      "A phase-two treatment technique",
+      "A staff documentation code"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "b14embcant8w",
+     "question": "True or false: Once you've identified your warning signs, the work is done.",
+     "answer": "False — noticing and responding in the moment takes ongoing practice",
+     "wrong": [
+      "True — identifying them is the goal",
+      "True — the brain handles it from there",
+      "False — but only after a setback"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vvebzcbhgo32",
+     "question": "What's the most important thing to remember about your early warning system?",
+     "answer": "It's always working — your job is to listen and act",
+     "wrong": [
+      "It gets less reliable over time",
+      "It only works during big stress",
+      "It changes with every diagnosis"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
     }
    ]
   },
@@ -45601,6 +46768,72 @@ window.GS_MY_CONTENT = {
       {
        "word": "cbt",
        "clue": "Talk therapy often used for SAD (abbr.)"
+      }
+     ]
+    },
+    {
+     "id": "fidaaeq7w72d",
+     "title": "Early Warning System",
+     "entries": [
+      {
+       "word": "warning",
+       "clue": "A ___ sign: a signal that something needs attention"
+      },
+      {
+       "word": "notice",
+       "clue": "Step 1 of the skill ladder"
+      },
+      {
+       "word": "name",
+       "clue": "Step 2: put words to it"
+      },
+      {
+       "word": "halt",
+       "clue": "Hungry, Angry, Lonely, Tired"
+      },
+      {
+       "word": "hungry",
+       "clue": "The H in HALT"
+      },
+      {
+       "word": "lonely",
+       "clue": "The L in HALT"
+      },
+      {
+       "word": "tired",
+       "clue": "The T in HALT"
+      },
+      {
+       "word": "physical",
+       "clue": "Warning signs in your body"
+      },
+      {
+       "word": "emotional",
+       "clue": "Mood swings and feeling numb are this type"
+      },
+      {
+       "word": "behavioral",
+       "clue": "Skipping routines or withdrawing are this type"
+      },
+      {
+       "word": "relational",
+       "clue": "Warning signs in your relationships"
+      },
+      {
+       "word": "rationalize",
+       "clue": "'It's not a big deal — everyone feels this way'"
+      },
+      {
+       "word": "normalize",
+       "clue": "'This is just how I am'"
+      },
+      {
+       "word": "subtle",
+       "clue": "Most warning signs are this — not dramatic"
+      },
+      {
+       "word": "checkin",
+       "clue": "A regular self-___ helps you catch signs (one word)"
       }
      ]
     }
@@ -53205,6 +54438,206 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "Exercise can help with winter mood",
      "answer": "Fact"
+    },
+    {
+     "id": "nzjjcfwga36a",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 100,
+     "clue": "Tiredness, headaches, changes in sleep or appetite",
+     "answer": "Physical"
+    },
+    {
+     "id": "v498amrhfl24",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 200,
+     "clue": "Mood swings, feeling numb, irritable or flat",
+     "answer": "Emotional"
+    },
+    {
+     "id": "nudyoegt8esy",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 300,
+     "clue": "Skipping routines, withdrawing, impulsive choices",
+     "answer": "Behavioral"
+    },
+    {
+     "id": "tauz51i8ckqc",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 400,
+     "clue": "Pushing people away or more conflict with others",
+     "answer": "Relational"
+    },
+    {
+     "id": "rfob0cejotrh",
+     "board": "Early Warning System",
+     "category": "The 4 Types",
+     "value": 500,
+     "clue": "You fill in your own signs for each type on this",
+     "answer": "A self-mapping grid"
+    },
+    {
+     "id": "dbetf3kei94r",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 100,
+     "clue": "Step 1: pay attention to the signal",
+     "answer": "Notice"
+    },
+    {
+     "id": "7rz4jg5qzbrx",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 200,
+     "clue": "Step 2: put words to what you're feeling",
+     "answer": "Name it"
+    },
+    {
+     "id": "4v6a60y4y8ua",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 300,
+     "clue": "Step 3: reach out to a trusted person",
+     "answer": "Tell someone"
+    },
+    {
+     "id": "nanonka7kdje",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 400,
+     "clue": "Step 4: go to group, call support or change your environment",
+     "answer": "Take action"
+    },
+    {
+     "id": "doq4kuoljr6d",
+     "board": "Early Warning System",
+     "category": "The Skill Ladder",
+     "value": 500,
+     "clue": "The goal: use the ladder BEFORE things reach this",
+     "answer": "A crisis"
+    },
+    {
+     "id": "209oz7l1vass",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 100,
+     "clue": "The H in HALT",
+     "answer": "Hungry"
+    },
+    {
+     "id": "qfttvzw8i2ok",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 200,
+     "clue": "The A in HALT",
+     "answer": "Angry"
+    },
+    {
+     "id": "nuekd2cnjzib",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 300,
+     "clue": "The L in HALT",
+     "answer": "Lonely"
+    },
+    {
+     "id": "wrtewm855kav",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 400,
+     "clue": "The T in HALT",
+     "answer": "Tired"
+    },
+    {
+     "id": "oi0z76ak1w5x",
+     "board": "Early Warning System",
+     "category": "HALT",
+     "value": 500,
+     "clue": "HALT is a quick one of these",
+     "answer": "Self-check-in"
+    },
+    {
+     "id": "c9rd1ztjxl2u",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 100,
+     "clue": "'This is just how I am' — treating a sign as normal",
+     "answer": "Normalizing"
+    },
+    {
+     "id": "tr7qgkm1sd4o",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 200,
+     "clue": "'It's not a big deal — everyone feels this way'",
+     "answer": "Rationalizing"
+    },
+    {
+     "id": "3oh7o5cxni8w",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 300,
+     "clue": "Just getting through the day leaves no room to check in",
+     "answer": "Survival mode"
+    },
+    {
+     "id": "27mvup1xwnnr",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 400,
+     "clue": "Most warning signs are this — not dramatic",
+     "answer": "Subtle"
+    },
+    {
+     "id": "cguohfj6sulu",
+     "board": "Early Warning System",
+     "category": "Why We Miss Them",
+     "value": 500,
+     "clue": "Warning signs can be present even when you feel this on the surface",
+     "answer": "Fine / okay"
+    },
+    {
+     "id": "vjtb41imucg1",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 100,
+     "clue": "Warning signs mean your recovery is failing",
+     "answer": "Myth"
+    },
+    {
+     "id": "luhmfesgx2of",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 200,
+     "clue": "Warning signs are different for every person",
+     "answer": "Fact"
+    },
+    {
+     "id": "r4vaa02ompgr",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 300,
+     "clue": "Acting on a small warning sign is overreacting",
+     "answer": "Myth"
+    },
+    {
+     "id": "dooku9y8hyqn",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 400,
+     "clue": "Warning signs can change over time",
+     "answer": "Fact"
+    },
+    {
+     "id": "tm2zu29tgn1e",
+     "board": "Early Warning System",
+     "category": "Myth or Fact?",
+     "value": 500,
+     "clue": "Telling someone about a warning sign is weakness",
+     "answer": "Myth"
     }
    ],
    "wheel": [
@@ -58039,6 +59472,126 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Winter SAD"
      ]
+    },
+    {
+     "id": "6gdh0031kjux",
+     "category": "Phrase",
+     "phrase": "CATCH IT EARLY",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "njqjt4122l8t",
+     "category": "Phrase",
+     "phrase": "NOTICE NAME TELL ACT",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "3qtsygwuwazb",
+     "category": "Thing",
+     "phrase": "HUNGRY ANGRY LONELY TIRED",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "j4y01ldo0psa",
+     "category": "Thing",
+     "phrase": "A DAILY CHECK IN",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4ncosence6cd",
+     "category": "Phrase",
+     "phrase": "SMALL SIGNALS MATTER",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "zw9gtufshh3f",
+     "category": "Phrase",
+     "phrase": "YOUR SYSTEM IS WORKING",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "x1wqfzogidfb",
+     "category": "Phrase",
+     "phrase": "TELL SOMEONE YOU TRUST",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "e6gsjwztt6ov",
+     "category": "Thing",
+     "phrase": "A CHECK ENGINE LIGHT",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "t9gpplfkpydh",
+     "category": "Thing",
+     "phrase": "A SMOKE DETECTOR",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "mylzam3vgg6a",
+     "category": "Phrase",
+     "phrase": "PAY ATTENTION TO YOURSELF",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "fme3u4amyr3z",
+     "category": "Thing",
+     "phrase": "SELF AWARENESS",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "q0mhm6fyk0jp",
+     "category": "Phrase",
+     "phrase": "TAKE ACTION EARLY",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "nsla58qpemqy",
+     "category": "Thing",
+     "phrase": "AN EARLY WARNING SYSTEM",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "gbi8m83xfqlf",
+     "category": "Phrase",
+     "phrase": "LISTEN TO YOUR BODY",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vttt54t4aroh",
+     "category": "Phrase",
+     "phrase": "KNOW YOUR SIGNS",
+     "sets": [
+      "Early Warning System"
+     ]
     }
    ],
    "words": [
@@ -61867,6 +63420,102 @@ window.GS_MY_CONTENT = {
      "hint": "Winter Wellness",
      "sets": [
       "Winter SAD"
+     ]
+    },
+    {
+     "id": "ovzynyvm00et",
+     "word": "ALERT",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "w9j8vyzvkzsg",
+     "word": "SIGNS",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "tl5k7ed5jvs7",
+     "word": "CHECK",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "quv9a2zksr4m",
+     "word": "TIRED",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "x3zf9q1h7kww",
+     "word": "ANGRY",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "veohj3vft6vv",
+     "word": "ALONE",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "axxgtl95azi4",
+     "word": "EARLY",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "pi52jcfeo1jq",
+     "word": "SLEEP",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "5ahtz32uew02",
+     "word": "MOODS",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "v7kf4axrlg0x",
+     "word": "CLUES",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ghtk0gp9c3tv",
+     "word": "NAMED",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "l8dtcjd25ejp",
+     "word": "AWARE",
+     "hint": "Warning Signs",
+     "sets": [
+      "Early Warning System"
      ]
     }
    ],
@@ -70111,6 +71760,286 @@ window.GS_MY_CONTENT = {
      ],
      "sets": [
       "Winter SAD"
+     ]
+    },
+    {
+     "id": "ixdb96pcjh1n",
+     "word": "a smoke detector",
+     "level": "easy",
+     "banned": [
+      "smoke",
+      "alarm",
+      "beep",
+      "fire"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4y885b75vbjc",
+     "word": "a traffic light",
+     "level": "easy",
+     "banned": [
+      "red",
+      "yellow",
+      "green",
+      "stop"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "nidh82pl25yf",
+     "word": "an alarm clock",
+     "level": "easy",
+     "banned": [
+      "alarm",
+      "wake",
+      "clock",
+      "ring"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "xs43bjcuswzn",
+     "word": "a thermometer",
+     "level": "easy",
+     "banned": [
+      "temperature",
+      "fever",
+      "hot",
+      "degrees"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "2blu3btchzy2",
+     "word": "a stop sign",
+     "level": "easy",
+     "banned": [
+      "stop",
+      "red",
+      "octagon",
+      "traffic"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ycy4zgdxss5z",
+     "word": "a flashlight",
+     "level": "easy",
+     "banned": [
+      "light",
+      "dark",
+      "beam",
+      "battery"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "pirrfeocgr2k",
+     "word": "a lighthouse",
+     "level": "easy",
+     "banned": [
+      "light",
+      "ocean",
+      "beacon",
+      "tower"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "mnas6cfz2ihd",
+     "word": "a magnifying glass",
+     "level": "easy",
+     "banned": [
+      "search",
+      "look",
+      "zoom",
+      "detective"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ie9au38d0b3b",
+     "word": "a storm cloud",
+     "level": "easy",
+     "banned": [
+      "storm",
+      "rain",
+      "thunder",
+      "cloud"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "rnpo47kd6p6s",
+     "word": "a yawn",
+     "level": "easy",
+     "banned": [
+      "tired",
+      "sleepy",
+      "mouth",
+      "bored"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "tx08br9hso69",
+     "word": "a check engine light",
+     "level": "medium",
+     "banned": [
+      "car",
+      "engine",
+      "dashboard",
+      "light"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "b2pecdt3z84o",
+     "word": "feeling tired",
+     "level": "medium",
+     "banned": [
+      "tired",
+      "sleepy",
+      "yawn",
+      "exhausted"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "y8qd1qz6zct3",
+     "word": "feeling lonely",
+     "level": "medium",
+     "banned": [
+      "alone",
+      "lonely",
+      "sad",
+      "nobody"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "mqya1dd72do7",
+     "word": "being hungry",
+     "level": "medium",
+     "banned": [
+      "food",
+      "stomach",
+      "growl",
+      "eat"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "o14efgmishut",
+     "word": "getting angry",
+     "level": "medium",
+     "banned": [
+      "mad",
+      "angry",
+      "red",
+      "yell"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "8x1ky2yxw6jp",
+     "word": "calling a friend",
+     "level": "medium",
+     "banned": [
+      "phone",
+      "call",
+      "friend",
+      "talk"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "95lk4y6nvnjp",
+     "word": "a flat tire",
+     "level": "medium",
+     "banned": [
+      "tire",
+      "car",
+      "flat",
+      "air"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vhunyjze9vou",
+     "word": "taking your temperature",
+     "level": "medium",
+     "banned": [
+      "thermometer",
+      "fever",
+      "sick",
+      "mouth"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "6h3aag03dceh",
+     "word": "a weather forecast",
+     "level": "medium",
+     "banned": [
+      "weather",
+      "rain",
+      "news",
+      "sun"
+     ],
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "w0xije7frqf6",
+     "word": "pushing people away",
+     "level": "medium",
+     "banned": [
+      "push",
+      "away",
+      "hands",
+      "shove"
+     ],
+     "sets": [
+      "Early Warning System"
      ]
     }
    ],
@@ -82598,6 +84527,411 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Winter SAD"
      ]
+    },
+    {
+     "id": "lhngzke79gj1",
+     "question": "What is a warning sign?",
+     "answer": "A signal from your body, emotions, behavior or relationships that something needs attention",
+     "wrong": [
+      "A sign a crisis is definitely coming",
+      "A formal clinical assessment",
+      "A feeling of immediate danger"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vlwbap4mzlw3",
+     "question": "True or false: Warning signs only appear when things are very serious.",
+     "answer": "False — they're early, often subtle signals",
+     "wrong": [
+      "True — they only show up in a crisis",
+      "True — they're late-stage signals",
+      "False — but only after prior treatment"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "yh2p9c8p4all",
+     "question": "Which of these is a PHYSICAL warning sign?",
+     "answer": "Tiredness that doesn't improve with rest",
+     "wrong": [
+      "Feeling irritable with people you like",
+      "Withdrawing from activities you enjoy",
+      "Pushing people away"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "551mjrdobbmv",
+     "question": "Which of these is an EMOTIONAL warning sign?",
+     "answer": "Mood swings that feel hard to explain",
+     "wrong": [
+      "Sleeping more without feeling rested",
+      "Skipping routines that ground you",
+      "Picking fights with people you're close to"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "eq18idhc2w8x",
+     "question": "Which of these is a BEHAVIORAL warning sign?",
+     "answer": "Withdrawing from people or activities you enjoy",
+     "wrong": [
+      "Feeling numb or disconnected",
+      "Headaches with no clear cause",
+      "Feeling like a burden"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "a8tprcoxkbcz",
+     "question": "Which of these is a RELATIONAL warning sign?",
+     "answer": "Pushing people away or more conflict with others",
+     "wrong": [
+      "Changes in sleep and appetite",
+      "Feeling emotionally flat",
+      "Making impulsive decisions"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "esgn0te6p35f",
+     "question": "What's the most common reason people miss their own warning signs?",
+     "answer": "They normalize them — 'this is just how I am'",
+     "wrong": [
+      "Warning signs are always physical",
+      "Only professionals can spot them",
+      "They only happen at night"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ax8j2ayqmmws",
+     "question": "True or false: Warning signs mean your recovery is failing.",
+     "answer": "False — they mean your system is working",
+     "wrong": [
+      "True — the goal is to have none",
+      "True — they count as setbacks",
+      "False — unless they happen 3+ times a month"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4got5v2y3q3p",
+     "question": "What does 'rationalizing' a warning sign sound like?",
+     "answer": "'It's not a big deal — everyone feels this way'",
+     "wrong": [
+      "Calling a support line when you notice it",
+      "Telling a trusted person early",
+      "Writing it down to share in group"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "ab60f9iou6ef",
+     "question": "In the 4-step skill ladder, what comes FIRST?",
+     "answer": "Notice",
+     "wrong": [
+      "Name",
+      "Tell someone",
+      "Take action"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4h8uh2m2ul6k",
+     "question": "In the skill ladder, what comes right after Notice?",
+     "answer": "Name it",
+     "wrong": [
+      "Take action",
+      "Ignore it",
+      "Wait and see"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "efw1ddmciies",
+     "question": "What does naming a warning sign do?",
+     "answer": "Gives it words — which makes it real and less powerful",
+     "wrong": [
+      "Instantly makes it go away",
+      "Fills out a required form",
+      "Alerts staff to step in"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "4d50ekyewjg8",
+     "question": "True or false: Wait until a warning sign becomes a crisis before telling someone.",
+     "answer": "False — tell someone BEFORE it gets that far",
+     "wrong": [
+      "True — telling early causes alarm",
+      "True — wait 72 hours first",
+      "False — but only after filling out a worksheet"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "u753g21gca0y",
+     "question": "Which is an example of TAKING ACTION on a warning sign?",
+     "answer": "Going to group, calling a support person or changing your environment",
+     "wrong": [
+      "Waiting to see if it passes",
+      "Filing a formal report",
+      "Ignoring it until it's bigger"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "dskgicm9gy1z",
+     "question": "Why know YOUR warning signs, not just general ones?",
+     "answer": "Warning signs look different for every person",
+     "wrong": [
+      "General ones are too broad",
+      "It qualifies you for more services",
+      "Generic signs only matter in year one"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "rldov16mxjn6",
+     "question": "True or false: If you can't name any warning signs, you don't have any.",
+     "answer": "False — they probably just haven't been mapped yet",
+     "wrong": [
+      "True — that means strong progress",
+      "True — only some people have them",
+      "False — but only after trauma"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "5vh9qsix8saz",
+     "question": "How does 'survival mode' make warning signs easy to miss?",
+     "answer": "When you're just getting through the day, there's no room to check in",
+     "wrong": [
+      "It turns on a warning detector",
+      "It switches warning signs off",
+      "It makes you notice more"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vqfm5yi5ejnz",
+     "question": "What does it mean that warning signs are 'adaptive signals'?",
+     "answer": "Your body and mind are doing their job — giving you a heads-up",
+     "wrong": [
+      "They're old habits that only cause harm",
+      "They can never change",
+      "They depend on your diagnosis"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "9ccs768yk5rg",
+     "question": "True or false: Telling someone about a warning sign is weakness.",
+     "answer": "False — reaching out is strength",
+     "wrong": [
+      "True — handle it on your own",
+      "True — it burdens the group",
+      "False — but only with a clinician"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "d55avb4bn3no",
+     "question": "Which warning sign is EASIEST to overlook?",
+     "answer": "Feeling a little more tired than usual",
+     "wrong": [
+      "A panic attack during an activity",
+      "Three nights of no sleep",
+      "An angry outburst in group"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "lbaf42r36r59",
+     "question": "What is a warning sign self-mapping grid for?",
+     "answer": "Listing YOUR signs in each of the 4 categories, in your own words",
+     "wrong": [
+      "Creating a record for your file",
+      "Comparing yourself to others",
+      "A mandatory assessment"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "d818g0mvwozc",
+     "question": "True or false: Small warning signs don't deserve attention.",
+     "answer": "False — catching small signals early prevents bigger problems",
+     "wrong": [
+      "True — save attention for big ones",
+      "True — it creates anxiety",
+      "False — but only if they happen twice a week"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "meuyfymcibsm",
+     "question": "What role does self-awareness play?",
+     "answer": "It's the foundation — you can only notice what you're tuned in to",
+     "wrong": [
+      "It must be taught by a clinician first",
+      "It means you'll have fewer warning signs",
+      "It only matters in the first 90 days"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "9aq089h2fbpb",
+     "question": "What does HALT stand for?",
+     "answer": "Hungry, Angry, Lonely, Tired",
+     "wrong": [
+      "Help, Ask, Listen, Talk",
+      "Hurt, Alone, Lost, Tense",
+      "Hope, Action, Love, Trust"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vv1ks8dj0zo5",
+     "question": "What is HALT used for?",
+     "answer": "A quick self-check for common warning sign states",
+     "wrong": [
+      "An emergency crisis protocol",
+      "A phase-two treatment technique",
+      "A staff documentation code"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "b14embcant8w",
+     "question": "True or false: Once you've identified your warning signs, the work is done.",
+     "answer": "False — noticing and responding in the moment takes ongoing practice",
+     "wrong": [
+      "True — identifying them is the goal",
+      "True — the brain handles it from there",
+      "False — but only after a setback"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
+    },
+    {
+     "id": "vvebzcbhgo32",
+     "question": "What's the most important thing to remember about your early warning system?",
+     "answer": "It's always working — your job is to listen and act",
+     "wrong": [
+      "It gets less reliable over time",
+      "It only works during big stress",
+      "It changes with every diagnosis"
+     ],
+     "category": "Early Warning System",
+     "time": 20,
+     "sets": [
+      "Early Warning System"
+     ]
     }
    ]
   }
@@ -88481,6 +90815,96 @@ window.GS_MY_CONTENT = {
    "gloves",
    "hands",
    "warm"
+  ],
+  "a smoke detector": [
+   "smoke",
+   "alarm",
+   "beep",
+   "fire"
+  ],
+  "a traffic light": [
+   "red",
+   "yellow",
+   "green",
+   "stop"
+  ],
+  "a thermometer": [
+   "temperature",
+   "fever",
+   "hot",
+   "degrees"
+  ],
+  "a flashlight": [
+   "light",
+   "dark",
+   "beam",
+   "battery"
+  ],
+  "a storm cloud": [
+   "storm",
+   "rain",
+   "thunder",
+   "cloud"
+  ],
+  "a yawn": [
+   "tired",
+   "sleepy",
+   "mouth",
+   "bored"
+  ],
+  "a check engine light": [
+   "car",
+   "engine",
+   "dashboard",
+   "light"
+  ],
+  "feeling tired": [
+   "tired",
+   "sleepy",
+   "yawn",
+   "exhausted"
+  ],
+  "feeling lonely": [
+   "alone",
+   "lonely",
+   "sad",
+   "nobody"
+  ],
+  "being hungry": [
+   "food",
+   "stomach",
+   "growl",
+   "eat"
+  ],
+  "getting angry": [
+   "mad",
+   "angry",
+   "red",
+   "yell"
+  ],
+  "a flat tire": [
+   "tire",
+   "car",
+   "flat",
+   "air"
+  ],
+  "taking your temperature": [
+   "thermometer",
+   "fever",
+   "sick",
+   "mouth"
+  ],
+  "a weather forecast": [
+   "weather",
+   "rain",
+   "news",
+   "sun"
+  ],
+  "pushing people away": [
+   "push",
+   "away",
+   "hands",
+   "shove"
   ]
  }
 };

@@ -22,6 +22,7 @@ window.GS_ACTIVITIES = {
       'Write about the values you want to be living fully a year from now — and what it will take to get there.',
       'Describe your happy place and remind your future self to visit it when things get hard. Describe it in detail so future you can find it again.',
       'Imagine yourself one year from now. What do you hope has changed? What do you hope has stayed the same?',
+      'Imagine yourself one year from now. What warning signs do you hope you\'ve learned to notice? What would you want your future self to know about paying attention to how you feel?',
     ] },
     { id: 'past', icon: '🌟', name: 'To your past self — look how far you’ve come', greet: 'Dear Younger Me,', prompts: [
       'Tell your younger self about something you can do now that they would be amazed by. Describe how you learned it.',
@@ -38,6 +39,7 @@ window.GS_ACTIVITIES = {
       'Tell younger you something you now understand about relationships that you didn\'t know then.',
       'Tell younger you about a value you have now that you didn\'t know you had — and how you discovered it.',
       'Tell younger you about a place where you now feel safe and at peace. Describe it so they can picture it.',
+      'Think of a time you missed a warning sign — when something was off but you didn\'t catch it until it was harder to handle. What would you tell your past self about what you were going through?',
     ] },
     { id: 'thanks', icon: '🙏', name: 'A thank-you letter', greet: 'Dear ______,', prompts: [
       'Write to someone who made a difference in your life. What did they do, and how did it help?',
@@ -55,6 +57,7 @@ window.GS_ACTIVITIES = {
       'Write a thank-you to someone who showed you what a healthy relationship really feels like. Describe what they did that showed you.',
       'Write a thank-you to someone who helped you discover or strengthen one of your core values. Describe how they helped.',
       'Write a thank-you to something or someone that helped create your sense of a happy place. Explain how they helped.',
+      'Write to someone — or something — that helped you recognize when something was wrong. A person, a routine, a feeling, a moment of clarity. What did that recognition make possible?',
     ] },
     { id: 'group', icon: '🤝', name: 'To someone in this group', greet: 'Dear ______,', prompts: [
       'Write a note of appreciation to someone in this group. What do you admire about them?',
@@ -70,6 +73,7 @@ window.GS_ACTIVITIES = {
       'Share something you respect about how someone in your group treats the people around them. Give an example you\'ve seen.',
       'Share a value you see reflected in someone in your group, and tell them why it matters.',
       'Describe what you imagine someone in this group\'s happy place might look like, based on who they are.',
+      'Without using their name, write to someone here who reminds you that paying attention to yourself matters. What do you notice about how they show up? What do you want them to know?',
     ] },
     { id: 'self', icon: '🏆', name: 'Celebrate yourself', greet: 'Dear Me,', prompts: [
       'Write yourself a letter celebrating a win from this week — big or small. Describe what happened and why it matters.',
@@ -87,6 +91,7 @@ window.GS_ACTIVITIES = {
       'Celebrate the fact that you have a happy place — and how you found it.',
       'What is something you have done recently that you are proud of? Give yourself full credit — no minimizing allowed.',
       'What is something you have done recently that you are proud of — big or small? Write it down and own it.',
+      'What is something you did recently — even something small — that showed you were paying attention to yourself? A choice you made, a signal you caught, a moment you honored what you needed.',
     ] },
     { id: 'encourage', icon: '🌱', name: 'Encourage someone starting something new', greet: 'Dear Friend,', prompts: [
       'Write to someone starting a new job, class or chapter. What would you want them to know? Include one thing you learned the hard way.',
@@ -97,6 +102,7 @@ window.GS_ACTIVITIES = {
       'Describe what "small steps" look like for you, and cheer someone on for theirs.',
       'Think of someone beginning a new chapter. What encouragement would you offer them? Include something you learned from your own fresh start.',
       'Think of someone beginning a new chapter — a new job, a new habit, a fresh start. What encouragement would you offer? Share something that helped you when you started over.',
+      'Think of someone beginning their recovery journey. What do you wish someone had told you early on about recognizing your own warning signs? What would help them trust themselves?',
     ] },
     { id: 'holiday', solo: true, icon: '🎁', name: 'A holiday card', greet: 'Dear ________,', prompts: [
       'This season, I\'m grateful for you because…',
@@ -162,6 +168,7 @@ window.GS_ACTIVITIES = {
       'What is something new you are excited to try next year? Why does it excite you, and how will you start?',
       'What is a holiday moment that always makes you smile? Describe it and explain why it means so much.',
       'What is your favorite thing about winter? Describe it with as much detail as you can.',
+      'What is a small daily habit that helps you feel like yourself? Describe how it helps.',
     ] },
     { id: 'gratitude', icon: '🙏', name: 'Gratitude', prompts: [
       'List three things you are grateful for today. Pick one and explain why it matters to you.',
@@ -244,6 +251,7 @@ window.GS_ACTIVITIES = {
       'What is a stressful moment you handled better than you expected? What did you do, and what helped?',
       'Have you noticed changes in your mood or energy during winter months? What helps you most?',
       'What is a winter routine that helps you feel your best? Walk through it and explain how it helps.',
+      'What is a time you listened to your gut and it paid off? Describe what happened.',
     ] },
     { id: 'goals', icon: '🎯', name: 'Goals and dreams', prompts: [
       'What is one small goal you can work on this week? What\'s your first step, and when will you take it?',
@@ -294,6 +302,7 @@ window.GS_ACTIVITIES = {
       'What is one small step you can take this week toward your intention? Describe it and when you\'ll do it.',
       'What is one thing you\'ll do this season just to take care of yourself? Describe it and why it matters.',
       'What is one way you can get more daylight this week? Describe your plan and when you\'ll do it.',
+      'What is one simple check-in you could add to your day? When will you do it, and how will it help?',
     ] },
     { id: 'connect', icon: '🤝', name: 'People and connection', prompts: [
       'Who is someone who always makes you laugh? Share a story that shows why.',
@@ -342,6 +351,7 @@ window.GS_ACTIVITIES = {
       'Who would you like to spend more time with in the new year? Why them, and what would you like to do together?',
       'Who is the person you\'d text if a holiday gathering got tough? Why them, and what would you say?',
       'Who could you invite on a winter walk this week? Where would you go, and what would you talk about?',
+      'Who is someone that can tell when you\'re having an off day? What do they do that helps?',
     ] },
     { id: 'fun', icon: '🌈', name: 'Just for fun', prompts: [
       'If you could have dinner with anyone, who would it be and what would you ask? Why them, and what do you hope you\'d learn?',
@@ -376,6 +386,7 @@ window.GS_ACTIVITIES = {
       'If you could add one new holiday to the calendar in January, what would it celebrate? Describe how people would celebrate.',
       'If you could invent the perfect stress-free holiday, what would happen? Describe the day from morning to night.',
       'If you could spend one winter day anywhere in the world, where would you go? Why there, and what would you do?',
+      'If your body had a dashboard like a car, what lights and gauges would it have? Describe each one.',
     ] },
     { id: 'recovery', icon: '🌿', name: 'My recovery journey', prompts: [
       'What has recovery given you that you didn\'t expect? Describe one example.',
@@ -393,6 +404,24 @@ window.GS_ACTIVITIES = {
       'What is one thing you want to remember about how far you\'ve come? Why is it important?',
       'What would your support people say they\'re proud of you for? Explain why.',
       'What is a goal for your recovery this month? What is your first step?',
+      'What warning sign do you most want your future self to catch early — and what would catching it in time make possible?',
+      'If your future self could send you a message right now about how you\'re doing, what would you hope it says? Explain why.',
+      'What is one habit or check-in you want your future self to still be doing a year from now? Why does it matter to you?',
+      'Think of a time something was off and you didn\'t notice until later. What was happening in your body, your emotions and your behavior?',
+      'What do you know now about your own warning signs that you wish you had known then? How did you learn it?',
+      'What would you say to your past self about asking for help when you first notice something is wrong?',
+      'Who or what has helped you recognize when something is off in your life? What did that look like?',
+      'Write about a moment when someone else noticed a warning sign in you before you did. How did that feel? What happened next?',
+      'What are you grateful for about your own ability to pay attention — even when it\'s imperfect? Give an example.',
+      'What is something you\'ve noticed about how others in this group check in with themselves that you admire? Describe it.',
+      'Without using names, write about a moment in group that reminded you why self-awareness matters.',
+      'What would you want the people in this group to know about how much it means to not go through this alone?',
+      'Describe a recent moment when you noticed something was off and took action — however small. What did you do?',
+      'What is a warning sign you used to miss that you now catch? How did that change happen for you?',
+      'What does paying attention to yourself look like on a good day? What makes that possible?',
+      'What is the most important thing you\'ve learned about your own warning signs that someone new to recovery should know? Why?',
+      'What would you tell someone who feels like they don\'t know their own warning signs yet? Be specific.',
+      'What does it look like to take a warning sign seriously without panicking — and how did you learn that?',
     ] },
   ],
   // ---------------------------------------------------------------- 🧐 myth or fact
@@ -698,6 +727,19 @@ window.GS_ACTIVITIES = {
     { cat: 'Recovery', s: 'Taking care of your sleep, food and movement supports recovery.', fact: true, why: 'A healthy body helps your mood, focus and ability to handle stress.' },
     { cat: 'Recovery', s: 'You have to do recovery alone to prove you\'re strong.', fact: false, why: 'Nobody does it alone. Support from others is a strength, not a weakness.' },
     { cat: 'Recovery', s: 'Celebrating small wins can help keep you going.', fact: true, why: 'Noticing progress — even small steps — builds confidence and motivation.' },
+    // Early Warning Signs
+    { cat: 'Early Warning Signs', s: 'Warning signs only matter when things are very serious.', fact: false, why: 'Warning signs are early signals meant to get your attention BEFORE things get serious. The earlier you notice, the more options you have.' },
+    { cat: 'Early Warning Signs', s: 'If you\'re doing well in recovery, you won\'t have warning signs.', fact: false, why: 'Warning signs are part of being human. They don\'t mean your recovery is failing — they mean your system is working.' },
+    { cat: 'Early Warning Signs', s: 'Warning signs are easy to miss, minimize or explain away.', fact: true, why: 'That\'s why learning yours matters — especially the ones that have been around for a while.' },
+    { cat: 'Early Warning Signs', s: 'Most warning signs are subtle, like feeling a little more tired or a bit more irritable.', fact: true, why: 'The quiet signals are the most important ones to learn.' },
+    { cat: 'Early Warning Signs', s: 'Telling someone about a warning sign means you\'re weak or in crisis.', fact: false, why: 'Sharing a warning sign is exactly what the skill ladder calls for — it\'s strength and self-awareness.' },
+    { cat: 'Early Warning Signs', s: 'Everyone has warning signs, whatever their background.', fact: true, why: 'They look different for different people, but every person has them.' },
+    { cat: 'Early Warning Signs', s: 'Once you\'ve identified your warning signs, you never need to revisit them.', fact: false, why: 'Warning signs can shift over time. Checking in on them regularly keeps your awareness sharp.' },
+    { cat: 'Early Warning Signs', s: 'You can build your own awareness instead of depending on others to notice.', fact: true, why: 'Others sometimes notice first, but learning your own signals puts you in the driver\'s seat.' },
+    { cat: 'Early Warning Signs', s: 'Acting on a small warning sign is overreacting.', fact: false, why: 'Acting early is the goal. A small response now is far easier than a big response later.' },
+    { cat: 'Early Warning Signs', s: 'Warning signs are the same for everyone.', fact: false, why: 'Warning signs are personal. Your job is to know YOUR signals.' },
+    { cat: 'Early Warning Signs', s: 'Warning signs can be present even when you feel fine.', fact: true, why: 'That\'s why regular self-check-ins matter — not just when things feel hard.' },
+    { cat: 'Early Warning Signs', s: 'Warning signs only show up during stressful life events.', fact: false, why: 'They can appear any time, even when life looks fine from the outside.' },
   ],
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
@@ -817,5 +859,10 @@ window.GS_ACTIVITIES = {
     'a second chance in my life, because…',
     'something I can enjoy now that I couldn\'t before, because…',
     'the courage it took to start, because…',
+    'a sign I noticed in time, because…',
+    'someone who checks in on me, because…',
+    'my body, for letting me know when I need rest, because…',
+    'a daily check-in that helps me, because…',
+    'a person I can tell when something feels off, because…',
   ],
 };
