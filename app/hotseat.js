@@ -80,7 +80,7 @@ App.screens.hotseatPlay = (el, opts) => {
   const who = teams.find(t => t.id === opts.who);
   App.inGame = !!who;
   if (who) Scores.setActive(who.id);
-  let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false }, hidden = new Set(), timerId, left, paused = false, sT;
+  let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false, google: false }, hidden = new Set(), timerId, left, paused = false, sT;
   const L = ['A', 'B', 'C', 'D'];
   const won = () => qi > 0 ? ladder[qi - 1] : 0;
   const banked = () => { const m = safe.filter(n => n <= qi).pop(); return m ? ladder[m - 1] : 0; };
@@ -100,6 +100,7 @@ App.screens.hotseatPlay = (el, opts) => {
             <button class="hs-life" id="hFifty" title="50:50 — remove two wrong answers">50:50</button>
             <button class="hs-life" id="hAsk" title="Ask the Group — everyone votes">👥</button>
             <button class="hs-life" id="hPhone" title="Phone a Peer — 30 seconds with one person">📞</button>
+            <button class="hs-life" id="hGoogle" title="Google It — 30 seconds to look it up">🔍</button>
           </div>
           <div class="hs-for" id="hFor"></div>
           <div class="spacer"></div>
@@ -135,7 +136,7 @@ App.screens.hotseatPlay = (el, opts) => {
     if (b) b.innerHTML = `<span>Won <b>${fmt(won())}</b></span><span>🛡 Safe <b>${fmt(banked())}</b></span>`;
   }
   function lifelines() {
-    [['hFifty', 'fifty'], ['hAsk', 'ask'], ['hPhone', 'phone']].forEach(([id, k]) => { const b = $('#' + id, el); b.classList.toggle('used', used[k]); b.disabled = used[k] || phase !== 'ask'; });
+    [['hFifty', 'fifty'], ['hAsk', 'ask'], ['hPhone', 'phone'], ['hGoogle', 'google']].forEach(([id, k]) => { const b = $('#' + id, el); b.classList.toggle('used', used[k]); b.disabled = used[k] || phase !== 'ask'; });
     $('#hWalk', el).disabled = phase !== 'ask' || qi === 0;
   }
 
@@ -272,6 +273,20 @@ App.screens.hotseatPlay = (el, opts) => {
     const end = () => { clearInterval(pT); over.hidden = true; };
     $('#hDone', over).onclick = end;
     pT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hPhoneClock', over), t, 30, false); if (t <= 0) { clearInterval(pT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
+  };
+  $('#hGoogle', el).onclick = () => {
+    if (used.google || phase !== 'ask') return;
+    used.google = true; lifelines(); Sfx.ding();
+    const over = $('#hOver', el); over.hidden = false;
+    let t = 30, gT;
+    over.innerHTML = `<div class="hs-pop hs-askpop"><h2>🔍 Google It</h2>
+      <div class="hs-askq">${esc(q.question)}</div>
+      <p>You have 30 seconds to look it up on a phone or computer — go, go, go!</p>
+      <div class="hs-google-opts">${L.map((l, i) => hidden.has(i) ? '' : `<span><b>${l}</b> ${esc(answers[i])}</span>`).join('')}</div>
+      ${RingClock.html('hGoogleClock', 30)}<div class="hs-pop-btns"><button class="btn lg pink" id="hDone">Done ✓</button></div></div>`;
+    const end = () => { clearInterval(gT); over.hidden = true; };
+    $('#hDone', over).onclick = end;
+    gT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hGoogleClock', over), t, 30, false); if (t <= 0) { clearInterval(gT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
   };
   $('#hWalk', el).onclick = () => {
     if (phase !== 'ask' || qi === 0) return;
