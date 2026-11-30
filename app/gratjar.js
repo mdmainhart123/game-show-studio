@@ -4,6 +4,11 @@ App.screens.gratjar = (el) => {
   const S = window.GS_ACTIVITIES.gratitude;
   const COLORS = ['#ffd23f', '#ff8fab', '#7bdff2', '#b2f7a5', '#cdb4ff', '#ffb38a'];
   let deck = shuffle(S.slice()), di = 0, slip = null, filled = [], phase = 'idle';
+  // the jar starts about half full of folded slips, so the cat has a pile to pick from
+  const PILE_ROWS = 6, PER_ROW = 5;
+  const pile = Array.from({ length: PILE_ROWS * PER_ROW }, (_, k) => ({ c: COLORS[(k * 7 + 3) % COLORS.length], r: Math.round(Math.random() * 40 - 20), dx: Math.round(Math.random() * 8 - 4) }));
+  const slipXY = (k, dx = 0) => { const row = Math.floor(k / PER_ROW), col = k % PER_ROW; return [40 + col * 34 + (row % 2 ? 14 : 0) + dx, 268 - row * 16]; };
+  const pileTopY = () => slipXY(pile.length + filled.length - 1)[1];   // top of the heap, in jar units
   el.innerHTML = `
     <div class="gj">
       <div class="gj-left">
@@ -29,9 +34,11 @@ App.screens.gratjar = (el) => {
   function paintJar(dropNew) {
     const g = $('#gjSlips', el);
     // slips stack up from the bottom of the jar, a few per row, tilted a little
-    g.innerHTML = filled.map((f, k) => {
-      const row = Math.floor(k / 5), col = k % 5;
-      const x = 40 + col * 34 + (row % 2 ? 14 : 0), y = 268 - row * 16;
+    g.innerHTML = pile.map((f, k) => {
+      const [x, y] = slipXY(k, f.dx);
+      return `<rect class="gj-s pile" x="${x}" y="${y}" width="30" height="14" rx="3" fill="${f.c}" transform="rotate(${f.r} ${x + 15} ${y + 7})"/>`;
+    }).join('') + filled.map((f, k) => {
+      const [x, y] = slipXY(pile.length + k);
       return `<rect class="gj-s${dropNew && k === filled.length - 1 ? ' drop' : ''}" x="${x}" y="${y}" width="30" height="14" rx="3" fill="${f.c}" transform="rotate(${f.r} ${x + 15} ${y + 7})"/>`;
     }).join('');
     $('#gjN', el).textContent = filled.length;
@@ -63,7 +70,7 @@ App.screens.gratjar = (el) => {
     const ch = crane.getBoundingClientRect().height;
     crane.style.left = (J.left - L.left + J.width / 2) + 'px';
     const off = -(L.top + ch + 40);                       // fully above the top of the screen
-    const inside = (J.top - L.top) + J.height * 0.84 - ch;   // mouth reaches down to the slips
+    const inside = (J.top - L.top) + J.height * (Math.min(250, pileTopY() + 10) / 300) - ch;   // mouth reaches the top of the pile
     if (typeof tmMeow === 'function') { tmMeow(0.05); tmMeow(0.8); }
     const down = crane.animate([{ transform: `translateY(${off}px)` }, { transform: `translateY(${inside}px)` }], { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
     down.onfinish = () => {

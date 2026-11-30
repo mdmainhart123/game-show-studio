@@ -2285,3 +2285,4 @@ input.tm-num { display: block; }
 .gj-jar.open .gj-lid { transform: translate(-6px, -22px) rotate(-12deg); }
 .snd-btn.off { opacity: .75; box-shadow: inset 0 0 0 2px rgba(255,90,90,.6); }
 .snd-btn.off { opacity: .8; box-shadow: inset 0 0 0 2px rgba(255,90,90,.6); }
+.gj-s.pile { stroke: rgba(0,0,0,.22); }
