@@ -29,7 +29,8 @@ function tmMeow(when = 0) {
 
 App.screens.timer = (el) => {
   const T = BigTimer, s = App.data.settings;
-  if (!T.total) { T.h = s.tmH ?? 0; T.m = s.tmM ?? 10; T.sec = s.tmS ?? 0; }
+  if (!T.total) { T.h = 0; T.m = 3; T.sec = 0; }   // every visit starts at 3:00 (unless a timer is already going)
+  const catName = () => (s.tmCatName || 'CAT').toUpperCase();
   App.gameBar({ title: '⏱ Timer' });
   el.innerHTML = `
     <div class="tm">
@@ -47,12 +48,11 @@ App.screens.timer = (el) => {
       <div class="tm-acts">
         <button class="btn xl pink" id="tmGo"></button>
         <button class="btn lg ghost" id="tmReset">↺ Reset</button>
-        <div class="tm-presets" id="tmPresets">${[[0, 5], [0, 10], [0, 15], [0, 30], [1, 0]].map(([h, m]) => `<button class="ps-chip" data-h="${h}" data-m="${m}">${h ? h + ' hr' : m + ' min'}</button>`).join('')}</div>
       </div>
       <div class="tm-track" id="tmTrack">
         <div class="tm-lane"></div>
         <div class="tm-start">START</div>
-        <div class="tm-bowl" aria-hidden="true">
+        <button class="tm-bowl" id="tmBowl" title="Click to name the cat" aria-label="Name the cat">
           <svg viewBox="0 0 120 70">
             <g class="tm-kibble">
               <circle cx="34" cy="30" r="7" fill="#b5651d"/><circle cx="48" cy="24" r="7" fill="#c97a2b"/><circle cx="62" cy="27" r="7" fill="#a0522d"/>
@@ -61,10 +61,10 @@ App.screens.timer = (el) => {
             </g>
             <path d="M8 34 H112 L100 64 Q98 68 92 68 H28 Q22 68 20 64 Z" fill="#e8475f"/>
             <rect x="4" y="30" width="112" height="9" rx="4.5" fill="#ff6b81"/>
-            <text x="60" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#fff" letter-spacing="1">CAT</text>
+            <text id="tmName" x="60" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#fff" letter-spacing="1" textLength="" lengthAdjust="spacingAndGlyphs"></text>
           </svg>
           <div class="tm-noms" id="tmNoms"></div>
-        </div>
+        </button>
         <div class="tm-runner" id="tmRunner" role="slider" aria-label="Drag the cat to change the time left" tabindex="0">🐈</div>
       </div>
     </div>`;
@@ -93,7 +93,6 @@ App.screens.timer = (el) => {
     track.classList.toggle('done', T.done);
     $('#tmGo', el).innerHTML = T.done ? '🔁 Run it again' : T.running ? '⏸ Pause <kbd>Space</kbd>' : T.total ? '▶ Resume <kbd>Space</kbd>' : '▶ Start <kbd>Space</kbd>';
     $('#tmGo', el).disabled = editing && !(T.h || T.m || T.sec);
-    $('#tmPresets', el).hidden = !editing;
     $('#tmMsg', el).innerHTML = T.done ? '🐈 Dinner time! Time’s up!' : !T.total ? 'Tap the hours, minutes or seconds to set the timer — or drag the cat' : T.running ? '' : '⏸ Paused';
   }
   function loop() {
@@ -189,7 +188,25 @@ App.screens.timer = (el) => {
     inp.onblur = commit;
     inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
   });
-  $$('#tmPresets .ps-chip', el).forEach(b => b.onclick = () => { T.h = +b.dataset.h; T.m = +b.dataset.m; T.sec = 0; Sfx.click(); paint(); });
+  // the cat's name goes on the food bowl — click the bowl to change it
+  function paintName() {
+    const n = catName(), t = $('#tmName', el);
+    t.textContent = n;
+    if (n.length > 6) t.setAttribute('textLength', n.length > 11 ? 84 : 74); else t.removeAttribute('textLength');
+    t.setAttribute('font-size', n.length > 12 ? 10 : n.length > 9 ? 11 : 13);
+  }
+  $('#tmBowl', el).onclick = () => {
+    const m = Modal.open({
+      title: '🐈 Name the cat',
+      body: `<p style="margin:0 0 10px">The name goes on the food bowl.</p><input class="input" id="tmNameIn" maxlength="16" value="${esc(s.tmCatName || '')}" placeholder="CAT" style="font-size:24px;text-transform:uppercase">`,
+      actions: [
+        { label: 'Cancel', cls: 'ghost' },
+        { label: 'Save name', cls: 'pink', onClick: (c, body) => { s.tmCatName = $('#tmNameIn', body).value.trim(); App.save(); paintName(); c(); if (s.tmCatName) tmMeow(0); } },
+      ],
+    });
+    $('#tmNameIn', m.el).addEventListener('keydown', e => { if (e.key === 'Enter') $$('.actions .btn', m.el)[1].click(); });
+  };
+  paintName();
   const onKey = e => {
     if (Modal.stack.length || Menu.isOpen() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code === 'Space') { e.preventDefault(); e.target.blur?.(); toggle(); }

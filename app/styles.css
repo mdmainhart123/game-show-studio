@@ -2242,7 +2242,8 @@ input.tm-num { display: block; }
 
 /* Timer: cat + food bowl */
 .tm-track { --bowl: clamp(84px, 9vw, 140px); }
-.tm-bowl { position: absolute; right: 0; bottom: 4px; width: var(--bowl); }
+.tm-bowl { position: absolute; right: 0; bottom: 4px; width: var(--bowl); padding: 0; border: 0; background: none; cursor: pointer; color: inherit; }
+.tm-bowl:hover svg, .tm-bowl:focus-visible svg { filter: drop-shadow(0 0 8px rgba(255,210,63,.7)); }
 .tm-bowl svg { display: block; width: 100%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .tm-kibble { transform-origin: 60px 40px; }
 .tm-track.done .tm-kibble { animation: tmKibble 2.4s ease-in-out infinite; }
