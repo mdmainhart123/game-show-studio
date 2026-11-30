@@ -2283,3 +2283,5 @@ input.tm-num { display: block; }
 .gj-crane.grab .gj-crane-slip { transform: rotate(8deg) scale(1); }
 .gj-lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
 .gj-jar.open .gj-lid { transform: translate(-6px, -22px) rotate(-12deg); }
+.snd-btn.off { opacity: .75; box-shadow: inset 0 0 0 2px rgba(255,90,90,.6); }
+.snd-btn.off { opacity: .8; box-shadow: inset 0 0 0 2px rgba(255,90,90,.6); }

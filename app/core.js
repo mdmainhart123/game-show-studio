@@ -1,4 +1,4 @@
-const APP_VERSION = '20261130-1816'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261130-1818'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -40,6 +40,8 @@ const App = {
     try { history.replaceState({ gss: 1 }, ''); history.pushState({ gss: 2 }, ''); } catch (e) {}
     window.addEventListener('popstate', () => { try { history.pushState({ gss: 2 }, ''); } catch (e) {} this.goBack(); });
     $('#fsBtn').onclick = () => this.toggleFullscreen();
+    $('#sndBtn').onclick = () => this.setSound(!this.data.settings.sound);
+    this.paintSound();
     $('#menuBtn').onclick = () => { if (!(typeof Demo !== 'undefined' && Demo.running)) Menu.open(); };
     document.addEventListener('keydown', e => {
       if (e.key === 'F11') { e.preventDefault(); this.toggleFullscreen(); }
@@ -176,6 +178,18 @@ const App = {
     if (now) write(); else this._saveT = setTimeout(write, 250);
   },
 
+  // 🔊 / 🔇 — one place to flip sound on or off (top bar, Menu and Settings all use this)
+  setSound(on) {
+    this.data.settings.sound = !!on; this.save(); this.paintSound();
+    try { on ? Sfx.ctx?.resume() : Sfx.ctx?.suspend(); } catch (e) {}
+    if (on) Sfx.click();
+    toast(on ? '🔊 Sound on' : '🔇 Sound off');
+  },
+  paintSound() {
+    const b = $('#sndBtn'), on = !!this.data?.settings.sound;
+    if (b) { b.textContent = on ? '🔊' : '🔇'; b.classList.toggle('off', !on); b.title = on ? 'Sound is on — tap to mute' : 'Sound is off — tap to turn it on'; }
+    const mi = document.getElementById('mSound'); if (mi) mi.textContent = on ? '🔊 Sound on' : '🔇 Sound off';
+  },
   async toggleFullscreen() {
     if (window.api) return window.api.toggleFullscreen();
     if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
@@ -660,7 +674,7 @@ App.screens.settings = (el) => {
   on('sVowel', v => s.vowelCost = +v);
   on('sBonus', v => s.wheelBonus = v === '1');
   on('sFinal', v => s.finalRound = v === '1');
-  on('sSound', v => s.sound = v === '1');
+  on('sSound', v => { s.sound = v === '1'; App.paintSound(); });
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
 };
 
@@ -732,7 +746,7 @@ const Menu = {
     $$('[data-demo]', back).forEach(b => b.onclick = () => go(() => Demo.start(b.dataset.demo)));
     q('mHelp').onclick = () => { this.close(); showHelp(); };
     q('mKey').onclick = () => { this.close(); answerKey(); };
-    q('mSound').onclick = () => { s.sound = !s.sound; App.save(); q('mSound').textContent = s.sound ? '🔊 Sound on' : '🔇 Sound off'; };
+    q('mSound').onclick = () => App.setSound(!s.sound);
     $$('[data-look]', back).forEach(b => b.onclick = async () => {
       if (b.dataset.look === App.look) return;
       this.close();
