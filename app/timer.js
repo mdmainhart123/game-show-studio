@@ -1,13 +1,34 @@
-// ⏱ Standalone timer — big editable hours/minutes, seconds count down, and a runner that
-// travels along a track to the finish line over the length of the timer.
-// The timer keeps running if you leave the screen and come back.
+// ⏱ Standalone timer — big editable hours/minutes, seconds count down, and a cat that walks
+// to its food bowl over the length of the timer. When it gets there: two meows and dinner time.
+// Drag the cat back and forth to change the time left. Keeps running if you leave the screen.
 const BigTimer = { total: 0, left: 0, endAt: 0, running: false, done: false, h: 0, m: 10 };
-const TM_RUNNERS = ['🐈', '🏃', '🐢', '🐎', '🚗', '🚀', '🐌', '🦆', '🚂'];
+
+// a synthesized "meow": a quick pitch rise then a long fall, through a soft filter
+function tmMeow(when = 0) {
+  if (!App.data?.settings.sound) return;
+  try {
+    Sfx.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const c = Sfx.ctx, t = c.currentTime + when;
+    const o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+    o.type = 'sawtooth'; o2.type = 'triangle';
+    [[o, 1], [o2, 2]].forEach(([osc, k]) => {
+      osc.frequency.setValueAtTime(520 * k, t);
+      osc.frequency.linearRampToValueAtTime(880 * k, t + 0.14);
+      osc.frequency.linearRampToValueAtTime(760 * k, t + 0.3);
+      osc.frequency.exponentialRampToValueAtTime(430 * k, t + 0.62);
+    });
+    f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(1400, t); f.frequency.linearRampToValueAtTime(2200, t + 0.15); f.frequency.linearRampToValueAtTime(1100, t + 0.6);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.06);
+    g.gain.setValueAtTime(0.35, t + 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.66);
+    const g2 = c.createGain(); g2.gain.value = 0.25;
+    o.connect(f); o2.connect(g2).connect(f); f.connect(g).connect(c.destination);
+    o.start(t); o2.start(t); o.stop(t + 0.7); o2.stop(t + 0.7);
+  } catch (e) {}
+}
 
 App.screens.timer = (el) => {
   const T = BigTimer, s = App.data.settings;
-  if (!s.tmCat) { s.tmCat = 1; s.tmRunner = '🐈'; }  // the cat is the default runner
-  let runner = TM_RUNNERS.includes(s.tmRunner) ? s.tmRunner : TM_RUNNERS[0];
   if (!T.total) { T.h = s.tmH ?? 0; T.m = s.tmM ?? 10; }
   App.gameBar({ title: '⏱ Timer' });
   el.innerHTML = `
@@ -30,14 +51,26 @@ App.screens.timer = (el) => {
       <div class="tm-track" id="tmTrack">
         <div class="tm-lane"></div>
         <div class="tm-start">START</div>
-        <div class="tm-finish" aria-hidden="true"></div>
-        <button class="tm-runner" id="tmRunner" data-r="${runner}" title="Tap to change the runner">${runner}</button>
+        <div class="tm-bowl" aria-hidden="true">
+          <svg viewBox="0 0 120 70">
+            <g class="tm-kibble">
+              <circle cx="34" cy="30" r="7" fill="#b5651d"/><circle cx="48" cy="24" r="7" fill="#c97a2b"/><circle cx="62" cy="27" r="7" fill="#a0522d"/>
+              <circle cx="76" cy="23" r="7" fill="#c97a2b"/><circle cx="88" cy="30" r="7" fill="#b5651d"/><circle cx="55" cy="16" r="6" fill="#d98c3a"/>
+              <circle cx="70" cy="15" r="6" fill="#b5651d"/><circle cx="42" cy="34" r="6" fill="#a0522d"/><circle cx="80" cy="35" r="6" fill="#d98c3a"/>
+            </g>
+            <path d="M8 34 H112 L100 64 Q98 68 92 68 H28 Q22 68 20 64 Z" fill="#e8475f"/>
+            <rect x="4" y="30" width="112" height="9" rx="4.5" fill="#ff6b81"/>
+            <text x="60" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#fff" letter-spacing="1">CAT</text>
+          </svg>
+          <div class="tm-noms" id="tmNoms"></div>
+        </div>
+        <div class="tm-runner" id="tmRunner" role="slider" aria-label="Drag the cat to change the time left" tabindex="0">🐈</div>
       </div>
     </div>`;
-  const $h = $('#tmH', el), $m = $('#tmM', el), $s = $('#tmS', el), clock = $('#tmClock', el);
+  const $h = $('#tmH', el), $m = $('#tmM', el), $s = $('#tmS', el), clock = $('#tmClock', el), cat = $('#tmRunner', el), track = $('#tmTrack', el);
   const pad = n => String(n).padStart(2, '0');
   const clamp = (v, max) => Math.max(0, Math.min(max, Math.floor(+v || 0)));
-  let tick;
+  let tick, dragging = false, nomT;
 
   function paint() {
     const editing = !T.running && !T.total;
@@ -50,40 +83,92 @@ App.screens.timer = (el) => {
     if (document.activeElement !== $m) $m.value = pad(m);
     $h.readOnly = $m.readOnly = !editing;
     $s.textContent = pad(sec);
-    const warn = T.total && !T.done && T.left <= 60, last10 = T.total && !T.done && T.left <= 10;
-    clock.classList.toggle('warn', !!warn); clock.classList.toggle('last', !!last10);
+    clock.classList.toggle('warn', !!(T.total && !T.done && T.left <= 60));
+    clock.classList.toggle('last', !!(T.total && !T.done && T.left <= 10));
     clock.classList.toggle('done', T.done);
-    // runner position along the track
-    const frac = T.total ? Math.min(1, 1 - T.left / T.total) : 0;
-    $('#tmRunner', el).style.setProperty('--p', frac);
-    $('#tmRunner', el).classList.toggle('moving', T.running);
+    cat.style.setProperty('--p', T.total ? Math.min(1, 1 - T.left / T.total) : 0);
+    cat.classList.toggle('moving', T.running && !dragging);
+    cat.classList.toggle('eating', T.done);
+    track.classList.toggle('done', T.done);
     $('#tmGo', el).innerHTML = T.done ? '🔁 Run it again' : T.running ? '⏸ Pause <kbd>Space</kbd>' : T.total ? '▶ Resume <kbd>Space</kbd>' : '▶ Start <kbd>Space</kbd>';
     $('#tmGo', el).disabled = editing && !(T.h || T.m);
     $('#tmPresets', el).hidden = !editing;
-    $('#tmMsg', el).innerHTML = T.done ? '🏁 Time’s up!' : !T.total ? 'Tap the hours or minutes to set the timer' : T.running ? '' : '⏸ Paused';
+    $('#tmMsg', el).innerHTML = T.done ? '🐈 Dinner time! Time’s up!' : !T.total ? 'Tap the hours or minutes to set the timer — or drag the cat' : T.running ? '' : '⏸ Paused';
   }
   function loop() {
-    if (!T.running) return;
+    if (!T.running || dragging) return;
     T.left = Math.max(0, (T.endAt - Date.now()) / 1000);
     if (T.left <= 0) finish();
     paint();
   }
+  function ensureTotal() {
+    if (T.total) return true;
+    T.total = T.h * 3600 + T.m * 60; T.left = T.total;
+    if (!T.total) return false;
+    s.tmH = T.h; s.tmM = T.m; App.save(); return true;
+  }
   function start() {
-    if (T.done) { reset(); }
-    if (!T.total) { T.total = T.h * 3600 + T.m * 60; T.left = T.total; if (!T.total) return; s.tmH = T.h; s.tmM = T.m; App.save(); }
+    if (T.done) reset();
+    if (!ensureTotal()) return;
     T.endAt = Date.now() + T.left * 1000; T.running = true; Sfx.click();
     clearInterval(tick); tick = setInterval(loop, 200); paint();
   }
   function pause() { if (!T.running) return; loop(); T.running = false; clearInterval(tick); Sfx.click(); paint(); }
-  function reset() { T.running = false; T.done = false; T.total = 0; T.left = 0; clearInterval(tick); paint(); }
+  function reset() { T.running = false; T.done = false; T.total = 0; T.left = 0; clearInterval(tick); stopNoms(); paint(); }
   function finish() {
     T.running = false; T.done = true; T.left = 0; clearInterval(tick);
-    Sfx.fanfare(); confetti(3000);
+    tmMeow(0.15); tmMeow(0.95); confetti(2500); startNoms(); paint();
   }
+  // little "nom" bubbles while the cat eats
+  function startNoms() {
+    stopNoms(); let k = 0;
+    nomT = setInterval(() => {
+      const box = $('#tmNoms', el); if (!box || !T.done) return stopNoms();
+      const n = document.createElement('span'); n.className = 'tm-nom';
+      n.textContent = k++ % 3 === 2 ? '😋' : 'nom';
+      n.style.left = (10 + Math.random() * 60) + '%';
+      box.appendChild(n); setTimeout(() => n.remove(), 1400);
+    }, 550);
+  }
+  function stopNoms() { clearInterval(nomT); nomT = null; const box = $('#tmNoms', el); if (box) box.innerHTML = ''; }
+
+  // drag the cat: its spot on the track sets how much time is left
+  function fracFromEvent(e) {
+    const r = track.getBoundingClientRect(), catW = cat.getBoundingClientRect().width, bowlW = $('.tm-bowl', el).getBoundingClientRect().width;
+    const usable = r.width - bowlW - catW * 0.55;
+    return Math.max(0, Math.min(1, (e.clientX - r.left - catW / 2) / usable));
+  }
+  function setFrac(p) {
+    if (!ensureTotal()) return;
+    const wasDone = T.done;
+    T.left = Math.round(T.total * (1 - p));
+    if (T.left <= 0) { if (!wasDone) { T.left = 0; finish(); } return; }
+    if (wasDone) { T.done = false; stopNoms(); }
+    if (T.running) T.endAt = Date.now() + T.left * 1000;
+    paint();
+  }
+  cat.addEventListener('pointerdown', e => {
+    e.preventDefault(); dragging = true; cat.setPointerCapture(e.pointerId); cat.classList.add('drag');
+    ensureTotal(); paint();
+  });
+  cat.addEventListener('pointermove', e => { if (dragging) setFrac(fracFromEvent(e)); });
+  const endDrag = e => {
+    if (!dragging) return; dragging = false; cat.classList.remove('drag');
+    try { cat.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (T.running && T.left > 0) T.endAt = Date.now() + T.left * 1000;
+    paint();
+  };
+  cat.addEventListener('pointerup', endDrag); cat.addEventListener('pointercancel', endDrag);
+  cat.addEventListener('keydown', e => {   // arrow keys nudge the cat by a minute
+    if (!/Arrow(Left|Right)/.test(e.key) || !ensureTotal()) return;
+    e.preventDefault(); e.stopPropagation();
+    const left = Math.max(0, Math.min(T.total, T.left + (e.key === 'ArrowLeft' ? 60 : -60)));
+    setFrac(1 - left / T.total);
+  });
+
   const toggle = () => T.running ? pause() : start();
   $('#tmGo', el).onclick = toggle;
   $('#tmReset', el).onclick = () => { reset(); Sfx.click(); };
-  // editing hours / minutes
   $$('.tm-step[data-u]', el).forEach(b => b.onclick = () => {
     if (T.running || T.total) return;
     const u = b.dataset.u, d = +b.dataset.d;
@@ -101,19 +186,16 @@ App.screens.timer = (el) => {
       fresh = false; inp.value = v.slice(-2);
     };
     inp.onblur = commit;
-    inp.onkeydown = e => { if (e.key === 'Enter') { inp.blur(); } };
+    inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
   });
   $$('#tmPresets .ps-chip', el).forEach(b => b.onclick = () => { T.h = +b.dataset.h; T.m = +b.dataset.m; Sfx.click(); paint(); });
-  $('#tmRunner', el).onclick = () => {
-    runner = TM_RUNNERS[(TM_RUNNERS.indexOf(runner) + 1) % TM_RUNNERS.length];
-    $('#tmRunner', el).textContent = runner; $('#tmRunner', el).dataset.r = runner; s.tmRunner = runner; App.save();
-  };
   const onKey = e => {
     if (Modal.stack.length || Menu.isOpen() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code === 'Space') { e.preventDefault(); e.target.blur?.(); toggle(); }
     else if (/^r$/i.test(e.key)) reset();
   };
   document.addEventListener('keydown', onKey);
+  if (T.done) startNoms();
   if (T.running) { tick = setInterval(loop, 200); loop(); } else paint();
-  return () => { clearInterval(tick); document.removeEventListener('keydown', onKey); };
+  return () => { clearInterval(tick); stopNoms(); document.removeEventListener('keydown', onKey); };
 };
