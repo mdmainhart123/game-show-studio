@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-02-peer-pressure-harder",
+ "id": "matt-2026-12-02-no-substance-refs",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -7056,8 +7056,9 @@ window.GS_MY_CONTENT = {
      "board": "Holiday Stress",
      "category": "Self-Care and Recovery",
      "value": 300,
-     "clue": "Bringing your own favorite non-alcoholic drink to a gathering is part of this",
-     "answer": "A sober plan"
+     "clue": "Deciding ahead of time who you'll talk to and when you'll leave a gathering",
+     "answer": "A holiday game plan",
+     "rev": 2
     },
     {
      "id": "skw0fqhsb8pk",
@@ -32290,15 +32291,16 @@ window.GS_MY_CONTENT = {
      "question": "How CAN social media support recovery?",
      "answer": "Online recovery communities offer support 24/7",
      "wrong": [
-      "Following accounts that glamorize drinking",
+      "Following accounts that glamorize old habits",
       "Reading news comment sections",
-      "Watching ads for alcohol"
+      "Scrolling late into the night"
      ],
      "category": "Media Literacy",
      "time": 20,
      "sets": [
       "Media Literacy"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "92addh0k80qw",
@@ -34268,7 +34270,7 @@ window.GS_MY_CONTENT = {
     {
      "id": "vp2birsjdt4b",
      "question": "The social media reward loop uses the same brain system as what?",
-     "answer": "Habits and addictive behaviors",
+     "answer": "Other hard-to-break habits",
      "wrong": [
       "Reading a book",
       "Taking a walk",
@@ -34278,7 +34280,8 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Social Media & Mental Health"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "ab12mec3dt4b",
@@ -37438,7 +37441,7 @@ window.GS_MY_CONTENT = {
      "question": "In recovery, peer pressure is best defined as…",
      "answer": "Any pull against your recovery goals",
      "wrong": [
-      "Strangers pushing you to use",
+      "Only strangers you've just met",
       "Advice from people who care about you",
       "Feeling nervous in social settings"
      ],
@@ -37448,16 +37451,16 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "nz97osc7sj2x",
      "question": "Which of these is INDIRECT pressure?",
-     "answer": "Feeling you should drink to fit in",
+     "answer": "Feeling you should go along to fit in",
      "wrong": [
-      "A friend handing you a drink",
+      "A friend saying 'you have to come tonight'",
       "A cousin asking you to skip a meeting",
-      "A coworker saying 'you'll be fine, just one'"
+      "A coworker saying 'you'll be fine, just this once'"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37465,7 +37468,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 3,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "6kddsh8zi9pj",
@@ -37726,11 +37729,11 @@ window.GS_MY_CONTENT = {
     {
      "id": "5xn8y4f57179",
      "question": "Which of these is DIRECT pressure?",
-     "answer": "A friend saying 'come on, just one'",
+     "answer": "A friend saying 'come on, just this once'",
      "wrong": [
       "Feeling out of place at a party",
       "Wondering what old friends think of you",
-      "Seeing everyone else holding a drink"
+      "Noticing everyone else seems to be having fun"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37738,7 +37741,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "c8ouc5urewyj",
@@ -42484,18 +42487,19 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "0058b9i4km2u",
-     "question": "Chronic loneliness has been compared to the health effects of…",
-     "answer": "Smoking about 15 cigarettes a day",
+     "question": "Chronic loneliness has been linked to a higher risk of…",
+     "answer": "Heart disease and stroke",
      "wrong": [
-      "A high-fat diet",
-      "One bad night's sleep",
+      "Stronger immunity",
+      "Better sleep",
       "Nothing physical"
      ],
      "category": "Loneliness",
      "time": 20,
      "sets": [
       "Loneliness"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "6tq64tqaeu30",
@@ -44248,7 +44252,7 @@ window.GS_MY_CONTENT = {
      "answer": "Thinking 'they'll think I'm boring if I leave early'",
      "wrong": [
       "A friend texting 'come out tonight'",
-      "A cousin offering you a drink",
+      "A cousin pushing you to stay out late",
       "A group chat planning a party you'll feel left out of"
      ],
      "category": "Peer Pressure & Recovery",
@@ -44257,7 +44261,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 4,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "7p4xyatfyooi",
@@ -50283,8 +50287,9 @@ window.GS_MY_CONTENT = {
      "board": "Holiday Stress",
      "category": "Self-Care and Recovery",
      "value": 300,
-     "clue": "Bringing your own favorite non-alcoholic drink to a gathering is part of this",
-     "answer": "A sober plan"
+     "clue": "Deciding ahead of time who you'll talk to and when you'll leave a gathering",
+     "answer": "A holiday game plan",
+     "rev": 2
     },
     {
      "id": "wywuv7brb9jx",
@@ -73422,15 +73427,16 @@ window.GS_MY_CONTENT = {
      "question": "How CAN social media support recovery?",
      "answer": "Online recovery communities offer support 24/7",
      "wrong": [
-      "Following accounts that glamorize drinking",
+      "Following accounts that glamorize old habits",
       "Reading news comment sections",
-      "Watching ads for alcohol"
+      "Scrolling late into the night"
      ],
      "category": "Media Literacy",
      "time": 20,
      "sets": [
       "Media Literacy"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "q10u6ee383oq",
@@ -75400,7 +75406,7 @@ window.GS_MY_CONTENT = {
     {
      "id": "3uh5gtwhdw0v",
      "question": "The social media reward loop uses the same brain system as what?",
-     "answer": "Habits and addictive behaviors",
+     "answer": "Other hard-to-break habits",
      "wrong": [
       "Reading a book",
       "Taking a walk",
@@ -75410,7 +75416,8 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Social Media & Mental Health"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "glvvttmzdw0v",
@@ -78570,7 +78577,7 @@ window.GS_MY_CONTENT = {
      "question": "In recovery, peer pressure is best defined as…",
      "answer": "Any pull against your recovery goals",
      "wrong": [
-      "Strangers pushing you to use",
+      "Only strangers you've just met",
       "Advice from people who care about you",
       "Feeling nervous in social settings"
      ],
@@ -78580,16 +78587,16 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "nz97osc7sj2x",
      "question": "Which of these is INDIRECT pressure?",
-     "answer": "Feeling you should drink to fit in",
+     "answer": "Feeling you should go along to fit in",
      "wrong": [
-      "A friend handing you a drink",
+      "A friend saying 'you have to come tonight'",
       "A cousin asking you to skip a meeting",
-      "A coworker saying 'you'll be fine, just one'"
+      "A coworker saying 'you'll be fine, just this once'"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78597,7 +78604,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 3,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "6kddsh8zi9pj",
@@ -78858,11 +78865,11 @@ window.GS_MY_CONTENT = {
     {
      "id": "5xn8y4f57179",
      "question": "Which of these is DIRECT pressure?",
-     "answer": "A friend saying 'come on, just one'",
+     "answer": "A friend saying 'come on, just this once'",
      "wrong": [
       "Feeling out of place at a party",
       "Wondering what old friends think of you",
-      "Seeing everyone else holding a drink"
+      "Noticing everyone else seems to be having fun"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78870,7 +78877,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "c8ouc5urewyj",
@@ -83616,18 +83623,19 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "0058b9i4km2u",
-     "question": "Chronic loneliness has been compared to the health effects of…",
-     "answer": "Smoking about 15 cigarettes a day",
+     "question": "Chronic loneliness has been linked to a higher risk of…",
+     "answer": "Heart disease and stroke",
      "wrong": [
-      "A high-fat diet",
-      "One bad night's sleep",
+      "Stronger immunity",
+      "Better sleep",
       "Nothing physical"
      ],
      "category": "Loneliness",
      "time": 20,
      "sets": [
       "Loneliness"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "6tq64tqaeu30",
@@ -85380,7 +85388,7 @@ window.GS_MY_CONTENT = {
      "answer": "Thinking 'they'll think I'm boring if I leave early'",
      "wrong": [
       "A friend texting 'come out tonight'",
-      "A cousin offering you a drink",
+      "A cousin pushing you to stay out late",
       "A group chat planning a party you'll feel left out of"
      ],
      "category": "Peer Pressure & Recovery",
@@ -85389,7 +85397,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 4,
-     "rev": 3
+     "rev": 4
     },
     {
      "id": "7p4xyatfyooi",
@@ -85548,7 +85556,7 @@ window.GS_MY_CONTENT = {
    "screen",
    "scroll",
    "think",
-   "addicted"
+   "hooked"
   ],
   "a bridge": [
    "cross",
@@ -88128,7 +88136,7 @@ window.GS_MY_CONTENT = {
   ],
   "milestone coin": [
    "recovery",
-   "sober",
+   "medal",
    "chip",
    "anniversary"
   ],
