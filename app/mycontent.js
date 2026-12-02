@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-11-30-early-warning-system",
+ "id": "matt-2026-12-02-hot-seat-levels",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -37446,7 +37446,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "nz97osc7sj2x",
@@ -37461,7 +37463,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "6kddsh8zi9pj",
@@ -37476,7 +37480,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "lf53m7dahhnm",
@@ -37491,7 +37497,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "2mnxnuoe74hv",
@@ -37506,7 +37514,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "vwczyqwri53z",
@@ -37521,7 +37531,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "sfpyc5ig8bwb",
@@ -37536,7 +37548,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "lvf789bfw7b2",
@@ -37551,7 +37565,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "jtgsz3o7ouw8",
@@ -37566,7 +37582,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "lj98r2w72r52",
@@ -37581,7 +37599,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "80za0lz3kgi3",
@@ -37596,7 +37616,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "f1f8opv400dy",
@@ -37611,7 +37633,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "axsyxddx5xdf",
@@ -37626,7 +37650,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "jrgrviznxc9b",
@@ -37642,7 +37668,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Peer Pressure & Recovery",
       "Toxic Relationships"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "7gvoov4t7zan",
@@ -37657,7 +37685,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "rfamcz7cqpge",
@@ -37672,7 +37702,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "1j14t8aqadje",
@@ -37687,7 +37719,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "5xn8y4f57179",
@@ -37702,7 +37736,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "c8ouc5urewyj",
@@ -37717,7 +37753,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "mj3zrg446jss",
@@ -37732,7 +37770,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "t7c1oyp84ju7",
@@ -37747,7 +37787,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "rh3c7etdz10l",
@@ -37762,7 +37804,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "xe23hvw01lja",
@@ -37777,7 +37821,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "gzm9u1w7jx37",
@@ -37792,7 +37838,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "4g4mv68p58s9",
@@ -38152,7 +38200,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "6o8mc569bxz3",
@@ -38167,7 +38217,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "kf9m12ogy3th",
@@ -38182,7 +38234,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "89yfk2wtuwtj",
@@ -38197,7 +38251,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "zyw1khfp0r4i",
@@ -38212,7 +38268,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "lh1wd4hgahmd",
@@ -38227,7 +38285,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "iwcog23nogl6",
@@ -38242,7 +38302,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "zqaf0831059y",
@@ -38257,7 +38319,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "0x17a2uqknyh",
@@ -38272,7 +38336,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "xfrctzn5bz7x",
@@ -38287,7 +38353,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "yh9hob5xt4fh",
@@ -38302,7 +38370,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "nhoo5cd6wk1p",
@@ -38317,7 +38387,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "937z89dwb5z8",
@@ -38332,7 +38404,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "l70ogxwlyb9n",
@@ -38347,7 +38421,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "unlklvrawmyj",
@@ -38362,7 +38438,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "459pila815v7",
@@ -38377,7 +38455,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "3ss05sf27h4g",
@@ -38392,7 +38472,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "rvj2f36xqf5w",
@@ -38407,7 +38489,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "6kgnc3gajmr2",
@@ -38422,7 +38506,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "fu96369tyrzu",
@@ -38437,7 +38523,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "sslbrcyafqyf",
@@ -38452,7 +38540,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "oisfhgixpt8y",
@@ -38467,7 +38557,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "tp25kfm4f480",
@@ -38482,7 +38574,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "9evu1mkw16wl",
@@ -38497,7 +38591,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "2kuezoscbpx0",
@@ -38512,7 +38608,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "vwo8n0s46c9n",
@@ -44063,6 +44161,166 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Early Warning System"
      ]
+    },
+    {
+     "id": "szs7avpw52ky",
+     "question": "According to flow research, flow is most likely when…",
+     "answer": "The challenge closely matches your skill level",
+     "wrong": [
+      "The task is as easy as possible",
+      "You're doing several things at once",
+      "Someone is timing you"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "fiwsx8er2sb4",
+     "question": "Which pair are BOTH active leisure?",
+     "answer": "Gardening and playing chess",
+     "wrong": [
+      "Watching TV and scrolling",
+      "Napping and gardening",
+      "Scrolling and hiking"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "nx7at3bhqi3w",
+     "question": "What is 'leisure guilt'?",
+     "answer": "Feeling you haven't earned the right to relax",
+     "wrong": [
+      "Regret after picking a bad hobby",
+      "Enjoying a hobby too much to stop",
+      "Feeling tired after having fun"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "hknx54rick4g",
+     "question": "What makes leisure 'restorative' instead of draining?",
+     "answer": "It refills your energy and leaves you calmer afterward",
+     "wrong": [
+      "It lasts at least an hour",
+      "It costs money",
+      "Other people approve of it"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "1ax0qmiz4gjt",
+     "question": "Scrolling for an hour vs. painting for an hour — what's the key difference?",
+     "answer": "Painting is active and absorbing; scrolling is usually passive and can drain you",
+     "wrong": [
+      "Scrolling uses more brain power",
+      "Painting doesn't count as leisure",
+      "There's no real difference"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "hle92hqx3gn2",
+     "question": "Which of these is INTERNAL pressure?",
+     "answer": "Thinking 'they'll think I'm boring if I leave early'",
+     "wrong": [
+      "A friend texting 'come out tonight'",
+      "Being offered a drink at a party",
+      "A coworker asking you to cover a shift"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "7p4xyatfyooi",
+     "question": "'You've changed — you used to be fun.' What kind of pressure is this?",
+     "answer": "Direct pressure that uses guilt",
+     "wrong": [
+      "Environmental pressure",
+      "Internal pressure",
+      "It isn't pressure at all"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "icuyy9la8uz0",
+     "question": "Why can pressure from people who CARE about you be the hardest to resist?",
+     "answer": "You don't want to disappoint or lose them",
+     "wrong": [
+      "They're usually right",
+      "They're always more persuasive than strangers",
+      "Saying no to them breaks the rules"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "2fysdhch9r3k",
+     "question": "Which is the correct order for the STOP skill?",
+     "answer": "Stop, take a breath, observe, proceed",
+     "wrong": [
+      "Stop, talk, open up, pause",
+      "Say no, think, observe, plan",
+      "Stop, tell someone, opt out, proceed"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "n1ps69snuxrs",
+     "question": "You catch yourself driving past an old hangout 'just to see.' What is this?",
+     "answer": "An environmental pull toward old habits",
+     "wrong": [
+      "A healthy boundary",
+      "Direct peer pressure",
+      "Building a new routine"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
     }
    ]
   },
@@ -78315,7 +78573,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "nz97osc7sj2x",
@@ -78330,7 +78590,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "6kddsh8zi9pj",
@@ -78345,7 +78607,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "lf53m7dahhnm",
@@ -78360,7 +78624,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "2mnxnuoe74hv",
@@ -78375,7 +78641,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "vwczyqwri53z",
@@ -78390,7 +78658,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "sfpyc5ig8bwb",
@@ -78405,7 +78675,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "lvf789bfw7b2",
@@ -78420,7 +78692,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "jtgsz3o7ouw8",
@@ -78435,7 +78709,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "lj98r2w72r52",
@@ -78450,7 +78726,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "80za0lz3kgi3",
@@ -78465,7 +78743,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "f1f8opv400dy",
@@ -78480,7 +78760,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "axsyxddx5xdf",
@@ -78495,7 +78777,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "jrgrviznxc9b",
@@ -78511,7 +78795,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Peer Pressure & Recovery",
       "Toxic Relationships"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "7gvoov4t7zan",
@@ -78526,7 +78812,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "rfamcz7cqpge",
@@ -78541,7 +78829,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "1j14t8aqadje",
@@ -78556,7 +78846,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "5xn8y4f57179",
@@ -78571,7 +78863,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "c8ouc5urewyj",
@@ -78586,7 +78880,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "mj3zrg446jss",
@@ -78601,7 +78897,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "t7c1oyp84ju7",
@@ -78616,7 +78914,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "rh3c7etdz10l",
@@ -78631,7 +78931,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "xe23hvw01lja",
@@ -78646,7 +78948,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "gzm9u1w7jx37",
@@ -78661,7 +78965,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "4g4mv68p58s9",
@@ -79021,7 +79327,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "6o8mc569bxz3",
@@ -79036,7 +79344,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "kf9m12ogy3th",
@@ -79051,7 +79361,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "89yfk2wtuwtj",
@@ -79066,7 +79378,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "zyw1khfp0r4i",
@@ -79081,7 +79395,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "lh1wd4hgahmd",
@@ -79096,7 +79412,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "iwcog23nogl6",
@@ -79111,7 +79429,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "zqaf0831059y",
@@ -79126,7 +79446,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "0x17a2uqknyh",
@@ -79141,7 +79463,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "xfrctzn5bz7x",
@@ -79156,7 +79480,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "yh9hob5xt4fh",
@@ -79171,7 +79497,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "nhoo5cd6wk1p",
@@ -79186,7 +79514,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "937z89dwb5z8",
@@ -79201,7 +79531,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "l70ogxwlyb9n",
@@ -79216,7 +79548,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "unlklvrawmyj",
@@ -79231,7 +79565,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "459pila815v7",
@@ -79246,7 +79582,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "3ss05sf27h4g",
@@ -79261,7 +79599,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "rvj2f36xqf5w",
@@ -79276,7 +79616,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "6kgnc3gajmr2",
@@ -79291,7 +79633,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "fu96369tyrzu",
@@ -79306,7 +79650,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 3,
+     "rev": 2
     },
     {
      "id": "sslbrcyafqyf",
@@ -79321,7 +79667,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 2,
+     "rev": 2
     },
     {
      "id": "oisfhgixpt8y",
@@ -79336,7 +79684,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "tp25kfm4f480",
@@ -79351,7 +79701,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "9evu1mkw16wl",
@@ -79366,7 +79718,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "2kuezoscbpx0",
@@ -79381,7 +79735,9 @@ window.GS_MY_CONTENT = {
      "time": 20,
      "sets": [
       "The Science of Leisure"
-     ]
+     ],
+     "lvl": 1,
+     "rev": 2
     },
     {
      "id": "vwo8n0s46c9n",
@@ -84932,6 +85288,166 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Early Warning System"
      ]
+    },
+    {
+     "id": "szs7avpw52ky",
+     "question": "According to flow research, flow is most likely when…",
+     "answer": "The challenge closely matches your skill level",
+     "wrong": [
+      "The task is as easy as possible",
+      "You're doing several things at once",
+      "Someone is timing you"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "fiwsx8er2sb4",
+     "question": "Which pair are BOTH active leisure?",
+     "answer": "Gardening and playing chess",
+     "wrong": [
+      "Watching TV and scrolling",
+      "Napping and gardening",
+      "Scrolling and hiking"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "nx7at3bhqi3w",
+     "question": "What is 'leisure guilt'?",
+     "answer": "Feeling you haven't earned the right to relax",
+     "wrong": [
+      "Regret after picking a bad hobby",
+      "Enjoying a hobby too much to stop",
+      "Feeling tired after having fun"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "hknx54rick4g",
+     "question": "What makes leisure 'restorative' instead of draining?",
+     "answer": "It refills your energy and leaves you calmer afterward",
+     "wrong": [
+      "It lasts at least an hour",
+      "It costs money",
+      "Other people approve of it"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "1ax0qmiz4gjt",
+     "question": "Scrolling for an hour vs. painting for an hour — what's the key difference?",
+     "answer": "Painting is active and absorbing; scrolling is usually passive and can drain you",
+     "wrong": [
+      "Scrolling uses more brain power",
+      "Painting doesn't count as leisure",
+      "There's no real difference"
+     ],
+     "category": "The Science of Leisure",
+     "time": 20,
+     "sets": [
+      "The Science of Leisure"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "hle92hqx3gn2",
+     "question": "Which of these is INTERNAL pressure?",
+     "answer": "Thinking 'they'll think I'm boring if I leave early'",
+     "wrong": [
+      "A friend texting 'come out tonight'",
+      "Being offered a drink at a party",
+      "A coworker asking you to cover a shift"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "7p4xyatfyooi",
+     "question": "'You've changed — you used to be fun.' What kind of pressure is this?",
+     "answer": "Direct pressure that uses guilt",
+     "wrong": [
+      "Environmental pressure",
+      "Internal pressure",
+      "It isn't pressure at all"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "icuyy9la8uz0",
+     "question": "Why can pressure from people who CARE about you be the hardest to resist?",
+     "answer": "You don't want to disappoint or lose them",
+     "wrong": [
+      "They're usually right",
+      "They're always more persuasive than strangers",
+      "Saying no to them breaks the rules"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "2fysdhch9r3k",
+     "question": "Which is the correct order for the STOP skill?",
+     "answer": "Stop, take a breath, observe, proceed",
+     "wrong": [
+      "Stop, talk, open up, pause",
+      "Say no, think, observe, plan",
+      "Stop, tell someone, opt out, proceed"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
+    },
+    {
+     "id": "n1ps69snuxrs",
+     "question": "You catch yourself driving past an old hangout 'just to see.' What is this?",
+     "answer": "An environmental pull toward old habits",
+     "wrong": [
+      "A healthy boundary",
+      "Direct peer pressure",
+      "Building a new routine"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3
     }
    ]
   }

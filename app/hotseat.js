@@ -16,7 +16,8 @@ function hsSources() {
   const out = [{ id: 'all', label: `🎲 All trivia questions (${App.data.trivia.length})`, name: '' }];
   Object.entries(themes).filter(([, l]) => l.length >= 2).forEach(([t, l]) =>
     out.push({ id: 'ladder:' + t, name: `${t} ${l[0]}`, label: `🪜 ${t}: ${HS_LEVELS.filter(x => l.includes(x)).join(' → ')} (gets harder)` }));
-  sets.forEach(([n, c]) => out.push({ id: 'set:' + n, name: n, label: `${n} (${c})` }));
+  const graded = n => App.data.trivia.filter(q => (q.sets || []).includes(n) && q.lvl).length >= 9;
+  sets.forEach(([n, c]) => out.push({ id: 'set:' + n, name: n, label: `${graded(n) ? '🪜 ' : ''}${n} (${c})${graded(n) ? ' — gets harder' : ''}` }));
   return out;
 }
 function hsQuestions(src, count) {
@@ -31,7 +32,17 @@ function hsQuestions(src, count) {
     return picked.length >= count ? picked : null;
   }
   const pool = src.startsWith('set:') ? T.filter(inSet(src.slice(4))) : T;
-  return pool.length >= count ? Played.order(pool).slice(0, count) : null;
+  if (pool.length < count) return null;
+  // a set whose questions carry a level (1 easy · 2 medium · 3 hard) climbs from easy to hard
+  if (src.startsWith('set:') && pool.filter(q => q.lvl).length >= Math.min(count, 9)) {
+    const tiers = [1, 2, 3].map(l => Played.order(pool.filter(q => (q.lvl || 2) === l)));
+    const per = count === 10 ? [3, 4, 3] : [Math.ceil(count / 3), count - 2 * Math.ceil(count / 3), Math.ceil(count / 3)];
+    const picked = [], used = new Set();
+    tiers.forEach((t, i) => t.slice(0, per[i]).forEach(q => { picked.push(q); used.add(q.id); }));
+    if (picked.length < count) Played.order(pool.filter(q => !used.has(q.id))).forEach(q => { if (picked.length < count) { picked.push(q); used.add(q.id); } });
+    return picked.sort((a, b) => (a.lvl || 2) - (b.lvl || 2));
+  }
+  return Played.order(pool).slice(0, count);
 }
 
 App.screens.hotseatSetup = (el, opts = {}) => {
