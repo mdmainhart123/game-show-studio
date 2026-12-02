@@ -1,5 +1,5 @@
 // 🪑 Hot Seat — a climb-the-ladder quiz: one contestant (a team, or the whole group) answers
-// 10 or 15 multiple-choice questions that get harder, with milestones and three lifelines.
+// 10 or 15 multiple-choice questions that get harder, with milestones and four lifelines.
 // Uses the Trivia Blitz questions. Our own name, look and sounds — no TV-show branding.
 const HS_LADDER = {
   10: [100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 500000, 1000000],
@@ -54,7 +54,7 @@ App.screens.hotseatSetup = (el, opts = {}) => {
       <h1>🪑 Hot Seat</h1>
       ${d.trivia.length >= 10 ? `
       <div class="panel">
-        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Three lifelines, and you can <b>walk away</b> with what you've won at any time.</p>
+        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines, and you can <b>walk away</b> with what you've won at any time.</p>
         <label class="field"><span>Questions from</span><select class="input" id="hSrc">
           <option value="all" ${src === 'all' ? 'selected' : ''}>${esc(sources[0].label)}</option>
           ${Archive.options(sources.slice(1).map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
