@@ -2313,8 +2313,16 @@ body.theme-recovery .act-card.wbd { background: linear-gradient(145deg, #9ad8bf,
   .wbx .wb-menu { position: absolute; bottom: 100%; margin: 0 0 8px; }
 }
 /* Whiteboard in full screen: page controls live in the top bar */
+/* Whiteboard (not full screen): page controls sit under the Options button, on the left */
+@media (min-width: 761px) {
+  .wbx .wb-tl { z-index: 3; }
+  .wbx .wb-tr { left: 10px; right: auto; top: 66px; align-items: flex-start; }
+  .wbx .wb-tr .wb-tr-row { flex-direction: column; align-items: stretch; }
+  .wbx .wb-tr .wb-got.btn { justify-content: center; }
+  .wbx .wb-menu { background: rgb(20,24,40); }
+}
 .wb-tr.in-top { position: static; display: flex; flex-direction: row; gap: 8px; align-items: center; }
-.wb-tr.in-top .wb-tr-row { gap: 8px; }
+.wb-tr.in-top .wb-tr-row { gap: 8px; flex-direction: row; align-items: center; }
 .wb-tr.in-top .wb-side, .wb-tr.in-top .wb-got.btn { height: 44px; box-shadow: none; }
 .wb-tr.in-top .wb-got.btn { font-size: 18px; padding: 0 18px; }
 .wb-tr.in-top .wbx-pager { box-shadow: none; }
