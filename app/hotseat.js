@@ -32,10 +32,14 @@ function hsQuestions(src, count) {
   }
   const pool = src.startsWith('set:') ? T.filter(inSet(src.slice(4))) : T;
   if (pool.length < count) return null;
-  // a set whose questions carry a level (1 easy · 2 medium · 3 hard) climbs from easy to hard
+  // a set whose questions carry a level (1 = easiest … 5 = hardest) climbs from easy to hard
   if (src.startsWith('set:') && pool.filter(q => q.lvl).length >= Math.min(count, 9)) {
-    const tiers = [1, 2, 3].map(l => Played.order(pool.filter(q => (q.lvl || 2) === l)));
-    const per = count === 10 ? [3, 4, 3] : [Math.ceil(count / 3), count - 2 * Math.ceil(count / 3), Math.ceil(count / 3)];
+    // spread the ladder evenly across however many levels the set uses (3 for easy/medium/hard, up to 5)
+    const levels = [...new Set(pool.map(q => q.lvl || 2))].sort((a, b) => a - b);
+    const tiers = levels.map(l => Played.order(pool.filter(q => (q.lvl || 2) === l)));
+    const base = Math.floor(count / levels.length), extra = count % levels.length, mid = Math.floor(levels.length / 2);
+    const per = levels.map((_, i) => base + (extra && Math.abs(i - mid) < (extra + 1) / 2 ? 1 : 0));
+    for (let i = 0, k = per.reduce((a, b) => a + b, 0); k < count; i++, k++) per[(mid + i) % levels.length]++;
     const picked = [], used = new Set();
     tiers.forEach((t, i) => t.slice(0, per[i]).forEach(q => { picked.push(q); used.add(q.id); }));
     if (picked.length < count) Played.order(pool.filter(q => !used.has(q.id))).forEach(q => { if (picked.length < count) { picked.push(q); used.add(q.id); } });

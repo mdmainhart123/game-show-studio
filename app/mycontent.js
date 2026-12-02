@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-02-hot-seat-levels",
+ "id": "matt-2026-12-02-peer-pressure-harder",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -37435,12 +37435,12 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "j9ei92sq9dzb",
-     "question": "What does 'peer pressure' mean in recovery?",
-     "answer": "Feeling pushed to act against your recovery goals",
+     "question": "In recovery, peer pressure is best defined as…",
+     "answer": "Any pull against your recovery goals",
      "wrong": [
-      "Only strangers forcing you to use",
-      "A doctor asking you to follow a plan",
-      "Being asked to help someone else"
+      "Strangers pushing you to use",
+      "Advice from people who care about you",
+      "Feeling nervous in social settings"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37448,101 +37448,101 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "nz97osc7sj2x",
-     "question": "Which is an example of INDIRECT peer pressure?",
-     "answer": "Feeling you need to drink at a party to fit in, even if no one asks",
+     "question": "Which of these is INDIRECT pressure?",
+     "answer": "Feeling you should drink to fit in",
      "wrong": [
       "A friend handing you a drink",
-      "A family member asking you to skip a meeting",
-      "A counselor suggesting a new skill"
+      "A cousin asking you to skip a meeting",
+      "A coworker saying 'you'll be fine, just one'"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "6kddsh8zi9pj",
-     "question": "What is 'internal' peer pressure?",
-     "answer": "The voice inside telling you what others expect",
+     "question": "'Internal' peer pressure is best described as…",
+     "answer": "Your own thoughts about what others expect of you",
      "wrong": [
-      "Pressure from people inside your program",
-      "Pressure you only feel alone",
-      "A clinical term for social anxiety"
+      "Pressure from people who are in the same program as you",
+      "Pressure you only feel when you're alone",
+      "Pressure from your closest family members"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3,
-     "rev": 2
+     "lvl": 5,
+     "rev": 3
     },
     {
      "id": "lf53m7dahhnm",
-     "question": "Which response to pressure is MOST effective?",
-     "answer": "A clear, firm 'no' — no explanation needed",
+     "question": "Which response to pressure tends to work BEST?",
+     "answer": "A clear, calm 'no' — no excuse needed",
      "wrong": [
-      "Agreeing to avoid conflict",
-      "Making up an excuse",
-      "Waiting for it to go away"
+      "A believable excuse so no one's offended",
+      "Saying 'maybe later' to keep the peace",
+      "Going along briefly, then leaving"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "2mnxnuoe74hv",
-     "question": "Where can peer pressure in recovery come from?",
-     "answer": "Old friends, family and even your own thoughts",
+     "question": "In recovery, peer pressure can come from…",
+     "answer": "Old friends, family — even your own mind",
      "wrong": [
-      "Only from strangers",
-      "Only from old friends",
-      "Only from people who mean harm"
+      "Mostly strangers at parties",
+      "Only people from your past",
+      "Only from people who are trying to hurt you"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 2,
+     "rev": 3
     },
     {
      "id": "vwczyqwri53z",
-     "question": "What does the S stand for in the STOP skill?",
+     "question": "In the STOP skill, the S asks you to…",
      "answer": "Stop what you're doing",
      "wrong": [
-      "Say no immediately",
-      "Seek support",
-      "Start something new"
+      "Say no right away",
+      "Seek out support",
+      "Step outside"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 2,
+     "rev": 3
     },
     {
      "id": "sfpyc5ig8bwb",
-     "question": "What does the T stand for in the STOP skill?",
+     "question": "In STOP, the T stands for…",
      "answer": "Take a breath",
      "wrong": [
       "Tell someone",
-      "Turn around",
-      "Think it over for a day"
+      "Think it over overnight",
+      "Turn around and leave"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37550,84 +37550,16 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "lvf789bfw7b2",
-     "question": "What does the O stand for in the STOP skill?",
+     "question": "The O in STOP asks you to…",
      "answer": "Observe what's happening around and inside you",
      "wrong": [
-      "Open up to someone",
-      "Opt out right away",
-      "Organize your thoughts"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "jtgsz3o7ouw8",
-     "question": "What does the P stand for in the STOP skill?",
-     "answer": "Proceed with intention",
-     "wrong": [
-      "Pause forever",
-      "Pretend it's fine",
-      "Please everyone"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "lj98r2w72r52",
-     "question": "True or false: You must explain your reasons when you say no.",
-     "answer": "False — 'no' is a complete answer",
-     "wrong": [
-      "True — people deserve an explanation",
-      "True — it shows respect",
-      "False — but only with strangers"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 1,
-     "rev": 2
-    },
-    {
-     "id": "80za0lz3kgi3",
-     "question": "Which is a warning sign you may be facing peer pressure?",
-     "answer": "You hear yourself saying 'just this once'",
-     "wrong": [
-      "You feel excited to try a new hobby",
-      "You ask a counselor for advice",
-      "You write in your journal"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "f1f8opv400dy",
-     "question": "What is 'environmental' peer pressure?",
-     "answer": "Places or situations that pull you toward old habits",
-     "wrong": [
-      "Stress from noise",
-      "Pressure from eco-friendly friends",
-      "Pressure you only feel outdoors"
+      "Open up to the person who is pressuring you right then",
+      "Opt out before anyone notices",
+      "Offer an alternative plan"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37635,33 +37567,101 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 3,
-     "rev": 2
+     "rev": 3
     },
     {
-     "id": "axsyxddx5xdf",
-     "question": "How can journaling help with peer pressure?",
-     "answer": "It gives you private space to sort out your feelings and values",
+     "id": "jtgsz3o7ouw8",
+     "question": "The P in STOP stands for…",
+     "answer": "Proceed with intention",
      "wrong": [
-      "It makes pressure disappear",
-      "It only helps if shared",
-      "It replaces your support person"
+      "Pause until it passes",
+      "Plan your exit",
+      "Push back firmly"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 4,
+     "rev": 3
+    },
+    {
+     "id": "lj98r2w72r52",
+     "question": "When you turn something down, how much explaining do you owe?",
+     "answer": "None — 'no' can stand on its own",
+     "wrong": [
+      "A short reason, to be polite",
+      "A full reason, so they understand",
+      "An explanation only to close friends"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 1,
+     "rev": 3
+    },
+    {
+     "id": "80za0lz3kgi3",
+     "question": "Which thought is the clearest sign that pressure is starting to work on you?",
+     "answer": "'Just this once won't hurt.'",
+     "wrong": [
+      "'I'm nervous about this party.'",
+      "'I should check in with someone.'",
+      "'I miss my old friends.'"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3,
+     "rev": 3
+    },
+    {
+     "id": "f1f8opv400dy",
+     "question": "'Environmental' pressure refers to…",
+     "answer": "Places and situations that pull you toward old habits",
+     "wrong": [
+      "Stress caused by noise or crowds",
+      "Pressure from the people you live with every single day",
+      "Pressure that only happens outdoors"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 5,
+     "rev": 3
+    },
+    {
+     "id": "axsyxddx5xdf",
+     "question": "How does journaling help when you're facing pressure?",
+     "answer": "It helps you sort out feelings and values",
+     "wrong": [
+      "It makes the pressure go away",
+      "It only works if you share it with the group",
+      "It replaces needing a support person"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "jrgrviznxc9b",
-     "question": "What is a healthy boundary?",
-     "answer": "A limit you set to protect your wellbeing",
+     "question": "Which BEST describes a healthy boundary?",
+     "answer": "A limit you choose to protect your wellbeing",
      "wrong": [
-      "A rule your counselor sets",
+      "A rule other people must follow",
       "A wall that keeps everyone out",
-      "A promise to someone else"
+      "A promise you make to keep someone else happy"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37670,33 +37670,67 @@ window.GS_MY_CONTENT = {
       "Toxic Relationships"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "7gvoov4t7zan",
-     "question": "Which statement is TRUE?",
-     "answer": "Even people with strong recovery can feel the pull of pressure",
+     "question": "Which is TRUE about people with strong recovery?",
+     "answer": "They can still feel the pull of pressure",
      "wrong": [
-      "Recovery makes you immune to pressure",
-      "Only early recovery is affected",
-      "Peer pressure is just a teen problem"
+      "They no longer feel pressure at all",
+      "Pressure only affects the first year",
+      "Feeling the pull means recovery is failing"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "rfamcz7cqpge",
-     "question": "What should you do if you feel pressured to skip a meeting?",
-     "answer": "Name it, stick to your plan and reach out for support",
+     "question": "You're being pressured to skip group 'just this week.' What's the strongest move?",
+     "answer": "Name it, keep your plan, reach out",
      "wrong": [
-      "Skip just this once",
-      "Skip and make it up later",
-      "Avoid that person forever"
+      "Skip, but go twice next week",
+      "Go this week, but don't mention it to anyone",
+      "Cut that person off for good"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 4,
+     "rev": 3
+    },
+    {
+     "id": "1j14t8aqadje",
+     "question": "Someone turns down an invite to protect their recovery. That choice is best described as…",
+     "answer": "Self-respect in action",
+     "wrong": [
+      "Being antisocial",
+      "Something only beginners need",
+      "A sign they don't trust friends"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 1,
+     "rev": 3
+    },
+    {
+     "id": "5xn8y4f57179",
+     "question": "Which of these is DIRECT pressure?",
+     "answer": "A friend saying 'come on, just one'",
+     "wrong": [
+      "Feeling out of place at a party",
+      "Wondering what old friends think of you",
+      "Seeing everyone else holding a drink"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37704,66 +37738,32 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "1j14t8aqadje",
-     "question": "Saying no to protect your recovery is best described as…",
-     "answer": "An act of strength and self-respect",
-     "wrong": [
-      "Being unfriendly",
-      "Only needed early on",
-      "Not trusting your friends"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 1,
-     "rev": 2
-    },
-    {
-     "id": "5xn8y4f57179",
-     "question": "Which is an example of DIRECT peer pressure?",
-     "answer": "A friend saying 'come on, just try it'",
-     "wrong": [
-      "Feeling out of place at a party",
-      "Wondering what old friends think",
-      "Seeing something on TV"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "c8ouc5urewyj",
-     "question": "What's a healthy alternative when you feel pressured socially?",
-     "answer": "Suggest a different activity",
+     "question": "You're being pushed toward a risky plan. Which response protects the friendship AND your goals?",
+     "answer": "Suggest a different plan you'd both enjoy",
      "wrong": [
-      "Leave without a word",
-      "Lecture the person",
-      "Go along with it"
+      "Go, but promise yourself you'll leave early",
+      "Say yes now and cancel later",
+      "Lecture them about why it's a bad idea"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 2,
+     "rev": 3
     },
     {
      "id": "mj3zrg446jss",
-     "question": "What can a support person do when you face pressure?",
-     "answer": "Help you hold your boundaries and remember your goals",
+     "question": "What's the MOST useful role for a support person when you're facing pressure?",
+     "answer": "Help you hold your boundaries",
      "wrong": [
-      "Confront people for you",
-      "Make your decisions",
+      "Confront the people pressuring you",
+      "Make the decision for you",
       "Go everywhere with you"
      ],
      "category": "Peer Pressure & Recovery",
@@ -37771,17 +37771,17 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "t7c1oyp84ju7",
-     "question": "Which phrase can buy you time to make a clear choice?",
-     "answer": "\"Let me think about it.\"",
+     "question": "Which phrase buys you time without giving in?",
+     "answer": "'Let me think about it.'",
      "wrong": [
-      "\"Sure, why not?\"",
-      "\"Everyone else is.\"",
-      "\"Just this once.\""
+      "'I'll go if you drive.'",
+      "'Only if it's a short night.'",
+      "'Sure — just this once.'"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37789,33 +37789,33 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "rh3c7etdz10l",
-     "question": "Naming the pressure out loud — 'I feel pressured right now' — does what?",
-     "answer": "Reduces its power",
+     "question": "What does saying 'I feel pressured right now' out loud usually do?",
+     "answer": "Weakens the pressure's hold",
      "wrong": [
-      "Makes it worse",
-      "Ends the friendship",
-      "Has no effect"
+      "Makes the other person push harder",
+      "Ends the conversation for good",
+      "Has no real effect"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "xe23hvw01lja",
-     "question": "Leaving a high-pressure situation is…",
-     "answer": "A recovery skill, not weakness",
+     "question": "Leaving a gathering early because it's starting to feel risky is…",
+     "answer": "A recovery skill",
      "wrong": [
-      "Rude",
-      "Always a mistake",
-      "Only for beginners"
+      "Rude to the host",
+      "An overreaction",
+      "Only needed in early recovery"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37823,16 +37823,16 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "gzm9u1w7jx37",
-     "question": "Finish it: 'Every time you say no to pressure, you are saying…'",
-     "answer": "yes to yourself",
+     "question": "Complete the idea: every 'no' to pressure is also a…",
+     "answer": "'yes' to yourself",
      "wrong": [
-      "goodbye to your friends",
-      "no to fun",
-      "sorry to everyone"
+      "'maybe' for later",
+      "'sorry' to your friends",
+      "'goodbye' to fun"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -37840,7 +37840,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "4g4mv68p58s9",
@@ -44248,70 +44248,74 @@ window.GS_MY_CONTENT = {
      "answer": "Thinking 'they'll think I'm boring if I leave early'",
      "wrong": [
       "A friend texting 'come out tonight'",
-      "Being offered a drink at a party",
-      "A coworker asking you to cover a shift"
+      "A cousin offering you a drink",
+      "A group chat planning a party you'll feel left out of"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "7p4xyatfyooi",
-     "question": "'You've changed — you used to be fun.' What kind of pressure is this?",
+     "question": "'You've changed — you used to be fun.' Which kind of pressure is this?",
      "answer": "Direct pressure that uses guilt",
      "wrong": [
-      "Environmental pressure",
+      "Indirect pressure",
       "Internal pressure",
-      "It isn't pressure at all"
+      "Environmental pressure"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 5,
+     "rev": 3
     },
     {
      "id": "icuyy9la8uz0",
-     "question": "Why can pressure from people who CARE about you be the hardest to resist?",
+     "question": "Why is pressure from people who care about you often the HARDEST to resist?",
      "answer": "You don't want to disappoint or lose them",
      "wrong": [
       "They're usually right",
-      "They're always more persuasive than strangers",
-      "Saying no to them breaks the rules"
+      "They know your weak spots better than you do",
+      "Saying no to them feels rude to everyone"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "2fysdhch9r3k",
-     "question": "Which is the correct order for the STOP skill?",
-     "answer": "Stop, take a breath, observe, proceed",
+     "question": "Put the STOP skill in the right order.",
+     "answer": "Stop → take a breath → observe → proceed",
      "wrong": [
-      "Stop, talk, open up, pause",
-      "Say no, think, observe, plan",
-      "Stop, tell someone, opt out, proceed"
+      "Stop → talk → observe → plan",
+      "Say no → think → observe → proceed",
+      "Stop → take a breath → open up → pause and wait"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 5,
+     "rev": 3
     },
     {
      "id": "n1ps69snuxrs",
-     "question": "You catch yourself driving past an old hangout 'just to see.' What is this?",
+     "question": "You find yourself driving past an old hangout 'just to see.' What's going on?",
      "answer": "An environmental pull toward old habits",
      "wrong": [
-      "A healthy boundary",
+      "Harmless curiosity",
       "Direct peer pressure",
       "Building a new routine"
      ],
@@ -44320,7 +44324,8 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 5,
+     "rev": 3
     }
    ]
   },
@@ -78562,12 +78567,12 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "j9ei92sq9dzb",
-     "question": "What does 'peer pressure' mean in recovery?",
-     "answer": "Feeling pushed to act against your recovery goals",
+     "question": "In recovery, peer pressure is best defined as…",
+     "answer": "Any pull against your recovery goals",
      "wrong": [
-      "Only strangers forcing you to use",
-      "A doctor asking you to follow a plan",
-      "Being asked to help someone else"
+      "Strangers pushing you to use",
+      "Advice from people who care about you",
+      "Feeling nervous in social settings"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78575,101 +78580,101 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "nz97osc7sj2x",
-     "question": "Which is an example of INDIRECT peer pressure?",
-     "answer": "Feeling you need to drink at a party to fit in, even if no one asks",
+     "question": "Which of these is INDIRECT pressure?",
+     "answer": "Feeling you should drink to fit in",
      "wrong": [
       "A friend handing you a drink",
-      "A family member asking you to skip a meeting",
-      "A counselor suggesting a new skill"
+      "A cousin asking you to skip a meeting",
+      "A coworker saying 'you'll be fine, just one'"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "6kddsh8zi9pj",
-     "question": "What is 'internal' peer pressure?",
-     "answer": "The voice inside telling you what others expect",
+     "question": "'Internal' peer pressure is best described as…",
+     "answer": "Your own thoughts about what others expect of you",
      "wrong": [
-      "Pressure from people inside your program",
-      "Pressure you only feel alone",
-      "A clinical term for social anxiety"
+      "Pressure from people who are in the same program as you",
+      "Pressure you only feel when you're alone",
+      "Pressure from your closest family members"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3,
-     "rev": 2
+     "lvl": 5,
+     "rev": 3
     },
     {
      "id": "lf53m7dahhnm",
-     "question": "Which response to pressure is MOST effective?",
-     "answer": "A clear, firm 'no' — no explanation needed",
+     "question": "Which response to pressure tends to work BEST?",
+     "answer": "A clear, calm 'no' — no excuse needed",
      "wrong": [
-      "Agreeing to avoid conflict",
-      "Making up an excuse",
-      "Waiting for it to go away"
+      "A believable excuse so no one's offended",
+      "Saying 'maybe later' to keep the peace",
+      "Going along briefly, then leaving"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "2mnxnuoe74hv",
-     "question": "Where can peer pressure in recovery come from?",
-     "answer": "Old friends, family and even your own thoughts",
+     "question": "In recovery, peer pressure can come from…",
+     "answer": "Old friends, family — even your own mind",
      "wrong": [
-      "Only from strangers",
-      "Only from old friends",
-      "Only from people who mean harm"
+      "Mostly strangers at parties",
+      "Only people from your past",
+      "Only from people who are trying to hurt you"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 2,
+     "rev": 3
     },
     {
      "id": "vwczyqwri53z",
-     "question": "What does the S stand for in the STOP skill?",
+     "question": "In the STOP skill, the S asks you to…",
      "answer": "Stop what you're doing",
      "wrong": [
-      "Say no immediately",
-      "Seek support",
-      "Start something new"
+      "Say no right away",
+      "Seek out support",
+      "Step outside"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 2,
+     "rev": 3
     },
     {
      "id": "sfpyc5ig8bwb",
-     "question": "What does the T stand for in the STOP skill?",
+     "question": "In STOP, the T stands for…",
      "answer": "Take a breath",
      "wrong": [
       "Tell someone",
-      "Turn around",
-      "Think it over for a day"
+      "Think it over overnight",
+      "Turn around and leave"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78677,84 +78682,16 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "lvf789bfw7b2",
-     "question": "What does the O stand for in the STOP skill?",
+     "question": "The O in STOP asks you to…",
      "answer": "Observe what's happening around and inside you",
      "wrong": [
-      "Open up to someone",
-      "Opt out right away",
-      "Organize your thoughts"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "jtgsz3o7ouw8",
-     "question": "What does the P stand for in the STOP skill?",
-     "answer": "Proceed with intention",
-     "wrong": [
-      "Pause forever",
-      "Pretend it's fine",
-      "Please everyone"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "lj98r2w72r52",
-     "question": "True or false: You must explain your reasons when you say no.",
-     "answer": "False — 'no' is a complete answer",
-     "wrong": [
-      "True — people deserve an explanation",
-      "True — it shows respect",
-      "False — but only with strangers"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 1,
-     "rev": 2
-    },
-    {
-     "id": "80za0lz3kgi3",
-     "question": "Which is a warning sign you may be facing peer pressure?",
-     "answer": "You hear yourself saying 'just this once'",
-     "wrong": [
-      "You feel excited to try a new hobby",
-      "You ask a counselor for advice",
-      "You write in your journal"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "f1f8opv400dy",
-     "question": "What is 'environmental' peer pressure?",
-     "answer": "Places or situations that pull you toward old habits",
-     "wrong": [
-      "Stress from noise",
-      "Pressure from eco-friendly friends",
-      "Pressure you only feel outdoors"
+      "Open up to the person who is pressuring you right then",
+      "Opt out before anyone notices",
+      "Offer an alternative plan"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78762,33 +78699,101 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 3,
-     "rev": 2
+     "rev": 3
     },
     {
-     "id": "axsyxddx5xdf",
-     "question": "How can journaling help with peer pressure?",
-     "answer": "It gives you private space to sort out your feelings and values",
+     "id": "jtgsz3o7ouw8",
+     "question": "The P in STOP stands for…",
+     "answer": "Proceed with intention",
      "wrong": [
-      "It makes pressure disappear",
-      "It only helps if shared",
-      "It replaces your support person"
+      "Pause until it passes",
+      "Plan your exit",
+      "Push back firmly"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 4,
+     "rev": 3
+    },
+    {
+     "id": "lj98r2w72r52",
+     "question": "When you turn something down, how much explaining do you owe?",
+     "answer": "None — 'no' can stand on its own",
+     "wrong": [
+      "A short reason, to be polite",
+      "A full reason, so they understand",
+      "An explanation only to close friends"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 1,
+     "rev": 3
+    },
+    {
+     "id": "80za0lz3kgi3",
+     "question": "Which thought is the clearest sign that pressure is starting to work on you?",
+     "answer": "'Just this once won't hurt.'",
+     "wrong": [
+      "'I'm nervous about this party.'",
+      "'I should check in with someone.'",
+      "'I miss my old friends.'"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3,
+     "rev": 3
+    },
+    {
+     "id": "f1f8opv400dy",
+     "question": "'Environmental' pressure refers to…",
+     "answer": "Places and situations that pull you toward old habits",
+     "wrong": [
+      "Stress caused by noise or crowds",
+      "Pressure from the people you live with every single day",
+      "Pressure that only happens outdoors"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 5,
+     "rev": 3
+    },
+    {
+     "id": "axsyxddx5xdf",
+     "question": "How does journaling help when you're facing pressure?",
+     "answer": "It helps you sort out feelings and values",
+     "wrong": [
+      "It makes the pressure go away",
+      "It only works if you share it with the group",
+      "It replaces needing a support person"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "jrgrviznxc9b",
-     "question": "What is a healthy boundary?",
-     "answer": "A limit you set to protect your wellbeing",
+     "question": "Which BEST describes a healthy boundary?",
+     "answer": "A limit you choose to protect your wellbeing",
      "wrong": [
-      "A rule your counselor sets",
+      "A rule other people must follow",
       "A wall that keeps everyone out",
-      "A promise to someone else"
+      "A promise you make to keep someone else happy"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78797,33 +78802,67 @@ window.GS_MY_CONTENT = {
       "Toxic Relationships"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "7gvoov4t7zan",
-     "question": "Which statement is TRUE?",
-     "answer": "Even people with strong recovery can feel the pull of pressure",
+     "question": "Which is TRUE about people with strong recovery?",
+     "answer": "They can still feel the pull of pressure",
      "wrong": [
-      "Recovery makes you immune to pressure",
-      "Only early recovery is affected",
-      "Peer pressure is just a teen problem"
+      "They no longer feel pressure at all",
+      "Pressure only affects the first year",
+      "Feeling the pull means recovery is failing"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "rfamcz7cqpge",
-     "question": "What should you do if you feel pressured to skip a meeting?",
-     "answer": "Name it, stick to your plan and reach out for support",
+     "question": "You're being pressured to skip group 'just this week.' What's the strongest move?",
+     "answer": "Name it, keep your plan, reach out",
      "wrong": [
-      "Skip just this once",
-      "Skip and make it up later",
-      "Avoid that person forever"
+      "Skip, but go twice next week",
+      "Go this week, but don't mention it to anyone",
+      "Cut that person off for good"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 4,
+     "rev": 3
+    },
+    {
+     "id": "1j14t8aqadje",
+     "question": "Someone turns down an invite to protect their recovery. That choice is best described as…",
+     "answer": "Self-respect in action",
+     "wrong": [
+      "Being antisocial",
+      "Something only beginners need",
+      "A sign they don't trust friends"
+     ],
+     "category": "Peer Pressure & Recovery",
+     "time": 20,
+     "sets": [
+      "Peer Pressure & Recovery"
+     ],
+     "lvl": 1,
+     "rev": 3
+    },
+    {
+     "id": "5xn8y4f57179",
+     "question": "Which of these is DIRECT pressure?",
+     "answer": "A friend saying 'come on, just one'",
+     "wrong": [
+      "Feeling out of place at a party",
+      "Wondering what old friends think of you",
+      "Seeing everyone else holding a drink"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78831,66 +78870,32 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 2
-    },
-    {
-     "id": "1j14t8aqadje",
-     "question": "Saying no to protect your recovery is best described as…",
-     "answer": "An act of strength and self-respect",
-     "wrong": [
-      "Being unfriendly",
-      "Only needed early on",
-      "Not trusting your friends"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 1,
-     "rev": 2
-    },
-    {
-     "id": "5xn8y4f57179",
-     "question": "Which is an example of DIRECT peer pressure?",
-     "answer": "A friend saying 'come on, just try it'",
-     "wrong": [
-      "Feeling out of place at a party",
-      "Wondering what old friends think",
-      "Seeing something on TV"
-     ],
-     "category": "Peer Pressure & Recovery",
-     "time": 20,
-     "sets": [
-      "Peer Pressure & Recovery"
-     ],
-     "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "c8ouc5urewyj",
-     "question": "What's a healthy alternative when you feel pressured socially?",
-     "answer": "Suggest a different activity",
+     "question": "You're being pushed toward a risky plan. Which response protects the friendship AND your goals?",
+     "answer": "Suggest a different plan you'd both enjoy",
      "wrong": [
-      "Leave without a word",
-      "Lecture the person",
-      "Go along with it"
+      "Go, but promise yourself you'll leave early",
+      "Say yes now and cancel later",
+      "Lecture them about why it's a bad idea"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 1,
-     "rev": 2
+     "lvl": 2,
+     "rev": 3
     },
     {
      "id": "mj3zrg446jss",
-     "question": "What can a support person do when you face pressure?",
-     "answer": "Help you hold your boundaries and remember your goals",
+     "question": "What's the MOST useful role for a support person when you're facing pressure?",
+     "answer": "Help you hold your boundaries",
      "wrong": [
-      "Confront people for you",
-      "Make your decisions",
+      "Confront the people pressuring you",
+      "Make the decision for you",
       "Go everywhere with you"
      ],
      "category": "Peer Pressure & Recovery",
@@ -78898,17 +78903,17 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "t7c1oyp84ju7",
-     "question": "Which phrase can buy you time to make a clear choice?",
-     "answer": "\"Let me think about it.\"",
+     "question": "Which phrase buys you time without giving in?",
+     "answer": "'Let me think about it.'",
      "wrong": [
-      "\"Sure, why not?\"",
-      "\"Everyone else is.\"",
-      "\"Just this once.\""
+      "'I'll go if you drive.'",
+      "'Only if it's a short night.'",
+      "'Sure — just this once.'"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78916,33 +78921,33 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 2,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "rh3c7etdz10l",
-     "question": "Naming the pressure out loud — 'I feel pressured right now' — does what?",
-     "answer": "Reduces its power",
+     "question": "What does saying 'I feel pressured right now' out loud usually do?",
+     "answer": "Weakens the pressure's hold",
      "wrong": [
-      "Makes it worse",
-      "Ends the friendship",
-      "Has no effect"
+      "Makes the other person push harder",
+      "Ends the conversation for good",
+      "Has no real effect"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 2,
-     "rev": 2
+     "lvl": 3,
+     "rev": 3
     },
     {
      "id": "xe23hvw01lja",
-     "question": "Leaving a high-pressure situation is…",
-     "answer": "A recovery skill, not weakness",
+     "question": "Leaving a gathering early because it's starting to feel risky is…",
+     "answer": "A recovery skill",
      "wrong": [
-      "Rude",
-      "Always a mistake",
-      "Only for beginners"
+      "Rude to the host",
+      "An overreaction",
+      "Only needed in early recovery"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78950,16 +78955,16 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "gzm9u1w7jx37",
-     "question": "Finish it: 'Every time you say no to pressure, you are saying…'",
-     "answer": "yes to yourself",
+     "question": "Complete the idea: every 'no' to pressure is also a…",
+     "answer": "'yes' to yourself",
      "wrong": [
-      "goodbye to your friends",
-      "no to fun",
-      "sorry to everyone"
+      "'maybe' for later",
+      "'sorry' to your friends",
+      "'goodbye' to fun"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
@@ -78967,7 +78972,7 @@ window.GS_MY_CONTENT = {
       "Peer Pressure & Recovery"
      ],
      "lvl": 1,
-     "rev": 2
+     "rev": 3
     },
     {
      "id": "4g4mv68p58s9",
@@ -85375,70 +85380,74 @@ window.GS_MY_CONTENT = {
      "answer": "Thinking 'they'll think I'm boring if I leave early'",
      "wrong": [
       "A friend texting 'come out tonight'",
-      "Being offered a drink at a party",
-      "A coworker asking you to cover a shift"
+      "A cousin offering you a drink",
+      "A group chat planning a party you'll feel left out of"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "7p4xyatfyooi",
-     "question": "'You've changed — you used to be fun.' What kind of pressure is this?",
+     "question": "'You've changed — you used to be fun.' Which kind of pressure is this?",
      "answer": "Direct pressure that uses guilt",
      "wrong": [
-      "Environmental pressure",
+      "Indirect pressure",
       "Internal pressure",
-      "It isn't pressure at all"
+      "Environmental pressure"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 5,
+     "rev": 3
     },
     {
      "id": "icuyy9la8uz0",
-     "question": "Why can pressure from people who CARE about you be the hardest to resist?",
+     "question": "Why is pressure from people who care about you often the HARDEST to resist?",
      "answer": "You don't want to disappoint or lose them",
      "wrong": [
       "They're usually right",
-      "They're always more persuasive than strangers",
-      "Saying no to them breaks the rules"
+      "They know your weak spots better than you do",
+      "Saying no to them feels rude to everyone"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 4,
+     "rev": 3
     },
     {
      "id": "2fysdhch9r3k",
-     "question": "Which is the correct order for the STOP skill?",
-     "answer": "Stop, take a breath, observe, proceed",
+     "question": "Put the STOP skill in the right order.",
+     "answer": "Stop → take a breath → observe → proceed",
      "wrong": [
-      "Stop, talk, open up, pause",
-      "Say no, think, observe, plan",
-      "Stop, tell someone, opt out, proceed"
+      "Stop → talk → observe → plan",
+      "Say no → think → observe → proceed",
+      "Stop → take a breath → open up → pause and wait"
      ],
      "category": "Peer Pressure & Recovery",
      "time": 20,
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 5,
+     "rev": 3
     },
     {
      "id": "n1ps69snuxrs",
-     "question": "You catch yourself driving past an old hangout 'just to see.' What is this?",
+     "question": "You find yourself driving past an old hangout 'just to see.' What's going on?",
      "answer": "An environmental pull toward old habits",
      "wrong": [
-      "A healthy boundary",
+      "Harmless curiosity",
       "Direct peer pressure",
       "Building a new routine"
      ],
@@ -85447,7 +85456,8 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Peer Pressure & Recovery"
      ],
-     "lvl": 3
+     "lvl": 5,
+     "rev": 3
     }
    ]
   }
