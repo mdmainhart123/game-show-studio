@@ -68,7 +68,7 @@ App.screens.gratjar = (el) => {
     crane.style.left = (J.left - L.left + J.width / 2) + 'px';
     const off = -(L.top + ch + 40);                       // fully above the top of the screen
     const inside = (J.top - L.top) + J.height * (Math.min(250, pileTopY() + 10) / 300) - ch;   // mouth reaches the top of the pile
-    if (typeof tmMeow === 'function') { tmMeow(0.05); tmMeow(0.8); }
+    if (typeof tmMeow === 'function') { tmMeow(0.05, 0.62); tmMeow(0.8, 0.62); }
     const down = crane.animate([{ transform: `translateY(${off}px)` }, { transform: `translateY(${inside}px)` }], { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
     down.onfinish = () => {
       crane.classList.add('grab'); Sfx.click();

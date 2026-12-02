@@ -4,7 +4,7 @@
 const BigTimer = { total: 0, left: 0, endAt: 0, running: false, done: false, h: 0, m: 10, sec: 0 };
 
 // a synthesized "meow": a quick pitch rise then a long fall, through a soft filter
-function tmMeow(when = 0) {
+function tmMeow(when = 0, pitch = 1) {   // pitch < 1 = deeper meow
   if (!App.data?.settings.sound) return;
   try {
     Sfx.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -12,13 +12,13 @@ function tmMeow(when = 0) {
     const o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
     o.type = 'sawtooth'; o2.type = 'triangle';
     [[o, 1], [o2, 2]].forEach(([osc, k]) => {
-      osc.frequency.setValueAtTime(520 * k, t);
-      osc.frequency.linearRampToValueAtTime(880 * k, t + 0.14);
-      osc.frequency.linearRampToValueAtTime(760 * k, t + 0.3);
-      osc.frequency.exponentialRampToValueAtTime(430 * k, t + 0.62);
+      osc.frequency.setValueAtTime(520 * k * pitch, t);
+      osc.frequency.linearRampToValueAtTime(880 * k * pitch, t + 0.14);
+      osc.frequency.linearRampToValueAtTime(760 * k * pitch, t + 0.3);
+      osc.frequency.exponentialRampToValueAtTime(430 * k * pitch, t + 0.62);
     });
     f.type = 'bandpass'; f.Q.value = 1.4;
-    f.frequency.setValueAtTime(1400, t); f.frequency.linearRampToValueAtTime(2200, t + 0.15); f.frequency.linearRampToValueAtTime(1100, t + 0.6);
+    f.frequency.setValueAtTime(1400 * pitch, t); f.frequency.linearRampToValueAtTime(2200 * pitch, t + 0.15); f.frequency.linearRampToValueAtTime(1100 * pitch, t + 0.6);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.06);
     g.gain.setValueAtTime(0.35, t + 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.66);
     const g2 = c.createGain(); g2.gain.value = 0.25;
