@@ -6,7 +6,7 @@ const WB = { pages: [[]], at: 0, pen: { color: '#111111', size: 6, erase: false 
 
 App.screens.whiteboard = (el) => {
   const COLORS = [['#111111', 'Black'], ['#e53935', 'Red'], ['#1e63d6', 'Blue'], ['#2e9d4a', 'Green'], ['#f28c18', 'Orange'], ['#8e44c9', 'Purple'], ['#8b5a2b', 'Brown']];
-  const SIZES = [[3, 'Thin'], [6, 'Medium'], [12, 'Thick']];
+  const SIZES = [[1.5, 'Extra thin'], [3, 'Thin'], [6, 'Medium'], [12, 'Thick']];
   const pen = WB.pen;
   App.gameBar({ title: '🧑‍🏫 Whiteboard' });
   document.body.classList.add('wb-drawing');
@@ -18,7 +18,7 @@ App.screens.whiteboard = (el) => {
           <div class="wb-label">Color</div>
           <div class="wb-group">${COLORS.map(([c, n]) => `<button class="wb-color" data-c="${c}" style="--c:${c}" title="${n}" aria-label="${n} pen"></button>`).join('')}</div>
           <div class="wb-label">Pen size</div>
-          <div class="wb-group">${SIZES.map(([z, n]) => `<button class="wb-size" data-z="${z}" title="${n} pen" aria-label="${n} pen"><i style="--z:${z + 4}px"></i></button>`).join('')}</div>
+          <div class="wb-group">${SIZES.map(([z, n]) => `<button class="wb-size" data-z="${z}" title="${n} pen" aria-label="${n} pen"><i style="--z:${Math.round(z * 1.4 + 3)}px"></i></button>`).join('')}</div>
           <div class="wb-group wb-row">
             <button class="wb-btn" id="wbErase" title="Eraser">🧽 Eraser</button>
             <button class="wb-btn" id="wbUndo" title="Undo the last line">↶ Undo</button>
