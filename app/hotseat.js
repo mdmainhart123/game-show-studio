@@ -15,9 +15,8 @@ function hsSources() {
   sets.forEach(([n]) => { const m = n.match(/^(.*) (Easy|Intermediate|Hard)$/); if (m) (themes[m[1]] ||= []).push(m[2]); });
   const out = [{ id: 'all', label: `🎲 All trivia questions (${App.data.trivia.length})`, name: '' }];
   Object.entries(themes).filter(([, l]) => l.length >= 2).forEach(([t, l]) =>
-    out.push({ id: 'ladder:' + t, name: `${t} ${l[0]}`, label: `🪜 ${t}: ${HS_LEVELS.filter(x => l.includes(x)).join(' → ')} (gets harder)` }));
-  const graded = n => App.data.trivia.filter(q => (q.sets || []).includes(n) && q.lvl).length >= 9;
-  sets.forEach(([n, c]) => out.push({ id: 'set:' + n, name: n, label: `${graded(n) ? '🪜 ' : ''}${n} (${c})${graded(n) ? ' — gets harder' : ''}` }));
+    out.push({ id: 'ladder:' + t, name: `${t} ${l[0]}`, label: `${t}: ${HS_LEVELS.filter(x => l.includes(x)).join(' → ')}` }));
+  sets.forEach(([n, c]) => out.push({ id: 'set:' + n, name: n, label: `${n} (${c})` }));
   return out;
 }
 function hsQuestions(src, count) {
@@ -69,7 +68,7 @@ App.screens.hotseatSetup = (el, opts = {}) => {
         <label class="field"><span>Time per question</span><select class="input" id="hTime">
           <option value="0">♾️ No time limit</option>
           ${[30, 45, 60].map(n => `<option value="${n}" ${s.hsTime === n ? 'selected' : ''}>${n} seconds</option>`).join('')}</select></label>
-        <div class="hint">Uses your Trivia Blitz questions. Pick a 🪜 theme (like Thanksgiving: Easy → Hard) and the questions get harder as you climb.${opts.cont ? ' Scores carry on from the last contestant.' : ''}</div>
+        <div class="hint">Uses your Trivia Blitz questions — they get harder as you climb.${opts.cont ? ' Scores carry on from the last contestant.' : ''}</div>
       </div>
       <button class="btn xl pink" id="go">Take a seat! ▶</button>`
       : `<div class="panel empty">Hot Seat needs at least 10 trivia questions.<br><br><button class="btn yellow" id="add">📝 Add some questions</button></div>`}
