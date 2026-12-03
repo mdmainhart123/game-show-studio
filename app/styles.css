@@ -2369,3 +2369,6 @@ body.theme-recovery .wyr-opt { border-radius: 34px; }
 body.theme-recovery .wyr-opt.a { background: linear-gradient(150deg, #f29bb0, #d46f8a); }
 body.theme-recovery .wyr-opt.b { background: linear-gradient(150deg, #8cbcf0, #5f8fd0); }
 @media (max-width: 760px) { .wyr-duel { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; } .wyr-or { justify-self: center; } }
+
+.wyr-duel.pick-a .wyr-opt.b, .wyr-duel.pick-b .wyr-opt.a { filter: saturate(.4) brightness(.75); opacity: .75; }
+.wyr-duel.pick-a .wyr-opt.a, .wyr-duel.pick-b .wyr-opt.b { box-shadow: 0 0 0 6px var(--yellow, #ffd23f), 0 10px 0 rgba(0,0,0,.28); transform: scale(1.02); }

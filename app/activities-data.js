@@ -865,7 +865,7 @@ window.GS_ACTIVITIES = {
     'a daily check-in that helps me, because…',
     'a person I can tell when something feels off, because…',
   ],
-  // Would You Rather? — { cat, a, b, why? } (why = optional follow-up question for the room)
+  // Would You Rather? — { cat, a, b }
   wyr: [
     { cat: 'Starter questions', a: 'Have a cozy cabin in the mountains', b: 'Have a little house on the beach' },
     { cat: 'Starter questions', a: 'Be able to talk to animals', b: 'Be able to speak every language' },
@@ -878,6 +878,6 @@ window.GS_ACTIVITIES = {
     { cat: 'Starter questions', a: 'Have a snow day every winter Monday', b: 'Have a beach day every summer Friday' },
     { cat: 'Starter questions', a: 'Learn a new skill instantly', b: 'Have one extra free hour every day' },
     { cat: 'Starter questions', a: 'Get a handwritten letter from a friend', b: 'Get a surprise phone call from a friend' },
-    { cat: 'Starter questions', a: 'Start every morning with a sunrise walk', b: 'End every night with a quiet hour to yourself', why: 'What helps you feel your best — mornings or evenings?' },
+    { cat: 'Starter questions', a: 'Start every morning with a sunrise walk', b: 'End every night with a quiet hour to yourself' },
   ],
 };
