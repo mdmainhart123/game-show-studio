@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-03-hot-seat-rounds-b",
+ "id": "matt-2026-12-03-hot-seat-ocean-fix",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -45082,7 +45082,7 @@ window.GS_MY_CONTENT = {
     {
      "id": "hs9ocjt0g4fi",
      "question": "What percentage of the ocean has been explored by humans?",
-     "answer": "About 20%",
+     "answer": "About 5%",
      "wrong": [
       "All of it (we've seen Jaws)",
       "About 50%",
@@ -45094,7 +45094,8 @@ window.GS_MY_CONTENT = {
       "Hot Seat Round 3"
      ],
      "lvl": 5,
-     "ord": 15
+     "ord": 15,
+     "rev": 2
     },
     {
      "id": "hs9y5eep98ef",
@@ -87493,7 +87494,7 @@ window.GS_MY_CONTENT = {
     {
      "id": "hs9ocjt0g4fi",
      "question": "What percentage of the ocean has been explored by humans?",
-     "answer": "About 20%",
+     "answer": "About 5%",
      "wrong": [
       "All of it (we've seen Jaws)",
       "About 50%",
@@ -87505,7 +87506,8 @@ window.GS_MY_CONTENT = {
       "Hot Seat Round 3"
      ],
      "lvl": 5,
-     "ord": 15
+     "ord": 15,
+     "rev": 2
     },
     {
      "id": "hs9y5eep98ef",
