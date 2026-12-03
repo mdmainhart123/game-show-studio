@@ -75,6 +75,8 @@ App.screens.wyrPlay = (el, opts) => {
     $('#wyrCatPill', el).textContent = q.cat || '';
     $('#wyrCatPill', el).style.visibility = q.cat ? '' : 'hidden';
     $('#wyrAt', el).textContent = q.a; $('#wyrBt', el).textContent = q.b;
+    const L = Math.max(q.a.length, q.b.length);   // long options get a little smaller text so they fit
+    ['#wyrAt', '#wyrBt'].forEach(id => { const t = $(id, el); t.classList.toggle('long', L > 55); t.classList.toggle('xlong', L > 75); });
     $$('.wyr-badge, .wyr-spark', el).forEach(n => n.remove());
     const d = $('#wyrDuel', el); d.className = 'wyr-duel'; void d.offsetWidth; d.classList.add('in');
     $('#wyrNext', el).innerHTML = i + 1 >= items.length ? 'Finish 🎉' : 'Next ▶';

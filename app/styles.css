@@ -2394,3 +2394,7 @@ body.theme-classic .wyr-badge { background: var(--gold); }
 .wyr .dr-top .spacer { display: none; }
 .wyr-duel { justify-self: center; margin-left: auto; margin-right: auto; }
 .wyr .mf-acts { align-self: center; }
+.wyr-txt.long { font-size: clamp(22px, 3.8vh, 40px); max-width: 20ch; }
+.wyr-txt.xlong { font-size: clamp(20px, 3.4vh, 36px); max-width: 22ch; }
+.wyr-txt.long { font-size: clamp(22px, 4.2vh, 42px); max-width: 22ch; }
+.wyr-txt.xlong { font-size: clamp(20px, 3.9vh, 38px); max-width: 24ch; }
