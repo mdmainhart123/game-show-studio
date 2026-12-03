@@ -43,7 +43,7 @@ function hsQuestions(src, count) {
     const picked = [], used = new Set();
     tiers.forEach((t, i) => t.slice(0, per[i]).forEach(q => { picked.push(q); used.add(q.id); }));
     if (picked.length < count) Played.order(pool.filter(q => !used.has(q.id))).forEach(q => { if (picked.length < count) { picked.push(q); used.add(q.id); } });
-    return picked.sort((a, b) => (a.lvl || 2) - (b.lvl || 2));
+    return picked.sort((a, b) => ((a.lvl || 2) - (b.lvl || 2)) || ((a.ord || 0) - (b.ord || 0)));
   }
   return Played.order(pool).slice(0, count);
 }

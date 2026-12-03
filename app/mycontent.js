@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-02-no-substance-refs",
+ "id": "matt-2026-12-03-hot-seat-rounds-b",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -44330,6 +44330,1281 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "rev": 3
+    },
+    {
+     "id": "hsnxlqw490tn",
+     "question": "What do you call it when a cat knocks something off a table?",
+     "answer": "A lifestyle choice",
+     "wrong": [
+      "A crime",
+      "An accident",
+      "A mistake"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hsri9nzo4m6l",
+     "question": "Which of these is NOT a real planet in our solar system?",
+     "answer": "Pluto (it got fired)",
+     "wrong": [
+      "Saturn",
+      "Jupiter",
+      "Mars"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsp4bnvx6ww5",
+     "question": "How many sides does a triangle have?",
+     "answer": "3",
+     "wrong": [
+      "4",
+      "2",
+      "It depends"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hssxjwhu3s31",
+     "question": "What is the most popular pizza topping in the United States?",
+     "answer": "Pepperoni",
+     "wrong": [
+      "Ranch dressing",
+      "Broccoli",
+      "Anchovies"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hszndw6x1miq",
+     "question": "Which animal is known for pretending to be dead when threatened?",
+     "answer": "Opossum",
+     "wrong": [
+      "Golden retriever",
+      "Congress",
+      "Penguin"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hs3nev3gi3l2",
+     "question": "What language is spoken in Brazil?",
+     "answer": "Portuguese",
+     "wrong": [
+      "Spanish",
+      "English with an accent",
+      "Brazilian"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hs1r14u9n4oo",
+     "question": "What is the powerhouse of the cell?",
+     "answer": "Mitochondria",
+     "wrong": [
+      "Coffee",
+      "The cell wall",
+      "The nucleus"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsv9g46cf4j7",
+     "question": "How many bones does an adult human body have?",
+     "answer": "206",
+     "wrong": [
+      "It fluctuates based on mood",
+      "187",
+      "212"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hsozeiqc6oqf",
+     "question": "What year did the Berlin Wall fall?",
+     "answer": "1989",
+     "wrong": [
+      "1991",
+      "1983",
+      "1975"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hsci45u3u816",
+     "question": "In what country was the game of chess invented?",
+     "answer": "India",
+     "wrong": [
+      "China",
+      "Persia",
+      "Russia"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hs78j08uoh2t",
+     "question": "Which U.S. state is home to the most active volcanoes?",
+     "answer": "Alaska",
+     "wrong": [
+      "New Jersey (the potholes count)",
+      "Washington",
+      "Hawaii"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hssj9hsu8hzg",
+     "question": "What is the only fruit that has its seeds on the outside?",
+     "answer": "Strawberry",
+     "wrong": [
+      "Raspberry",
+      "Kiwi",
+      "Tomato (don't start)"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsdf2075yj04",
+     "question": "How long is a standard Olympic swimming pool?",
+     "answer": "50 meters",
+     "wrong": [
+      "100 meters",
+      "25 meters",
+      "However long it needs to be"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hspr2judnacg",
+     "question": "On the periodic table, what is the symbol for gold?",
+     "answer": "Au",
+     "wrong": [
+      "GL",
+      "Go",
+      "Gd"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hsamf74plzfa",
+     "question": "Which famous scientist reportedly said 'The definition of insanity is doing the same thing over and over and expecting different results'?",
+     "answer": "Nobody — it's a misquote",
+     "wrong": [
+      "Albert Einstein",
+      "Your aunt on Facebook",
+      "Nikola Tesla"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hs6wzz59rwjp",
+     "question": "What is the name of the ship that sank after hitting an iceberg in 1912?",
+     "answer": "Titanic",
+     "wrong": [
+      "The Mayflower",
+      "The Love Boat",
+      "The Bismarck"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hsdonakh4dgc",
+     "question": "What animal says 'oink'?",
+     "answer": "Pig",
+     "wrong": [
+      "My neighbor",
+      "Horse",
+      "Cow"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsp0v2rpa0t5",
+     "question": "Which color is made by mixing red and blue?",
+     "answer": "Purple",
+     "wrong": [
+      "Maroon (kind of the same, let's fight)",
+      "Orange",
+      "Green"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hsvt5m80gy3l",
+     "question": "What country invented french fries?",
+     "answer": "Belgium",
+     "wrong": [
+      "France",
+      "USA",
+      "Ireland (they invented the potato)"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hsgtr0di20yz",
+     "question": "How many letters are in the English alphabet?",
+     "answer": "26",
+     "wrong": [
+      "24",
+      "28",
+      "It went up recently"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hsqth77uhhw3",
+     "question": "Which animal is the fastest on land?",
+     "answer": "Cheetah",
+     "wrong": [
+      "Lion",
+      "Me when the ice cream truck drives by",
+      "Greyhound"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hsk5yqs84qp9",
+     "question": "What element does the chemical symbol 'Fe' represent?",
+     "answer": "Iron",
+     "wrong": [
+      "Fermium",
+      "Fluorine",
+      "Ferocity"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsbe7zrotx2x",
+     "question": "In which city is the Eiffel Tower located?",
+     "answer": "Paris",
+     "wrong": [
+      "Las Vegas (there's one there too)",
+      "Brussels",
+      "Lyon"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hs0ewzmm04nx",
+     "question": "How many chambers does a human heart have?",
+     "answer": "4",
+     "wrong": [
+      "It depends on how many energy drinks I've had",
+      "3",
+      "2"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hs7nxv39qf28",
+     "question": "What is the longest river in the world?",
+     "answer": "The Nile",
+     "wrong": [
+      "The one in my neighborhood after rain",
+      "The Amazon",
+      "The Mississippi"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsbgkcqtw44d",
+     "question": "Which planet spins on its side?",
+     "answer": "Uranus",
+     "wrong": [
+      "Saturn",
+      "Neptune",
+      "Mercury (he seemed dizzy)"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hs6myr5y91qq",
+     "question": "What is the most shoplifted food item in the world?",
+     "answer": "Cheese",
+     "wrong": [
+      "Lobster",
+      "Gas station sushi",
+      "Steak"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsugn0vr153w",
+     "question": "Which U.S. president had a pet alligator in the White House?",
+     "answer": "John Quincy Adams",
+     "wrong": [
+      "Abraham Lincoln",
+      "Theodore Roosevelt",
+      "Donald Duck"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsby8aq8kcjb",
+     "question": "How many dimples does a standard golf ball have?",
+     "answer": "336",
+     "wrong": [
+      "Who counted and why",
+      "100",
+      "500"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hstbwg6aya3t",
+     "question": "What is the only number that, when you add it to itself, gives the same result as multiplying it by itself?",
+     "answer": "2",
+     "wrong": [
+      "My lucky number",
+      "4",
+      "1"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hs9q6t80aojc",
+     "question": "What do you call a group of flamingos?",
+     "answer": "A flamboyance",
+     "wrong": [
+      "A flock",
+      "A gaggle",
+      "A pink situation"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hsjfe2deb668",
+     "question": "Which superhero is known for climbing walls and shooting webs?",
+     "answer": "Spider-Man",
+     "wrong": [
+      "My cousin Gary",
+      "Batman",
+      "Superman"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsc5q1nukh2e",
+     "question": "What is the main ingredient in guacamole?",
+     "answer": "Avocado",
+     "wrong": [
+      "Lime",
+      "Cilantro",
+      "Regret (it's expensive)"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hsny9kd02obk",
+     "question": "What does 'USB' stand for?",
+     "answer": "Universal Serial Bus",
+     "wrong": [
+      "Unlimited Speed Booster",
+      "United States Bureau",
+      "Usually Somebody's Broken"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hszr8viymol4",
+     "question": "Which country is both a continent and a country?",
+     "answer": "Australia",
+     "wrong": [
+      "Greenland",
+      "Iceland",
+      "Texas (they think so)"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hs1ys4vgv9qt",
+     "question": "What body of water separates Africa from Europe?",
+     "answer": "Mediterranean Sea",
+     "wrong": [
+      "Red Sea",
+      "Atlantic Ocean",
+      "The Nile (it's big, okay?)"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hs1hm3oddda8",
+     "question": "How many time zones does Russia span?",
+     "answer": "11",
+     "wrong": [
+      "9",
+      "7",
+      "Russia is its own time zone"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsge8mh9d4ms",
+     "question": "Which ancient wonder of the world still exists today?",
+     "answer": "Great Pyramid of Giza",
+     "wrong": [
+      "My grandmother",
+      "Lighthouse of Alexandria",
+      "Colossus of Rhodes"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hserc9g7stu8",
+     "question": "What is the rarest blood type?",
+     "answer": "AB negative",
+     "wrong": [
+      "O positive",
+      "The kind hospitals always need",
+      "B negative"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hsb4rvdazugn",
+     "question": "In what year did the first iPhone launch?",
+     "answer": "2007",
+     "wrong": [
+      "2009",
+      "2005",
+      "The year everything changed"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsjbhefqkb86",
+     "question": "What phobia is the fear of long words?",
+     "answer": "Hippopotomonstrosesquippedaliophobia",
+     "wrong": [
+      "Verbophobia",
+      "Logophobia",
+      "Ironic"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hs1clmhgvb5t",
+     "question": "How many teaspoons are in a tablespoon?",
+     "answer": "3",
+     "wrong": [
+      "2",
+      "One generous pour",
+      "4"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsrutssagz1d",
+     "question": "What was the first toy advertised on television?",
+     "answer": "Mr. Potato Head",
+     "wrong": [
+      "Barbie",
+      "Lego",
+      "A yoyo"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsut1s6d3mrk",
+     "question": "Which country has the most natural lakes in the world?",
+     "answer": "Canada",
+     "wrong": [
+      "USA",
+      "Finland (they tried really hard)",
+      "Russia"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hs9ocjt0g4fi",
+     "question": "What percentage of the ocean has been explored by humans?",
+     "answer": "About 20%",
+     "wrong": [
+      "All of it (we've seen Jaws)",
+      "About 50%",
+      "About 75%"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hs9y5eep98ef",
+     "question": "What do you call it when a word reads the same forwards and backwards?",
+     "answer": "A palindrome",
+     "wrong": [
+      "A coincidence",
+      "An oxymoron",
+      "A homonym"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hse0npp7s0is",
+     "question": "Which musical instrument has 88 keys?",
+     "answer": "Piano",
+     "wrong": [
+      "Organ",
+      "Accordion",
+      "My car (when I slam it)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hssfsmwbqhcm",
+     "question": "What year did World War II end?",
+     "answer": "1945",
+     "wrong": [
+      "1947",
+      "1942",
+      "1939 (that's when it started, nice try)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hs5ar9tlsk7z",
+     "question": "What is the most consumed beverage in the world after water?",
+     "answer": "Tea",
+     "wrong": [
+      "Coffee",
+      "Soda",
+      "Disappointment"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hs0qln9ol3da",
+     "question": "What does DNA stand for?",
+     "answer": "Deoxyribonucleic Acid",
+     "wrong": [
+      "Data and Nucleotide Array",
+      "Do Not Ask",
+      "Dynamic Neural Algorithm"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hs2ttcqbrx9t",
+     "question": "How many bones are in the human hand?",
+     "answer": "27",
+     "wrong": [
+      "Enough to do jazz hands",
+      "14",
+      "20"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hsix6dq096sy",
+     "question": "Which U.S. state has the most coastline?",
+     "answer": "Alaska",
+     "wrong": [
+      "Florida",
+      "California",
+      "Ohio (Lake Erie counts, sort of)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsuq97pe2l9u",
+     "question": "What is the most spoken language in the world by native speakers?",
+     "answer": "Mandarin Chinese",
+     "wrong": [
+      "English",
+      "Love (someone always says this)",
+      "Spanish"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hspfxyhusxgx",
+     "question": "The Great Wall of China is visible from space. True or false?",
+     "answer": "False — it's a myth",
+     "wrong": [
+      "True — only from low orbit",
+      "Depends on the astronaut's eyesight",
+      "True — with the naked eye"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hseuuu61qrq7",
+     "question": "What is the smallest country in the world by land area?",
+     "answer": "Vatican City",
+     "wrong": [
+      "San Marino",
+      "My apartment",
+      "Monaco"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsd8zxigkg4b",
+     "question": "Which planet has the most moons?",
+     "answer": "Saturn",
+     "wrong": [
+      "Uranus",
+      "Jupiter",
+      "The moon has moons now? (It doesn't)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hsvyfp627vo8",
+     "question": "What is the name of the longest bone in the human body?",
+     "answer": "Femur",
+     "wrong": [
+      "The one I broke in gym class",
+      "Tibia",
+      "Humerus"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hszzk0ccdo0w",
+     "question": "In what decade did commercial air travel become widely available to the public?",
+     "answer": "1950s",
+     "wrong": [
+      "The Wright era",
+      "1970s",
+      "1930s"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsefji4q8ix9",
+     "question": "Which animal has fingerprints almost identical to humans?",
+     "answer": "Koala",
+     "wrong": [
+      "My neighbor's dog (suspicious)",
+      "Gorilla",
+      "Chimpanzee"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hs6vgfshouo5",
+     "question": "What common kitchen spice comes from tree bark?",
+     "answer": "Cinnamon",
+     "wrong": [
+      "Cumin",
+      "Bark Spice (Starbucks seasonal)",
+      "Paprika"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hsy62vhv0th2",
+     "question": "Which Disney princess has a pet tiger named Rajah?",
+     "answer": "Jasmine",
+     "wrong": [
+      "Mulan",
+      "The one with the tiger",
+      "Belle"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hs3o7zia247n",
+     "question": "What city is the capital of Canada?",
+     "answer": "Ottawa",
+     "wrong": [
+      "Vancouver",
+      "Toronto",
+      "Hockey Town"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsjdn8q8om8g",
+     "question": "What is the fear of Friday the 13th called?",
+     "answer": "Paraskevidekatriaphobia",
+     "wrong": [
+      "Friggatriskaidekaphobia",
+      "Triskaidekaphobia",
+      "Being sensible"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hsgevhvqvidn",
+     "question": "Which country gifted the Statue of Liberty to the United States?",
+     "answer": "France",
+     "wrong": [
+      "They regret it now",
+      "Italy",
+      "England"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hs3vg942q7md",
+     "question": "How many seconds are in one hour?",
+     "answer": "3,600",
+     "wrong": [
+      "6,000",
+      "Too many during a meeting",
+      "360"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hsuooc1c3b24",
+     "question": "Which organ in the human body produces insulin?",
+     "answer": "Pancreas",
+     "wrong": [
+      "Kidney",
+      "Liver",
+      "The one that ruins birthday cake"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hsbhyng65rrq",
+     "question": "What is the most abundant gas in Earth's atmosphere?",
+     "answer": "Nitrogen",
+     "wrong": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Vibes"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsulm3rfrigp",
+     "question": "The sport of Quidditch from Harry Potter was adapted into a real sport. What is its real-world name?",
+     "answer": "Quadball",
+     "wrong": [
+      "Nerdball",
+      "Broomball",
+      "Quidditch (they kept it)"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hspd0vaex0uq",
+     "question": "What is the only mammal capable of true flight?",
+     "answer": "Bat",
+     "wrong": [
+      "Sugar glider",
+      "Flying squirrel",
+      "My carry-on bag"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hs2acxsbvdlz",
+     "question": "How many times does the average person blink in a day?",
+     "answer": "About 14,000–19,000",
+     "wrong": [
+      "About 50,000",
+      "About 5,000",
+      "Less when they're on their phone"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsdqrl062kdy",
+     "question": "What is the loudest animal on Earth relative to its body size?",
+     "answer": "Water boatman (a tiny insect)",
+     "wrong": [
+      "My upstairs neighbor",
+      "Howler monkey",
+      "Blue whale"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hs7yu8xy4pux",
+     "question": "The word 'nerd' was first used in which Dr. Seuss book?",
+     "answer": "If I Ran the Zoo",
+     "wrong": [
+      "Horton Hears a Who",
+      "Oh the Places You'll Nerd",
+      "The Lorax"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsycskez19qd",
+     "question": "What is the only letter that never appears in any U.S. state name?",
+     "answer": "Q",
+     "wrong": [
+      "X",
+      "Y (and frankly why not)",
+      "Z"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsqpdpzpvyls",
+     "question": "An octopus has how many hearts?",
+     "answer": "3",
+     "wrong": [
+      "1",
+      "2",
+      "Enough to break yours"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hsnzoo9gnn0h",
+     "question": "What percentage of your body weight is water?",
+     "answer": "About 60%",
+     "wrong": [
+      "About 80%",
+      "About 40%",
+      "More after soup"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 5,
+     "ord": 15
     }
    ]
   },
@@ -85466,6 +86741,1281 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "rev": 3
+    },
+    {
+     "id": "hsnxlqw490tn",
+     "question": "What do you call it when a cat knocks something off a table?",
+     "answer": "A lifestyle choice",
+     "wrong": [
+      "A crime",
+      "An accident",
+      "A mistake"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hsri9nzo4m6l",
+     "question": "Which of these is NOT a real planet in our solar system?",
+     "answer": "Pluto (it got fired)",
+     "wrong": [
+      "Saturn",
+      "Jupiter",
+      "Mars"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsp4bnvx6ww5",
+     "question": "How many sides does a triangle have?",
+     "answer": "3",
+     "wrong": [
+      "4",
+      "2",
+      "It depends"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hssxjwhu3s31",
+     "question": "What is the most popular pizza topping in the United States?",
+     "answer": "Pepperoni",
+     "wrong": [
+      "Ranch dressing",
+      "Broccoli",
+      "Anchovies"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hszndw6x1miq",
+     "question": "Which animal is known for pretending to be dead when threatened?",
+     "answer": "Opossum",
+     "wrong": [
+      "Golden retriever",
+      "Congress",
+      "Penguin"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hs3nev3gi3l2",
+     "question": "What language is spoken in Brazil?",
+     "answer": "Portuguese",
+     "wrong": [
+      "Spanish",
+      "English with an accent",
+      "Brazilian"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hs1r14u9n4oo",
+     "question": "What is the powerhouse of the cell?",
+     "answer": "Mitochondria",
+     "wrong": [
+      "Coffee",
+      "The cell wall",
+      "The nucleus"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsv9g46cf4j7",
+     "question": "How many bones does an adult human body have?",
+     "answer": "206",
+     "wrong": [
+      "It fluctuates based on mood",
+      "187",
+      "212"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hsozeiqc6oqf",
+     "question": "What year did the Berlin Wall fall?",
+     "answer": "1989",
+     "wrong": [
+      "1991",
+      "1983",
+      "1975"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hsci45u3u816",
+     "question": "In what country was the game of chess invented?",
+     "answer": "India",
+     "wrong": [
+      "China",
+      "Persia",
+      "Russia"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hs78j08uoh2t",
+     "question": "Which U.S. state is home to the most active volcanoes?",
+     "answer": "Alaska",
+     "wrong": [
+      "New Jersey (the potholes count)",
+      "Washington",
+      "Hawaii"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hssj9hsu8hzg",
+     "question": "What is the only fruit that has its seeds on the outside?",
+     "answer": "Strawberry",
+     "wrong": [
+      "Raspberry",
+      "Kiwi",
+      "Tomato (don't start)"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsdf2075yj04",
+     "question": "How long is a standard Olympic swimming pool?",
+     "answer": "50 meters",
+     "wrong": [
+      "100 meters",
+      "25 meters",
+      "However long it needs to be"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hspr2judnacg",
+     "question": "On the periodic table, what is the symbol for gold?",
+     "answer": "Au",
+     "wrong": [
+      "GL",
+      "Go",
+      "Gd"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hsamf74plzfa",
+     "question": "Which famous scientist reportedly said 'The definition of insanity is doing the same thing over and over and expecting different results'?",
+     "answer": "Nobody — it's a misquote",
+     "wrong": [
+      "Albert Einstein",
+      "Your aunt on Facebook",
+      "Nikola Tesla"
+     ],
+     "category": "Hot Seat Round 1",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 1"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hs6wzz59rwjp",
+     "question": "What is the name of the ship that sank after hitting an iceberg in 1912?",
+     "answer": "Titanic",
+     "wrong": [
+      "The Mayflower",
+      "The Love Boat",
+      "The Bismarck"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hsdonakh4dgc",
+     "question": "What animal says 'oink'?",
+     "answer": "Pig",
+     "wrong": [
+      "My neighbor",
+      "Horse",
+      "Cow"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsp0v2rpa0t5",
+     "question": "Which color is made by mixing red and blue?",
+     "answer": "Purple",
+     "wrong": [
+      "Maroon (kind of the same, let's fight)",
+      "Orange",
+      "Green"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hsvt5m80gy3l",
+     "question": "What country invented french fries?",
+     "answer": "Belgium",
+     "wrong": [
+      "France",
+      "USA",
+      "Ireland (they invented the potato)"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hsgtr0di20yz",
+     "question": "How many letters are in the English alphabet?",
+     "answer": "26",
+     "wrong": [
+      "24",
+      "28",
+      "It went up recently"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hsqth77uhhw3",
+     "question": "Which animal is the fastest on land?",
+     "answer": "Cheetah",
+     "wrong": [
+      "Lion",
+      "Me when the ice cream truck drives by",
+      "Greyhound"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hsk5yqs84qp9",
+     "question": "What element does the chemical symbol 'Fe' represent?",
+     "answer": "Iron",
+     "wrong": [
+      "Fermium",
+      "Fluorine",
+      "Ferocity"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsbe7zrotx2x",
+     "question": "In which city is the Eiffel Tower located?",
+     "answer": "Paris",
+     "wrong": [
+      "Las Vegas (there's one there too)",
+      "Brussels",
+      "Lyon"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hs0ewzmm04nx",
+     "question": "How many chambers does a human heart have?",
+     "answer": "4",
+     "wrong": [
+      "It depends on how many energy drinks I've had",
+      "3",
+      "2"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hs7nxv39qf28",
+     "question": "What is the longest river in the world?",
+     "answer": "The Nile",
+     "wrong": [
+      "The one in my neighborhood after rain",
+      "The Amazon",
+      "The Mississippi"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsbgkcqtw44d",
+     "question": "Which planet spins on its side?",
+     "answer": "Uranus",
+     "wrong": [
+      "Saturn",
+      "Neptune",
+      "Mercury (he seemed dizzy)"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hs6myr5y91qq",
+     "question": "What is the most shoplifted food item in the world?",
+     "answer": "Cheese",
+     "wrong": [
+      "Lobster",
+      "Gas station sushi",
+      "Steak"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsugn0vr153w",
+     "question": "Which U.S. president had a pet alligator in the White House?",
+     "answer": "John Quincy Adams",
+     "wrong": [
+      "Abraham Lincoln",
+      "Theodore Roosevelt",
+      "Donald Duck"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsby8aq8kcjb",
+     "question": "How many dimples does a standard golf ball have?",
+     "answer": "336",
+     "wrong": [
+      "Who counted and why",
+      "100",
+      "500"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hstbwg6aya3t",
+     "question": "What is the only number that, when you add it to itself, gives the same result as multiplying it by itself?",
+     "answer": "2",
+     "wrong": [
+      "My lucky number",
+      "4",
+      "1"
+     ],
+     "category": "Hot Seat Round 2",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 2"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hs9q6t80aojc",
+     "question": "What do you call a group of flamingos?",
+     "answer": "A flamboyance",
+     "wrong": [
+      "A flock",
+      "A gaggle",
+      "A pink situation"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hsjfe2deb668",
+     "question": "Which superhero is known for climbing walls and shooting webs?",
+     "answer": "Spider-Man",
+     "wrong": [
+      "My cousin Gary",
+      "Batman",
+      "Superman"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsc5q1nukh2e",
+     "question": "What is the main ingredient in guacamole?",
+     "answer": "Avocado",
+     "wrong": [
+      "Lime",
+      "Cilantro",
+      "Regret (it's expensive)"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hsny9kd02obk",
+     "question": "What does 'USB' stand for?",
+     "answer": "Universal Serial Bus",
+     "wrong": [
+      "Unlimited Speed Booster",
+      "United States Bureau",
+      "Usually Somebody's Broken"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hszr8viymol4",
+     "question": "Which country is both a continent and a country?",
+     "answer": "Australia",
+     "wrong": [
+      "Greenland",
+      "Iceland",
+      "Texas (they think so)"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hs1ys4vgv9qt",
+     "question": "What body of water separates Africa from Europe?",
+     "answer": "Mediterranean Sea",
+     "wrong": [
+      "Red Sea",
+      "Atlantic Ocean",
+      "The Nile (it's big, okay?)"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hs1hm3oddda8",
+     "question": "How many time zones does Russia span?",
+     "answer": "11",
+     "wrong": [
+      "9",
+      "7",
+      "Russia is its own time zone"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsge8mh9d4ms",
+     "question": "Which ancient wonder of the world still exists today?",
+     "answer": "Great Pyramid of Giza",
+     "wrong": [
+      "My grandmother",
+      "Lighthouse of Alexandria",
+      "Colossus of Rhodes"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hserc9g7stu8",
+     "question": "What is the rarest blood type?",
+     "answer": "AB negative",
+     "wrong": [
+      "O positive",
+      "The kind hospitals always need",
+      "B negative"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hsb4rvdazugn",
+     "question": "In what year did the first iPhone launch?",
+     "answer": "2007",
+     "wrong": [
+      "2009",
+      "2005",
+      "The year everything changed"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsjbhefqkb86",
+     "question": "What phobia is the fear of long words?",
+     "answer": "Hippopotomonstrosesquippedaliophobia",
+     "wrong": [
+      "Verbophobia",
+      "Logophobia",
+      "Ironic"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hs1clmhgvb5t",
+     "question": "How many teaspoons are in a tablespoon?",
+     "answer": "3",
+     "wrong": [
+      "2",
+      "One generous pour",
+      "4"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsrutssagz1d",
+     "question": "What was the first toy advertised on television?",
+     "answer": "Mr. Potato Head",
+     "wrong": [
+      "Barbie",
+      "Lego",
+      "A yoyo"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsut1s6d3mrk",
+     "question": "Which country has the most natural lakes in the world?",
+     "answer": "Canada",
+     "wrong": [
+      "USA",
+      "Finland (they tried really hard)",
+      "Russia"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hs9ocjt0g4fi",
+     "question": "What percentage of the ocean has been explored by humans?",
+     "answer": "About 20%",
+     "wrong": [
+      "All of it (we've seen Jaws)",
+      "About 50%",
+      "About 75%"
+     ],
+     "category": "Hot Seat Round 3",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 3"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hs9y5eep98ef",
+     "question": "What do you call it when a word reads the same forwards and backwards?",
+     "answer": "A palindrome",
+     "wrong": [
+      "A coincidence",
+      "An oxymoron",
+      "A homonym"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hse0npp7s0is",
+     "question": "Which musical instrument has 88 keys?",
+     "answer": "Piano",
+     "wrong": [
+      "Organ",
+      "Accordion",
+      "My car (when I slam it)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hssfsmwbqhcm",
+     "question": "What year did World War II end?",
+     "answer": "1945",
+     "wrong": [
+      "1947",
+      "1942",
+      "1939 (that's when it started, nice try)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hs5ar9tlsk7z",
+     "question": "What is the most consumed beverage in the world after water?",
+     "answer": "Tea",
+     "wrong": [
+      "Coffee",
+      "Soda",
+      "Disappointment"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hs0qln9ol3da",
+     "question": "What does DNA stand for?",
+     "answer": "Deoxyribonucleic Acid",
+     "wrong": [
+      "Data and Nucleotide Array",
+      "Do Not Ask",
+      "Dynamic Neural Algorithm"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hs2ttcqbrx9t",
+     "question": "How many bones are in the human hand?",
+     "answer": "27",
+     "wrong": [
+      "Enough to do jazz hands",
+      "14",
+      "20"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hsix6dq096sy",
+     "question": "Which U.S. state has the most coastline?",
+     "answer": "Alaska",
+     "wrong": [
+      "Florida",
+      "California",
+      "Ohio (Lake Erie counts, sort of)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsuq97pe2l9u",
+     "question": "What is the most spoken language in the world by native speakers?",
+     "answer": "Mandarin Chinese",
+     "wrong": [
+      "English",
+      "Love (someone always says this)",
+      "Spanish"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hspfxyhusxgx",
+     "question": "The Great Wall of China is visible from space. True or false?",
+     "answer": "False — it's a myth",
+     "wrong": [
+      "True — only from low orbit",
+      "Depends on the astronaut's eyesight",
+      "True — with the naked eye"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hseuuu61qrq7",
+     "question": "What is the smallest country in the world by land area?",
+     "answer": "Vatican City",
+     "wrong": [
+      "San Marino",
+      "My apartment",
+      "Monaco"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsd8zxigkg4b",
+     "question": "Which planet has the most moons?",
+     "answer": "Saturn",
+     "wrong": [
+      "Uranus",
+      "Jupiter",
+      "The moon has moons now? (It doesn't)"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hsvyfp627vo8",
+     "question": "What is the name of the longest bone in the human body?",
+     "answer": "Femur",
+     "wrong": [
+      "The one I broke in gym class",
+      "Tibia",
+      "Humerus"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hszzk0ccdo0w",
+     "question": "In what decade did commercial air travel become widely available to the public?",
+     "answer": "1950s",
+     "wrong": [
+      "The Wright era",
+      "1970s",
+      "1930s"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsefji4q8ix9",
+     "question": "Which animal has fingerprints almost identical to humans?",
+     "answer": "Koala",
+     "wrong": [
+      "My neighbor's dog (suspicious)",
+      "Gorilla",
+      "Chimpanzee"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hs6vgfshouo5",
+     "question": "What common kitchen spice comes from tree bark?",
+     "answer": "Cinnamon",
+     "wrong": [
+      "Cumin",
+      "Bark Spice (Starbucks seasonal)",
+      "Paprika"
+     ],
+     "category": "Hot Seat Round 4",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 4"
+     ],
+     "lvl": 5,
+     "ord": 15
+    },
+    {
+     "id": "hsy62vhv0th2",
+     "question": "Which Disney princess has a pet tiger named Rajah?",
+     "answer": "Jasmine",
+     "wrong": [
+      "Mulan",
+      "The one with the tiger",
+      "Belle"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "hs3o7zia247n",
+     "question": "What city is the capital of Canada?",
+     "answer": "Ottawa",
+     "wrong": [
+      "Vancouver",
+      "Toronto",
+      "Hockey Town"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "hsjdn8q8om8g",
+     "question": "What is the fear of Friday the 13th called?",
+     "answer": "Paraskevidekatriaphobia",
+     "wrong": [
+      "Friggatriskaidekaphobia",
+      "Triskaidekaphobia",
+      "Being sensible"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "hsgevhvqvidn",
+     "question": "Which country gifted the Statue of Liberty to the United States?",
+     "answer": "France",
+     "wrong": [
+      "They regret it now",
+      "Italy",
+      "England"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 2,
+     "ord": 4
+    },
+    {
+     "id": "hs3vg942q7md",
+     "question": "How many seconds are in one hour?",
+     "answer": "3,600",
+     "wrong": [
+      "6,000",
+      "Too many during a meeting",
+      "360"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 2,
+     "ord": 5
+    },
+    {
+     "id": "hsuooc1c3b24",
+     "question": "Which organ in the human body produces insulin?",
+     "answer": "Pancreas",
+     "wrong": [
+      "Kidney",
+      "Liver",
+      "The one that ruins birthday cake"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "hsbhyng65rrq",
+     "question": "What is the most abundant gas in Earth's atmosphere?",
+     "answer": "Nitrogen",
+     "wrong": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Vibes"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 3,
+     "ord": 7
+    },
+    {
+     "id": "hsulm3rfrigp",
+     "question": "The sport of Quidditch from Harry Potter was adapted into a real sport. What is its real-world name?",
+     "answer": "Quadball",
+     "wrong": [
+      "Nerdball",
+      "Broomball",
+      "Quidditch (they kept it)"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 3,
+     "ord": 8
+    },
+    {
+     "id": "hspd0vaex0uq",
+     "question": "What is the only mammal capable of true flight?",
+     "answer": "Bat",
+     "wrong": [
+      "Sugar glider",
+      "Flying squirrel",
+      "My carry-on bag"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 3,
+     "ord": 9
+    },
+    {
+     "id": "hs2acxsbvdlz",
+     "question": "How many times does the average person blink in a day?",
+     "answer": "About 14,000–19,000",
+     "wrong": [
+      "About 50,000",
+      "About 5,000",
+      "Less when they're on their phone"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 4,
+     "ord": 10
+    },
+    {
+     "id": "hsdqrl062kdy",
+     "question": "What is the loudest animal on Earth relative to its body size?",
+     "answer": "Water boatman (a tiny insect)",
+     "wrong": [
+      "My upstairs neighbor",
+      "Howler monkey",
+      "Blue whale"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 4,
+     "ord": 11
+    },
+    {
+     "id": "hs7yu8xy4pux",
+     "question": "The word 'nerd' was first used in which Dr. Seuss book?",
+     "answer": "If I Ran the Zoo",
+     "wrong": [
+      "Horton Hears a Who",
+      "Oh the Places You'll Nerd",
+      "The Lorax"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 4,
+     "ord": 12
+    },
+    {
+     "id": "hsycskez19qd",
+     "question": "What is the only letter that never appears in any U.S. state name?",
+     "answer": "Q",
+     "wrong": [
+      "X",
+      "Y (and frankly why not)",
+      "Z"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 5,
+     "ord": 13
+    },
+    {
+     "id": "hsqpdpzpvyls",
+     "question": "An octopus has how many hearts?",
+     "answer": "3",
+     "wrong": [
+      "1",
+      "2",
+      "Enough to break yours"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 5,
+     "ord": 14
+    },
+    {
+     "id": "hsnzoo9gnn0h",
+     "question": "What percentage of your body weight is water?",
+     "answer": "About 60%",
+     "wrong": [
+      "About 80%",
+      "About 40%",
+      "More after soup"
+     ],
+     "category": "Hot Seat Round 5",
+     "time": 20,
+     "sets": [
+      "Hot Seat Round 5"
+     ],
+     "lvl": 5,
+     "ord": 15
     }
    ]
   }
