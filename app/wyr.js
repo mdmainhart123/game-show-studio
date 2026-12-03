@@ -17,14 +17,14 @@ App.screens.wyrSetup = (el) => {
     <div class="setup">
       <h1>🤔 Would You Rather?</h1>
       <div class="panel">
-        <p style="font-size:20px;margin:0 0 14px">Two choices go head to head — <b class="wyr-ta">this</b> or <b class="wyr-tb">that</b>? Tap the side you’d pick, then tell the group <b>why</b> you chose it. No points — just good conversation.</p>
+        <p style="font-size:20px;margin:0 0 14px">Two choices go head to head — <b class="wyr-ta">this</b> or <b class="wyr-tb">that</b>? Tap the side you’d pick, then type in <b>why</b> you chose it. No points — just good conversation.</p>
         <label class="field"><span>Topic</span><select class="input" id="wyrCat">
           <option value="mix" ${cur === 'mix' ? 'selected' : ''}>🎲 Mix of everything — ${count('mix')} questions</option>
           ${cats.map(c => `<option value="${esc(c)}" ${cur === c ? 'selected' : ''}>${esc(c)} — ${count(c)}</option>`).join('')}</select></label>
         <label class="field"><span>How many?</span><select class="input" id="wyrN">
           ${[10, 15, 20].map(n => `<option value="${n}" ${n === (s.wyrN ?? 10) ? 'selected' : ''}>${n} questions</option>`).join('')}
           <option value="0" ${s.wyrN === 0 ? 'selected' : ''}>All of them</option></select></label>
-        <div class="hint">Tip: you can also press <kbd>←</kbd> / <kbd>→</kbd> to pick a side and <kbd>Space</kbd> for the next question.</div>
+        <div class="hint">Next unlocks once a side is picked and a reason is typed in. Tip: <kbd>←</kbd> / <kbd>→</kbd> picks a side, <kbd>Enter</kbd> goes to the next question.</div>
       </div>
       <button class="btn xl pink" id="go" ${Q.length ? '' : 'disabled'}>Start! ▶</button>
     </div>`;
@@ -49,11 +49,16 @@ App.screens.wyrPlay = (el, opts) => {
         <div class="wyr-or">OR</div>
         <button class="wyr-opt b" id="wyrB"><div class="wyr-txt" id="wyrBt"></div></button>
       </div>
-      <div class="mf-acts" id="wyrActs"><button class="btn lg pink" id="wyrNext">Next ▶</button></div>
+      <div class="wyr-whyrow" id="wyrWhyRow">
+        <label class="wyr-whylbl" for="wyrWhy">…and why?</label>
+        <input class="input wyr-whyin" id="wyrWhy" maxlength="160" autocomplete="off" placeholder="Pick a side first, then tell us why!" disabled>
+      </div>
+      <div class="mf-acts" id="wyrActs"><button class="btn lg pink" id="wyrNext" disabled>Next ▶</button></div>
     </div>`;
   function choose(side) {
     if (over) return;
     pick = side; wyrChime(side);
+    const w = $('#wyrWhy', el); w.disabled = false; w.placeholder = 'I picked this because…'; setTimeout(() => w.focus(), 60); ready();
     const d = $('#wyrDuel', el); d.classList.remove('pick-a', 'pick-b'); void d.offsetWidth; d.classList.add('pick-' + side);
     const card = $(side === 'a' ? '#wyrA' : '#wyrB', el);
     $$('.wyr-badge, .wyr-spark', el).forEach(n => n.remove());
@@ -70,6 +75,7 @@ App.screens.wyrPlay = (el, opts) => {
   function show() {
     if (i >= items.length) return finish();
     const q = items[i]; pick = null;
+    const w = $('#wyrWhy', el); w.value = ''; w.disabled = true; w.placeholder = 'Pick a side first, then tell us why!'; w.blur();
     HostView.set?.({ game: '🤔 Would You Rather?', meta: `${q.cat || ''} · ${i + 1} of ${items.length}`, prompt: `${q.a}  — OR —  ${q.b}` });
     $('#wyrCount', el).textContent = `${i + 1} of ${items.length}`;
     $('#wyrCatPill', el).textContent = q.cat || '';
@@ -80,13 +86,22 @@ App.screens.wyrPlay = (el, opts) => {
     $$('.wyr-badge, .wyr-spark', el).forEach(n => n.remove());
     const d = $('#wyrDuel', el); d.className = 'wyr-duel'; void d.offsetWidth; d.classList.add('in');
     $('#wyrNext', el).innerHTML = i + 1 >= items.length ? 'Finish 🎉' : 'Next ▶';
+    ready();
   }
-  function next() { if (over) return; i++; show(); }
+  // Next only unlocks once a side is picked AND there's a reason typed in
+  const ok = () => pick && $('#wyrWhy', el).value.trim().length >= 3;
+  function ready() { $('#wyrNext', el).disabled = !ok(); $('#wyrWhyRow', el).classList.toggle('done', !!ok()); }
+  function next() {
+    if (over) return;
+    if (!ok()) { const r = $('#wyrWhyRow', el); r.classList.remove('nudge'); void r.offsetWidth; r.classList.add('nudge'); if (pick) $('#wyrWhy', el).focus(); return; }
+    i++; show();
+  }
   function finish() {
     over = true; confetti(2500); Sfx.fanfare?.();
     $('#wyrCount', el).textContent = ''; $('#wyrCatPill', el).style.visibility = 'hidden';
     $('.wyr-ask', el).textContent = '🎉 That’s a wrap!';
     $('#wyrDuel', el).className = 'wyr-duel done';
+    $('#wyrWhyRow', el).remove();
     $('#wyrDuel', el).innerHTML = `<div class="wyr-end">Thanks for sharing!<br><small>Every answer tells us a little more about each other.</small></div>`;
     $('#wyrActs', el).innerHTML = `<button class="btn lg pink" id="wyrAgain">Play again ▶</button>`;
     $('#wyrAgain', el).onclick = () => App.show('wyrSetup');
@@ -94,6 +109,8 @@ App.screens.wyrPlay = (el, opts) => {
   $('#wyrA', el).onclick = () => choose('a');
   $('#wyrB', el).onclick = () => choose('b');
   $('#wyrNext', el).onclick = next;
+  $('#wyrWhy', el).oninput = ready;
+  $('#wyrWhy', el).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); next(); } };
   const onKey = e => {
     if (Modal.stack.length || Menu.isOpen() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); next(); }
