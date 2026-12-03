@@ -2372,3 +2372,12 @@ body.theme-recovery .wyr-opt.b { background: linear-gradient(150deg, #8cbcf0, #5
 
 .wyr-duel.pick-a .wyr-opt.b, .wyr-duel.pick-b .wyr-opt.a { filter: saturate(.4) brightness(.75); opacity: .75; }
 .wyr-duel.pick-a .wyr-opt.a, .wyr-duel.pick-b .wyr-opt.b { box-shadow: 0 0 0 6px var(--yellow, #ffd23f), 0 10px 0 rgba(0,0,0,.28); transform: scale(1.02); }
+
+.wyr-opt { overflow: visible; }
+.wyr-duel.pick-a .wyr-opt.a, .wyr-duel.pick-b .wyr-opt.b { animation: wyrPop .5s cubic-bezier(.2, 1.8, .4, 1); z-index: 2; }
+@keyframes wyrPop { 0% { transform: scale(1); } 35% { transform: scale(1.08) rotate(-1deg); } 60% { transform: scale(.99) rotate(.5deg); } 100% { transform: scale(1.02); } }
+.wyr-badge { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); z-index: 3; background: var(--yellow, #ffd23f); color: #1b1f33; font-size: clamp(18px, 3vh, 28px); font-weight: 900; padding: 6px 22px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.25); white-space: nowrap; animation: wyrBadge .5s cubic-bezier(.2, 1.8, .4, 1); }
+body.theme-classic .wyr-badge { background: var(--gold); }
+@keyframes wyrBadge { from { transform: translateX(-50%) scale(0) rotate(-12deg); } to { transform: translateX(-50%) scale(1); } }
+.wyr-spark { position: absolute; left: 50%; top: 50%; z-index: 4; pointer-events: none; font-size: clamp(22px, 4vh, 38px); opacity: 0; animation: wyrSpark .9s ease-out forwards; }
+@keyframes wyrSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(160deg); } }

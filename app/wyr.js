@@ -1,6 +1,13 @@
 // 🤔 Would You Rather? — two choices go head to head. The room picks a side (show of hands),
 // tap the side you'd pick and tell the group why. No votes, teams or points — just conversation. Questions live in activities-data.js (wyr).
 const wyrList = () => window.GS_ACTIVITIES.wyr || [];
+// a bright, happy "bling" when someone picks a side (left climbs from C, right from G)
+function wyrChime(side) {
+  if (!App.data?.settings.sound) return;
+  const notes = side === 'a' ? [523, 659, 784, 1047] : [587, 740, 880, 1175];
+  notes.forEach((f, i) => { Sfx.tone(f, 0.22, 'triangle', 0.13, i * 0.07); Sfx.tone(f * 2, 0.18, 'sine', 0.04, i * 0.07); });
+  Sfx.tone(notes[3] * 1.5, 0.5, 'sine', 0.05, 0.3);
+}
 const wyrCats = () => [...new Set(wyrList().map(q => q.cat))];
 App.screens.wyrSetup = (el) => {
   const s = App.data.settings, Q = wyrList();
@@ -46,8 +53,19 @@ App.screens.wyrPlay = (el, opts) => {
     </div>`;
   function choose(side) {
     if (over) return;
-    pick = side; Sfx.click();
-    const d = $('#wyrDuel', el); d.classList.remove('pick-a', 'pick-b'); d.classList.add('pick-' + side);
+    pick = side; wyrChime(side);
+    const d = $('#wyrDuel', el); d.classList.remove('pick-a', 'pick-b'); void d.offsetWidth; d.classList.add('pick-' + side);
+    const card = $(side === 'a' ? '#wyrA' : '#wyrB', el);
+    $$('.wyr-badge, .wyr-spark', el).forEach(n => n.remove());
+    card.insertAdjacentHTML('beforeend', '<div class="wyr-badge">✓ My pick!</div>');
+    const sym = ['✨', '⭐', '💫', '🌟'];
+    for (let k = 0; k < 16; k++) {
+      const p = document.createElement('span'), ang = (k / 16) * Math.PI * 2 + Math.random() * .3, dist = 140 + Math.random() * 120;
+      p.className = 'wyr-spark'; p.textContent = sym[k % sym.length];
+      p.style.setProperty('--dx', Math.cos(ang) * dist + 'px'); p.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+      p.style.animationDelay = Math.random() * 0.08 + 's';
+      card.appendChild(p); setTimeout(() => p.remove(), 1100);
+    }
   }
   function show() {
     if (i >= items.length) return finish();
@@ -57,6 +75,7 @@ App.screens.wyrPlay = (el, opts) => {
     $('#wyrCatPill', el).textContent = q.cat || '';
     $('#wyrCatPill', el).style.visibility = q.cat ? '' : 'hidden';
     $('#wyrAt', el).textContent = q.a; $('#wyrBt', el).textContent = q.b;
+    $$('.wyr-badge, .wyr-spark', el).forEach(n => n.remove());
     const d = $('#wyrDuel', el); d.className = 'wyr-duel'; void d.offsetWidth; d.classList.add('in');
     $('#wyrNext', el).innerHTML = i + 1 >= items.length ? 'Finish 🎉' : 'Next ▶';
   }
