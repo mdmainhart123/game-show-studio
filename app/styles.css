@@ -2390,3 +2390,7 @@ body.theme-classic .wyr-badge { background: var(--gold); }
 .wyr-opt { padding: clamp(14px, 2.4vh, 30px) clamp(18px, 2.4vw, 36px); }
 .wyr-txt { font-size: clamp(24px, 4.4vh, 46px); max-width: 16ch; }
 .wyr-ask { margin-bottom: clamp(6px, 1.6vh, 16px); }
+.wyr .dr-top { justify-content: center; gap: 14px; }
+.wyr .dr-top .spacer { display: none; }
+.wyr-duel { justify-self: center; margin-left: auto; margin-right: auto; }
+.wyr .mf-acts { align-self: center; }
