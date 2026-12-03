@@ -2381,3 +2381,12 @@ body.theme-classic .wyr-badge { background: var(--gold); }
 @keyframes wyrBadge { from { transform: translateX(-50%) scale(0) rotate(-12deg); } to { transform: translateX(-50%) scale(1); } }
 .wyr-spark { position: absolute; left: 50%; top: 50%; z-index: 4; pointer-events: none; font-size: clamp(22px, 4vh, 38px); opacity: 0; animation: wyrSpark .9s ease-out forwards; }
 @keyframes wyrSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(160deg); } }
+/* Would You Rather: roomier, centered layout (cards smaller, text still big for the back row) */
+.wyr { gap: clamp(12px, 3vh, 30px); }
+.wyr .dr-top { margin-bottom: auto; }
+.wyr .mf-acts { margin-bottom: auto; }
+.wyr-duel { flex: 0 0 auto; width: 100%; max-width: 1180px; align-self: center; height: clamp(220px, 44vh, 420px); gap: clamp(14px, 2.6vw, 36px); }
+.wyr-duel.done { height: auto; }
+.wyr-opt { padding: clamp(14px, 2.4vh, 30px) clamp(18px, 2.4vw, 36px); }
+.wyr-txt { font-size: clamp(24px, 4.4vh, 46px); max-width: 16ch; }
+.wyr-ask { margin-bottom: clamp(6px, 1.6vh, 16px); }
