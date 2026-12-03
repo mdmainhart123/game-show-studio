@@ -865,4 +865,19 @@ window.GS_ACTIVITIES = {
     'a daily check-in that helps me, because…',
     'a person I can tell when something feels off, because…',
   ],
+  // Would You Rather? — { cat, a, b, why? } (why = optional follow-up question for the room)
+  wyr: [
+    { cat: 'Starter questions', a: 'Have a cozy cabin in the mountains', b: 'Have a little house on the beach' },
+    { cat: 'Starter questions', a: 'Be able to talk to animals', b: 'Be able to speak every language' },
+    { cat: 'Starter questions', a: 'Always be 10 minutes early', b: 'Never have to wait in line again' },
+    { cat: 'Starter questions', a: 'Only eat breakfast foods forever', b: 'Only eat dinner foods forever' },
+    { cat: 'Starter questions', a: 'Spend a day hiking in the woods', b: 'Spend a day exploring a big city' },
+    { cat: 'Starter questions', a: 'Have a personal chef', b: 'Have a personal driver' },
+    { cat: 'Starter questions', a: 'Relive your favorite day once', b: 'Get a sneak peek at one day in your future' },
+    { cat: 'Starter questions', a: 'Be a famous singer', b: 'Be a famous painter' },
+    { cat: 'Starter questions', a: 'Have a snow day every winter Monday', b: 'Have a beach day every summer Friday' },
+    { cat: 'Starter questions', a: 'Learn a new skill instantly', b: 'Have one extra free hour every day' },
+    { cat: 'Starter questions', a: 'Get a handwritten letter from a friend', b: 'Get a surprise phone call from a friend' },
+    { cat: 'Starter questions', a: 'Start every morning with a sunrise walk', b: 'End every night with a quiet hour to yourself', why: 'What helps you feel your best — mornings or evenings?' },
+  ],
 };

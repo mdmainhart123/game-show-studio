@@ -1,4 +1,4 @@
-const APP_VERSION = '20261202-1728'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261203-1240'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -48,7 +48,7 @@ const App = {
       if (e.key === 'Escape' && Modal.stack.length) Modal.stack[Modal.stack.length - 1].close();
       else if (e.key === 'Escape' && Menu.isOpen()) Menu.close();
       // ← / → move through a game (not while typing or in a pop-up)
-      if (this.nav && this.current !== 'wordsPlay' && !Modal.stack.length && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
+      if (this.nav && !['wordsPlay', 'wyrPlay'].includes(this.current) && !Modal.stack.length && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
         if (e.key === 'ArrowLeft' && this.nav.backOn) { e.preventDefault(); this.nav.back(); }
         if (e.key === 'ArrowRight' && this.nav.nextOn) { e.preventDefault(); this.nav.next(); }
       }
@@ -570,6 +570,7 @@ App.screens.home = (el) => {
       <button class="game-card hotseat" data-g="hotseat"><div class="emoji">🪑</div><h2>Hot Seat</h2><p>Climb the ladder to the top prize</p></button>
       <button class="game-card charades" data-g="charades"><div class="emoji">🎭</div><h2>Charades</h2><p>Act it out — no talking!</p></button>
       <button class="game-card myth" data-g="myth"><div class="emoji">🧐</div><h2>Myth or Fact?</h2><p>Call it, then see the big reveal</p></button>
+      <button class="game-card wyr" data-g="wyr"><div class="emoji">🤔</div><h2>Would You Rather?</h2><p>Pick a side, then tell us why</p></button>
     </div>
     <div class="home-acts">
       <span class="home-acts-label">Activities</span>
@@ -601,6 +602,7 @@ function showHelp() {
       <p><b style="color:#ffd23f">🪑 Hot Seat</b> — One contestant (a team, or the whole group) climbs a ladder of <b>10 or 15</b> multiple-choice questions, each worth more than the last, up to 1,000,000. Tap an answer, then <b>🔒 Final answer!</b> to lock it in. Pass a <b>🛡 milestone</b> (question 5, and 10 in the 15-question game) and that amount is safe. Four lifelines, once each: <b>50:50</b> removes two wrong answers, <b>👥 Ask the Group</b> (tap a bar for each vote in a show of hands), <b>📞 Phone a Peer</b> (30 seconds with one person) and <b>🔍 Google It</b> (30 seconds to look it up). <b>🚶 Walk away</b> keeps what you've won; a wrong answer drops you to your last milestone. It uses your Trivia Blitz questions — pick a 🪜 theme like <i>Thanksgiving: Easy → Hard</i> and the questions get harder as you climb. <b>Next contestant</b> keeps the scores going for the next team.</p>
       <p><b style="color:#ff9ad5">🎭 Charades</b> — A team picks an actor who acts out a word: <b>no talking, no sounds, no pointing at things in the room</b>. The actor taps <b>👀 Peek</b> while everyone else looks away (the clock pauses), then <b>✓ Got it!</b>, <b>⏭ Skip</b> or <b>✋ Stop</b>. <i>One word per turn</i> scores by level (Easy 100 · Medium 200 · Hard 300); <i>Speed round</i> is as many words as you can before time runs out, 100 each. The screen shows how many words the answer has. Uses your Draw It words and Question sets.</p>
       <p><b>🧐 Myth or Fact?</b> — a fun statement pops up; teams (or the whole room) call MYTH or FACT, then see the reveal and the "here's why." Keys: <b>M</b> / <b>F</b>, Space for next. 🖨 Print gives you MYTH/FACT paddles, a fold-over card set and an answer sheet.</p>
+      <p><b style="color:#ff9f43">🤔 Would You Rather?</b> — two choices go head to head. The room picks a side with a show of hands; tap a side (or press <kbd>←</kbd> / <kbd>→</kbd>) once for each hand, <b>↶ Undo vote</b> (or Backspace) to fix a miscount. Press <b>📊 Reveal</b> (<kbd>Space</kbd>) to see how the room split, then use the 💬 follow-up to hear why. No teams or points — skip the counting anytime and just reveal.</p>
       <p><b>✍️ Prompt Studio</b> — upbeat letter-writing and journal prompts on the big screen. 🎰 Random (or Space) flashes through prompts and lands on one — no repeats until every prompt has had a turn. 📋 Pick a specific prompt from the dropdown. ⏱ Quiet writing timer. 📁 Import your own prompts from a .txt file (download the sample to see the format). 🖨 Print a writing sheet for the prompt on screen, a take-home list of 10, or every prompt.</p>
       <p><b>⏱ Timer</b> — a big countdown for the board. It starts at 3:00 — tap the hours, minutes or seconds (or use ▲▼) to change it, then Start. Click the food bowl to name the cat. The cat walks to its food bowl as time runs out — then meows twice and eats. Drag the cat back and forth to change the time left. Space starts/pauses, R resets. It keeps running if you visit another screen.</p>
       <p><b>🧑‍🏫 Whiteboard</b> — a big board for teaching. Same pens as Draw It (Options: colors, pen sizes, eraser, undo, clear). <b>＋ New page</b> adds a blank page; ◀ ▶ (or the arrow keys) flip between pages. When you're done, <b>✅ Finished</b> asks <i>Save as PDF</i> (every page goes into one PDF in your Downloads) or <i>Don't save</i>. Your pages stay put if you visit another screen.</p>
