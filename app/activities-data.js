@@ -58,6 +58,7 @@ window.GS_ACTIVITIES = {
       'Write a thank-you to someone who helped you discover or strengthen one of your core values. Describe how they helped.',
       'Write a thank-you to something or someone that helped create your sense of a happy place. Explain how they helped.',
       'Write to someone — or something — that helped you recognize when something was wrong. A person, a routine, a feeling, a moment of clarity. What did that recognition make possible?',
+      'Thank you for making this year brighter by…',
     ] },
     { id: 'group', icon: '🤝', name: 'To someone in this group', greet: 'Dear ______,', prompts: [
       'Write a note of appreciation to someone in this group. What do you admire about them?',
@@ -117,6 +118,9 @@ window.GS_ACTIVITIES = {
       'Thank you for being the kind of person who…',
       'Dear future me: this holiday season, I want you to remember…',
       'The best gift you\'ve given me isn\'t something you can wrap. It\'s…',
+      'Dear Santa (grown-up edition), what I really wish for this year is…',
+      'My favorite thing about the holidays with you is…',
+      'A tradition I hope we keep doing together is…',
     ] },
     { id: 'recovery', icon: '🌿', name: 'My recovery journey', greet: 'Dear ________,', prompts: [
       'Write to yourself on your first day of recovery. What do you want that version of you to know?',
@@ -169,6 +173,7 @@ window.GS_ACTIVITIES = {
       'What is a holiday moment that always makes you smile? Describe it and explain why it means so much.',
       'What is your favorite thing about winter? Describe it with as much detail as you can.',
       'What is a small daily habit that helps you feel like yourself? Describe how it helps.',
+      'What is your favorite Christmas or winter memory? Who was there, and why does it stick with you?',
     ] },
     { id: 'gratitude', icon: '🙏', name: 'Gratitude', prompts: [
       'List three things you are grateful for today. Pick one and explain why it matters to you.',
@@ -196,6 +201,7 @@ window.GS_ACTIVITIES = {
       'What is something small that brought you comfort or joy recently? Describe it and why it helped.',
       'Who or what are you grateful for today, and why?',
       'What is something or someone you are genuinely grateful for right now? Explain why — give as much detail as you can.',
+      'What is a gift you received that had nothing to do with money? Why does it still mean so much to you?',
     ] },
     { id: 'strengths', icon: '💪', name: 'Strengths and wins', prompts: [
       'What is a strength you used this week? Describe the situation and how that strength helped.',
@@ -303,6 +309,7 @@ window.GS_ACTIVITIES = {
       'What is one thing you\'ll do this season just to take care of yourself? Describe it and why it matters.',
       'What is one way you can get more daylight this week? Describe your plan and when you\'ll do it.',
       'What is one simple check-in you could add to your day? When will you do it, and how will it help?',
+      'What is one way you could make this season feel peaceful for yourself? What would help you stick with it?',
     ] },
     { id: 'connect', icon: '🤝', name: 'People and connection', prompts: [
       'Who is someone who always makes you laugh? Share a story that shows why.',
@@ -352,6 +359,7 @@ window.GS_ACTIVITIES = {
       'Who is the person you\'d text if a holiday gathering got tough? Why them, and what would you say?',
       'Who could you invite on a winter walk this week? Where would you go, and what would you talk about?',
       'Who is someone that can tell when you\'re having an off day? What do they do that helps?',
+      'Who would you love to spend a cozy winter evening with? What would you do together?',
     ] },
     { id: 'fun', icon: '🌈', name: 'Just for fun', prompts: [
       'If you could have dinner with anyone, who would it be and what would you ask? Why them, and what do you hope you\'d learn?',
@@ -387,6 +395,7 @@ window.GS_ACTIVITIES = {
       'If you could invent the perfect stress-free holiday, what would happen? Describe the day from morning to night.',
       'If you could spend one winter day anywhere in the world, where would you go? Why there, and what would you do?',
       'If your body had a dashboard like a car, what lights and gauges would it have? Describe each one.',
+      'If you could invent your own holiday tradition, what would it be? Who would you invite to join in?',
     ] },
     { id: 'recovery', icon: '🌿', name: 'My recovery journey', prompts: [
       'What has recovery given you that you didn\'t expect? Describe one example.',
@@ -740,6 +749,21 @@ window.GS_ACTIVITIES = {
     { cat: 'Early Warning Signs', s: 'Warning signs are the same for everyone.', fact: false, why: 'Warning signs are personal. Your job is to know YOUR signals.' },
     { cat: 'Early Warning Signs', s: 'Warning signs can be present even when you feel fine.', fact: true, why: 'That\'s why regular self-check-ins matter — not just when things feel hard.' },
     { cat: 'Early Warning Signs', s: 'Warning signs only show up during stressful life events.', fact: false, why: 'They can appear any time, even when life looks fine from the outside.' },
+    // Christmas
+    { cat: 'Christmas', s: 'Tinsel was once made from real silver.', fact: true, why: 'When tinsel was invented in Germany in the 1600s, it was made from thin strips of real silver — beautiful, but it tarnished fast.' },
+    { cat: 'Christmas', s: 'Christmas was once banned in Boston.', fact: true, why: 'From 1659 to 1681, the Puritans in Massachusetts made celebrating Christmas illegal — you could be fined five shillings!' },
+    { cat: 'Christmas', s: '\'Jingle Bells\' was the first song ever played in space.', fact: true, why: 'In 1965, two Gemini 6 astronauts surprised Mission Control by playing it on a harmonica and little bells.' },
+    { cat: 'Christmas', s: 'Almost every snowflake has six sides or six points.', fact: true, why: 'Water molecules freeze into a six-sided pattern, so snowflakes grow with six-fold symmetry.' },
+    { cat: 'Christmas', s: 'Santa Claus is based on a real person.', fact: true, why: 'St. Nicholas was a 4th-century bishop in what is now Turkey, known for secretly giving gifts to people in need.' },
+    { cat: 'Christmas', s: 'The Rockefeller Center Christmas tree tradition was started by construction workers.', fact: true, why: 'In 1931, workers building Rockefeller Center chipped in to put up a small tree on the site. It became a tradition.' },
+    { cat: 'Christmas', s: 'Gingerbread houses became popular in Germany around the time of \'Hansel and Gretel.\'', fact: true, why: 'After the Brothers Grimm published the fairy tale in 1812, German bakers started making candy-covered gingerbread houses.' },
+    { cat: 'Christmas', s: 'Christmas trees caught on in America as soon as the first colonists arrived.', fact: false, why: 'Many early colonists didn\'t celebrate Christmas at all. Decorated trees didn\'t become popular in America until the 1800s.' },
+    { cat: 'Christmas', s: 'Santa\'s red suit was invented by a soda company ad.', fact: false, why: 'Santa was drawn in a red suit decades before those 1930s ads — including by cartoonist Thomas Nast in the 1800s.' },
+    { cat: 'Christmas', s: 'Poinsettias are deadly if a pet eats one.', fact: false, why: 'Poinsettias can upset a pet\'s stomach, but they\'re far less dangerous than their reputation. Still best to keep them out of reach!' },
+    { cat: 'Christmas', s: 'Writing \'Xmas\' was invented to take Christ out of Christmas.', fact: false, why: 'The X comes from the Greek letter chi, the first letter of \'Christ\' in Greek. People have used it as a short form for centuries.' },
+    { cat: 'Christmas', s: 'Rudolph was one of Santa\'s original eight reindeer.', fact: false, why: 'Rudolph first appeared in a 1939 story written for a department store — more than 100 years after the original eight.' },
+    { cat: 'Christmas', s: 'Reindeer can only live at the North Pole.', fact: false, why: 'Reindeer live in Norway, Finland, Russia, Canada and Alaska — no North Pole required.' },
+    { cat: 'Christmas', s: 'Santa\'s elves have been part of Christmas stories from the very beginning.', fact: false, why: 'Elves didn\'t show up as Santa\'s workshop helpers until the 1800s, in American magazines and poems.' },
   ],
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
@@ -864,6 +888,11 @@ window.GS_ACTIVITIES = {
     'my body, for letting me know when I need rest, because…',
     'a daily check-in that helps me, because…',
     'a person I can tell when something feels off, because…',
+    'a holiday tradition I love, because…',
+    'someone who makes this season feel warm, because…',
+    'a favorite holiday memory, because…',
+    'a cozy winter comfort, because…',
+    'a kind thing someone did for me this season, because…',
   ],
   // Would You Rather? — { cat, a, b }
   wyr: [
@@ -1007,5 +1036,25 @@ window.GS_ACTIVITIES = {
     { cat: 'Critters & Curveballs', a: 'Have a mailbox that eats every other letter', b: 'Have a doorbell that makes a different animal sound every time' },
     { cat: 'Critters & Curveballs', a: 'Have every room you walk into smell like popcorn', b: 'Have every room you walk into smell like a barnyard' },
     { cat: 'Critters & Curveballs', a: 'Have a goat knock on your door every morning asking for a snack', b: 'Have a flock of pigeons coo every time you start talking' },
+    { cat: 'Christmas Cheer', a: 'Have it snow every day in December', b: 'Never have to shovel snow again' },
+    { cat: 'Christmas Cheer', a: 'Get one huge present', b: 'Get twelve small presents' },
+    { cat: 'Christmas Cheer', a: 'Wear an ugly Christmas sweater every day in December', b: 'Wear a full elf costume all Christmas Day' },
+    { cat: 'Christmas Cheer', a: 'Have a real tree that sheds needles everywhere', b: 'Have a fake tree that sings whenever someone walks by' },
+    { cat: 'Christmas Cheer', a: 'Unwrap all your gifts at once', b: 'Unwrap one gift a day for twelve days' },
+    { cat: 'Christmas Cheer', a: 'Build a gingerbread house', b: 'Build a snowman' },
+    { cat: 'Christmas Cheer', a: 'Live inside a snow globe', b: 'Live in a gingerbread house that keeps getting nibbled' },
+    { cat: 'Christmas Cheer', a: 'Be one of Santa\'s elves for a day', b: 'Be one of Santa\'s reindeer for a day' },
+    { cat: 'Christmas Cheer', a: 'Have Christmas lights that blink to music all night', b: 'Have a talking reindeer statue on your front lawn' },
+    { cat: 'Christmas Cheer', a: 'Eat only Christmas cookies for a week', b: 'Never eat another Christmas cookie' },
+    { cat: 'Christmas Cheer', a: 'Untangle every string of Christmas lights in town', b: 'Wrap every present for your whole family' },
+    { cat: 'Christmas Cheer', a: 'Have a snowball fight', b: 'Go sledding' },
+    { cat: 'Christmas Cheer', a: 'Find a surprise puppy under the tree', b: 'Find a surprise kitten in your stocking' },
+    { cat: 'Christmas Cheer', a: 'Sing carols door to door', b: 'Bake cookies for your whole street' },
+    { cat: 'Christmas Cheer', a: 'Have a snowy white Christmas every year', b: 'Have a warm beach Christmas every year' },
+    { cat: 'Christmas Cheer', a: 'Have a talking snowman as your best friend', b: 'Have a reindeer as a pet' },
+    { cat: 'Christmas Cheer', a: 'Get only socks for Christmas forever', b: 'Get only fruitcake for Christmas forever' },
+    { cat: 'Christmas Cheer', a: 'Have the most decorated house on the block', b: 'Have the coziest living room in town' },
+    { cat: 'Christmas Cheer', a: 'Find out you\'re on the naughty list', b: 'Find out Santa is your next-door neighbor' },
+    { cat: 'Christmas Cheer', a: 'Get stuck in a chimney', b: 'Get tangled up in Christmas lights' },
   ],
 };

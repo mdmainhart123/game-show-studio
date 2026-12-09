@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-03-hot-seat-ocean-fix",
+ "id": "matt-2026-12-09-christmas",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -3270,6 +3270,72 @@ window.GS_MY_CONTENT = {
       {
        "word": "checkin",
        "clue": "A regular self-___ helps you catch signs (one word)"
+      }
+     ]
+    },
+    {
+     "id": "xmbspahytqyl",
+     "title": "Christmas",
+     "entries": [
+      {
+       "word": "ornament",
+       "clue": "A shiny decoration you hang on the tree"
+      },
+      {
+       "word": "wreath",
+       "clue": "A circle of greenery hung on the door"
+      },
+      {
+       "word": "mistletoe",
+       "clue": "Plant people kiss under"
+      },
+      {
+       "word": "sleigh",
+       "clue": "Santa's ride, pulled by reindeer"
+      },
+      {
+       "word": "reindeer",
+       "clue": "Antlered animals that pull the sleigh"
+      },
+      {
+       "word": "tinsel",
+       "clue": "Sparkly strands draped on the tree"
+      },
+      {
+       "word": "snowman",
+       "clue": "Built from snow with a carrot nose"
+      },
+      {
+       "word": "stocking",
+       "clue": "Hung by the fireplace to be filled"
+      },
+      {
+       "word": "gingerbread",
+       "clue": "Spiced cookie used to build little houses"
+      },
+      {
+       "word": "chimney",
+       "clue": "Santa comes down this"
+      },
+      {
+       "word": "garland",
+       "clue": "A long rope of greenery or beads"
+      },
+      {
+       "word": "holly",
+       "clue": "Spiky leaves with red berries"
+      },
+      {
+       "word": "carols",
+       "clue": "Songs sung door to door"
+      },
+      {
+       "word": "elves",
+       "clue": "Santa's workshop helpers"
+      },
+      {
+       "word": "icicle",
+       "clue": "Frozen drip hanging from a roof"
       }
      ]
     }
@@ -11675,6 +11741,206 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "Telling someone about a warning sign is weakness",
      "answer": "Myth"
+    },
+    {
+     "id": "xm42izgx0d4r",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 100,
+     "clue": "In Mexico, these nine nights of processions lead up to Christmas",
+     "answer": "Las Posadas"
+    },
+    {
+     "id": "xm1z247ro8zk",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 200,
+     "clue": "This country sends London a giant Christmas tree every year",
+     "answer": "Norway"
+    },
+    {
+     "id": "xmnr4ylwwi72",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 300,
+     "clue": "'Joyeux Noël' means Merry Christmas in this language",
+     "answer": "French"
+    },
+    {
+     "id": "xmx8d3k42a7i",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 400,
+     "clue": "In Japan, lots of families celebrate Christmas with a bucket of this",
+     "answer": "Fried chicken"
+    },
+    {
+     "id": "xm4g2lwfpe41",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 500,
+     "clue": "In Italy, a kind old woman named this brings gifts on January 6",
+     "answer": "La Befana"
+    },
+    {
+     "id": "xmt2ek7d60rt",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 100,
+     "clue": "In 'Elf,' Buddy travels from the North Pole to this city",
+     "answer": "New York City"
+    },
+    {
+     "id": "xmld2dzttm0j",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 200,
+     "clue": "In 'Home Alone,' Kevin's family accidentally leaves him behind near this city",
+     "answer": "Chicago"
+    },
+    {
+     "id": "xmeqpdvzkbnc",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 300,
+     "clue": "'Miracle on 34th Street' opens at this famous New York parade",
+     "answer": "The Thanksgiving Day Parade"
+    },
+    {
+     "id": "xmznx1k2cytv",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 400,
+     "clue": "'It's a Wonderful Life' takes place in this small town",
+     "answer": "Bedford Falls"
+    },
+    {
+     "id": "xmhiymbfiz9y",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 500,
+     "clue": "He wrote 'A Christmas Carol' in 1843",
+     "answer": "Charles Dickens"
+    },
+    {
+     "id": "xml5s5psbklk",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 100,
+     "clue": "They say no two of these are exactly alike",
+     "answer": "Snowflakes"
+    },
+    {
+     "id": "xmvpdcnvvmim",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 200,
+     "clue": "You ride this down a snowy hill",
+     "answer": "A sled"
+    },
+    {
+     "id": "xm6e9x07h4wa",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 300,
+     "clue": "This frozen water hangs from the edge of a roof",
+     "answer": "Icicles"
+    },
+    {
+     "id": "xm9ia2dy4hdy",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 400,
+     "clue": "The shortest day of the year, in December, is called this",
+     "answer": "The winter solstice"
+    },
+    {
+     "id": "xmt65znhmr0a",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 500,
+     "clue": "A dome-shaped shelter built from blocks of snow",
+     "answer": "An igloo"
+    },
+    {
+     "id": "xm6l0l5rxeih",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 100,
+     "clue": "Red and white stripes, shaped like a J",
+     "answer": "A candy cane"
+    },
+    {
+     "id": "xmufrlhvi6ua",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 200,
+     "clue": "The drink traditionally left out with cookies for Santa",
+     "answer": "Milk"
+    },
+    {
+     "id": "xmht7vo3xspv",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 300,
+     "clue": "This spiced cookie man is famous for running away",
+     "answer": "The gingerbread man"
+    },
+    {
+     "id": "xmcvcyknelxx",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 400,
+     "clue": "This fruit-and-nut loaf is the punchline of many holiday jokes",
+     "answer": "Fruitcake"
+    },
+    {
+     "id": "xmycs65n6m5r",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 500,
+     "clue": "This sugar-dusted German Christmas bread is packed with dried fruit",
+     "answer": "Stollen"
+    },
+    {
+     "id": "xmyxh7b3jmg5",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 100,
+     "clue": "A circle of evergreens hung on the front door",
+     "answer": "A wreath"
+    },
+    {
+     "id": "xmpsq05pyseh",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 200,
+     "clue": "A shiny ball you hang on the tree",
+     "answer": "An ornament"
+    },
+    {
+     "id": "xmtklrii2br1",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 300,
+     "clue": "A plant with spiky leaves and red berries",
+     "answer": "Holly"
+    },
+    {
+     "id": "xm8ht2l6b96c",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 400,
+     "clue": "The season of counting down the weeks to Christmas",
+     "answer": "Advent"
+    },
+    {
+     "id": "xm6v2rgl97dp",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 500,
+     "clue": "This flower is named after Joel Poinsett, the first U.S. minister to Mexico",
+     "answer": "Poinsettia"
     }
    ],
    "wheel": [
@@ -17094,6 +17360,126 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Early Warning System"
      ]
+    },
+    {
+     "id": "xma5whx2ibg8",
+     "category": "Phrase",
+     "phrase": "DECK THE HALLS",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmlnvo5nyzra",
+     "category": "Thing",
+     "phrase": "GINGERBREAD HOUSE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjq34l58zu9",
+     "category": "Event",
+     "phrase": "UGLY SWEATER CONTEST",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm4f0b3zowok",
+     "category": "Thing",
+     "phrase": "HOT COCOA WITH MARSHMALLOWS",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm8epy5gl2o7",
+     "category": "Phrase",
+     "phrase": "HO HO HO",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm4vc3ln1h80",
+     "category": "Thing",
+     "phrase": "CANDY CANE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmdsn2c50zfp",
+     "category": "Place",
+     "phrase": "NORTH POLE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmugsq5sz351",
+     "category": "Phrase",
+     "phrase": "MERRY AND BRIGHT",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm71hvxsdu9y",
+     "category": "Event",
+     "phrase": "COOKIE EXCHANGE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmz72qkezvgy",
+     "category": "Thing",
+     "phrase": "STRING OF LIGHTS",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm26t7n03cs7",
+     "category": "Phrase",
+     "phrase": "TIS THE SEASON",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmf8l60leumr",
+     "category": "Phrase",
+     "phrase": "BUILDING A SNOWMAN",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xme8bzi6pzwl",
+     "category": "Thing",
+     "phrase": "WRAPPING PAPER",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmzhub7uv2wh",
+     "category": "Place",
+     "phrase": "WINTER WONDERLAND",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm7tmd5smdhi",
+     "category": "Event",
+     "phrase": "SINGING CAROLS",
+     "sets": [
+      "Christmas"
+     ]
     }
    ],
    "words": [
@@ -21276,6 +21662,102 @@ window.GS_MY_CONTENT = {
      "hint": "Warning Signs",
      "sets": [
       "Early Warning System"
+     ]
+    },
+    {
+     "id": "xma83fozpiid",
+     "word": "SLEIGH",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmfittf24z58",
+     "word": "WREATH",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmwfhaqsbve5",
+     "word": "TINSEL",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm12do2hmzcm",
+     "word": "GARLAND",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmkidyqd779c",
+     "word": "STOCKING",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmu42njcwd36",
+     "word": "MITTENS",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm0nolelx6i0",
+     "word": "REINDEER",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm159cki0hl9",
+     "word": "SNOWFLAKE",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmo6kuejd2zw",
+     "word": "ORNAMENT",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmrq500tto65",
+     "word": "CAROLS",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmewz4ln6qb2",
+     "word": "PRESENT",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmm80t4qexdb",
+     "word": "COCOA",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
      ]
     }
    ],
@@ -30272,6 +30754,286 @@ window.GS_MY_CONTENT = {
      ],
      "sets": [
       "Early Warning System"
+     ]
+    },
+    {
+     "id": "xm6dfxti4o4r",
+     "word": "a snowman",
+     "level": "easy",
+     "banned": [
+      "snow",
+      "carrot",
+      "cold",
+      "frosty"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmovm0f442a9",
+     "word": "a candy cane",
+     "level": "easy",
+     "banned": [
+      "candy",
+      "stripes",
+      "peppermint",
+      "cane"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmw9tuqwd039",
+     "word": "a Christmas tree",
+     "level": "easy",
+     "banned": [
+      "tree",
+      "pine",
+      "star",
+      "decorate"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmb0xyl6ghur",
+     "word": "a present",
+     "level": "easy",
+     "banned": [
+      "gift",
+      "wrap",
+      "box",
+      "bow"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm8zuo2r20a0",
+     "word": "a stocking",
+     "level": "easy",
+     "banned": [
+      "sock",
+      "hang",
+      "fireplace",
+      "fill"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjy1y7sfcv8",
+     "word": "a wreath",
+     "level": "easy",
+     "banned": [
+      "door",
+      "circle",
+      "green",
+      "ring"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmfjgenm63xn",
+     "word": "a snowflake",
+     "level": "easy",
+     "banned": [
+      "snow",
+      "ice",
+      "cold",
+      "flake"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm77xa4j3nqv",
+     "word": "mittens",
+     "level": "easy",
+     "banned": [
+      "gloves",
+      "hands",
+      "warm",
+      "winter"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmvr13hy6xlx",
+     "word": "a reindeer",
+     "level": "medium",
+     "banned": [
+      "antlers",
+      "deer",
+      "sleigh",
+      "santa"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm8uajiibr90",
+     "word": "wrapping a present",
+     "level": "medium",
+     "banned": [
+      "wrap",
+      "gift",
+      "paper",
+      "tape"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmka4sqo1bhe",
+     "word": "sledding",
+     "level": "medium",
+     "banned": [
+      "sled",
+      "hill",
+      "snow",
+      "slide"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm693717ri1z",
+     "word": "ice skating",
+     "level": "medium",
+     "banned": [
+      "ice",
+      "skate",
+      "rink",
+      "glide"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjqzfa59ai0",
+     "word": "a sleigh",
+     "level": "medium",
+     "banned": [
+      "santa",
+      "sled",
+      "reindeer",
+      "ride"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xms345j7h454",
+     "word": "a fireplace",
+     "level": "medium",
+     "banned": [
+      "fire",
+      "warm",
+      "chimney",
+      "logs"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmb5g7voh1zg",
+     "word": "hot cocoa",
+     "level": "medium",
+     "banned": [
+      "chocolate",
+      "drink",
+      "mug",
+      "marshmallow"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjscpg36xa7",
+     "word": "an ornament",
+     "level": "medium",
+     "banned": [
+      "tree",
+      "ball",
+      "hang",
+      "decoration"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmq8vmorwygd",
+     "word": "building a gingerbread house",
+     "level": "hard",
+     "banned": [
+      "gingerbread",
+      "cookie",
+      "house",
+      "candy"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmm3aisdhz5n",
+     "word": "hanging stockings",
+     "level": "hard",
+     "banned": [
+      "stocking",
+      "sock",
+      "fireplace",
+      "hang"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmqw67i34f4b",
+     "word": "caroling",
+     "level": "hard",
+     "banned": [
+      "sing",
+      "songs",
+      "door",
+      "group"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmz5mj04lp20",
+     "word": "decorating the tree",
+     "level": "hard",
+     "banned": [
+      "tree",
+      "lights",
+      "ornaments",
+      "star"
+     ],
+     "sets": [
+      "Christmas"
      ]
     }
    ],
@@ -45606,6 +46368,431 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 15
+    },
+    {
+     "id": "xm8btv3ui6cw",
+     "question": "What do people traditionally put on top of a Christmas tree?",
+     "answer": "A star or an angel",
+     "wrong": [
+      "A snowman",
+      "A stocking",
+      "A candy cane"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "xmmej7yngivv",
+     "question": "What colors is Santa's suit traditionally?",
+     "answer": "Red and white",
+     "wrong": [
+      "Green and gold",
+      "Blue and silver",
+      "Purple (he's bold)"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "xm29mxuoet8p",
+     "question": "What do kids hang up on Christmas Eve hoping it gets filled?",
+     "answer": "A stocking",
+     "wrong": [
+      "A mitten",
+      "A pillowcase (ambitious)",
+      "A scarf"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "xm2n7kzet0tf",
+     "question": "What are Santa's helpers at the North Pole usually called?",
+     "answer": "Elves",
+     "wrong": [
+      "Gnomes",
+      "Trolls",
+      "Interns"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 4
+    },
+    {
+     "id": "xmqza6qfu5w3",
+     "question": "What do you build out of snow and give a carrot nose?",
+     "answer": "A snowman",
+     "wrong": [
+      "A sandcastle",
+      "A sled",
+      "An igloo"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 5
+    },
+    {
+     "id": "xmywmdht35cv",
+     "question": "Which red-and-green plant is a popular Christmas decoration?",
+     "answer": "Poinsettia",
+     "wrong": [
+      "Tulip",
+      "Daisy",
+      "Cactus (festive-ish)"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "xmqpa95t5if1",
+     "question": "On what date is Christmas celebrated in the United States?",
+     "answer": "December 25",
+     "wrong": [
+      "December 24",
+      "December 31",
+      "Whenever the cookies are ready"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 7
+    },
+    {
+     "id": "xmxq8mx10awg",
+     "question": "What do you call a house made of cookie and decorated with candy?",
+     "answer": "A gingerbread house",
+     "wrong": [
+      "A sugar shack",
+      "A cookie castle",
+      "A shortbread shed"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 8
+    },
+    {
+     "id": "xmmrkzbtc85n",
+     "question": "Which reindeer is famous for his shiny red nose?",
+     "answer": "Rudolph",
+     "wrong": [
+      "Dasher",
+      "Blitzen",
+      "Steve"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 9
+    },
+    {
+     "id": "xmy1nr7qtldv",
+     "question": "What plant are people supposed to kiss under at Christmas?",
+     "answer": "Mistletoe",
+     "wrong": [
+      "Holly",
+      "A wreath",
+      "The ceiling fan"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 10
+    },
+    {
+     "id": "xmz3g535rbgt",
+     "question": "What is the calendar with little doors that counts down to Christmas called?",
+     "answer": "An Advent calendar",
+     "wrong": [
+      "A Noel calendar",
+      "A countdown clock",
+      "A cookie log"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 11
+    },
+    {
+     "id": "xm9ccsvw9s27",
+     "question": "In 'The Twelve Days of Christmas,' what is given on the first day?",
+     "answer": "A partridge in a pear tree",
+     "wrong": [
+      "Two turtle doves",
+      "Five golden rings",
+      "A gift card"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 12
+    },
+    {
+     "id": "xmquaema1w79",
+     "question": "Which country started the tradition of the decorated Christmas tree?",
+     "answer": "Germany",
+     "wrong": [
+      "England",
+      "The United States",
+      "Norway"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 13
+    },
+    {
+     "id": "xmcs10ab5xqt",
+     "question": "Before they had a hook, what shape were candy canes?",
+     "answer": "Straight white sticks",
+     "wrong": [
+      "Circles",
+      "Stars",
+      "Hearts"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 14
+    },
+    {
+     "id": "xmzlhm163r76",
+     "question": "Which country sends a giant Christmas tree to London's Trafalgar Square every year?",
+     "answer": "Norway",
+     "wrong": [
+      "Sweden",
+      "Canada",
+      "Germany"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 15
+    },
+    {
+     "id": "xmrbzdsbmd5e",
+     "question": "'Feliz Navidad' means Merry Christmas in which language?",
+     "answer": "Spanish",
+     "wrong": [
+      "Italian",
+      "Portuguese",
+      "French"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 16
+    },
+    {
+     "id": "xmcwblh6b1yc",
+     "question": "What is the nine-night celebration before Christmas in Mexico called?",
+     "answer": "Las Posadas",
+     "wrong": [
+      "Las Mañanitas",
+      "La Piñata",
+      "El Día de Reyes"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 17
+    },
+    {
+     "id": "xmxmxwn8b49q",
+     "question": "Which U.S. state was the first to make Christmas an official holiday?",
+     "answer": "Alabama",
+     "wrong": [
+      "New York",
+      "Virginia",
+      "Massachusetts"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 18
+    },
+    {
+     "id": "xm6ezevb60jl",
+     "question": "How many reindeer pull the sleigh in the 1823 poem 'A Visit from St. Nicholas'?",
+     "answer": "Eight",
+     "wrong": [
+      "Six",
+      "Nine",
+      "Twelve"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 19
+    },
+    {
+     "id": "xmvmqsfiacqp",
+     "question": "What was a 'yule log' originally?",
+     "answer": "A big log burned in the fireplace over the holidays",
+     "wrong": [
+      "A list of naughty kids",
+      "A wooden sled",
+      "A Christmas tree stand"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 20
+    },
+    {
+     "id": "xmljx3c56rgg",
+     "question": "Which composer wrote the music for 'The Nutcracker' ballet?",
+     "answer": "Tchaikovsky",
+     "wrong": [
+      "Mozart",
+      "Beethoven",
+      "Bach"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 21
+    },
+    {
+     "id": "xmtkednpvl1t",
+     "question": "In what year was the first Christmas card sold in England?",
+     "answer": "1843",
+     "wrong": [
+      "1776",
+      "1901",
+      "1920"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 22
+    },
+    {
+     "id": "xmg2e8cyv0ar",
+     "question": "What is the tall Italian Christmas bread with dried fruit called?",
+     "answer": "Panettone",
+     "wrong": [
+      "Focaccia",
+      "Ciabatta",
+      "Biscotti"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 23
+    },
+    {
+     "id": "xmlc8rzkkgp9",
+     "question": "In Japan, what meal has become a popular Christmas tradition?",
+     "answer": "Fried chicken",
+     "wrong": [
+      "Sushi",
+      "Pizza",
+      "Ramen"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 24
+    },
+    {
+     "id": "xm4z78nz5ysl",
+     "question": "When tinsel was first made in Germany in the 1600s, what was it made of?",
+     "answer": "Real silver",
+     "wrong": [
+      "Plastic",
+      "Paper",
+      "Aluminum foil"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 25
     }
    ]
   },
@@ -48377,6 +49564,72 @@ window.GS_MY_CONTENT = {
       {
        "word": "checkin",
        "clue": "A regular self-___ helps you catch signs (one word)"
+      }
+     ]
+    },
+    {
+     "id": "xmbspahytqyl",
+     "title": "Christmas",
+     "entries": [
+      {
+       "word": "ornament",
+       "clue": "A shiny decoration you hang on the tree"
+      },
+      {
+       "word": "wreath",
+       "clue": "A circle of greenery hung on the door"
+      },
+      {
+       "word": "mistletoe",
+       "clue": "Plant people kiss under"
+      },
+      {
+       "word": "sleigh",
+       "clue": "Santa's ride, pulled by reindeer"
+      },
+      {
+       "word": "reindeer",
+       "clue": "Antlered animals that pull the sleigh"
+      },
+      {
+       "word": "tinsel",
+       "clue": "Sparkly strands draped on the tree"
+      },
+      {
+       "word": "snowman",
+       "clue": "Built from snow with a carrot nose"
+      },
+      {
+       "word": "stocking",
+       "clue": "Hung by the fireplace to be filled"
+      },
+      {
+       "word": "gingerbread",
+       "clue": "Spiced cookie used to build little houses"
+      },
+      {
+       "word": "chimney",
+       "clue": "Santa comes down this"
+      },
+      {
+       "word": "garland",
+       "clue": "A long rope of greenery or beads"
+      },
+      {
+       "word": "holly",
+       "clue": "Spiky leaves with red berries"
+      },
+      {
+       "word": "carols",
+       "clue": "Songs sung door to door"
+      },
+      {
+       "word": "elves",
+       "clue": "Santa's workshop helpers"
+      },
+      {
+       "word": "icicle",
+       "clue": "Frozen drip hanging from a roof"
       }
      ]
     }
@@ -56182,6 +57435,206 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "Telling someone about a warning sign is weakness",
      "answer": "Myth"
+    },
+    {
+     "id": "xm42izgx0d4r",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 100,
+     "clue": "In Mexico, these nine nights of processions lead up to Christmas",
+     "answer": "Las Posadas"
+    },
+    {
+     "id": "xm1z247ro8zk",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 200,
+     "clue": "This country sends London a giant Christmas tree every year",
+     "answer": "Norway"
+    },
+    {
+     "id": "xmnr4ylwwi72",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 300,
+     "clue": "'Joyeux Noël' means Merry Christmas in this language",
+     "answer": "French"
+    },
+    {
+     "id": "xmx8d3k42a7i",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 400,
+     "clue": "In Japan, lots of families celebrate Christmas with a bucket of this",
+     "answer": "Fried chicken"
+    },
+    {
+     "id": "xm4g2lwfpe41",
+     "board": "Christmas",
+     "category": "Around the World",
+     "value": 500,
+     "clue": "In Italy, a kind old woman named this brings gifts on January 6",
+     "answer": "La Befana"
+    },
+    {
+     "id": "xmt2ek7d60rt",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 100,
+     "clue": "In 'Elf,' Buddy travels from the North Pole to this city",
+     "answer": "New York City"
+    },
+    {
+     "id": "xmld2dzttm0j",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 200,
+     "clue": "In 'Home Alone,' Kevin's family accidentally leaves him behind near this city",
+     "answer": "Chicago"
+    },
+    {
+     "id": "xmeqpdvzkbnc",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 300,
+     "clue": "'Miracle on 34th Street' opens at this famous New York parade",
+     "answer": "The Thanksgiving Day Parade"
+    },
+    {
+     "id": "xmznx1k2cytv",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 400,
+     "clue": "'It's a Wonderful Life' takes place in this small town",
+     "answer": "Bedford Falls"
+    },
+    {
+     "id": "xmhiymbfiz9y",
+     "board": "Christmas",
+     "category": "Christmas Movies",
+     "value": 500,
+     "clue": "He wrote 'A Christmas Carol' in 1843",
+     "answer": "Charles Dickens"
+    },
+    {
+     "id": "xml5s5psbklk",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 100,
+     "clue": "They say no two of these are exactly alike",
+     "answer": "Snowflakes"
+    },
+    {
+     "id": "xmvpdcnvvmim",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 200,
+     "clue": "You ride this down a snowy hill",
+     "answer": "A sled"
+    },
+    {
+     "id": "xm6e9x07h4wa",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 300,
+     "clue": "This frozen water hangs from the edge of a roof",
+     "answer": "Icicles"
+    },
+    {
+     "id": "xm9ia2dy4hdy",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 400,
+     "clue": "The shortest day of the year, in December, is called this",
+     "answer": "The winter solstice"
+    },
+    {
+     "id": "xmt65znhmr0a",
+     "board": "Christmas",
+     "category": "Winter Wonderland",
+     "value": 500,
+     "clue": "A dome-shaped shelter built from blocks of snow",
+     "answer": "An igloo"
+    },
+    {
+     "id": "xm6l0l5rxeih",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 100,
+     "clue": "Red and white stripes, shaped like a J",
+     "answer": "A candy cane"
+    },
+    {
+     "id": "xmufrlhvi6ua",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 200,
+     "clue": "The drink traditionally left out with cookies for Santa",
+     "answer": "Milk"
+    },
+    {
+     "id": "xmht7vo3xspv",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 300,
+     "clue": "This spiced cookie man is famous for running away",
+     "answer": "The gingerbread man"
+    },
+    {
+     "id": "xmcvcyknelxx",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 400,
+     "clue": "This fruit-and-nut loaf is the punchline of many holiday jokes",
+     "answer": "Fruitcake"
+    },
+    {
+     "id": "xmycs65n6m5r",
+     "board": "Christmas",
+     "category": "Cookies & Treats",
+     "value": 500,
+     "clue": "This sugar-dusted German Christmas bread is packed with dried fruit",
+     "answer": "Stollen"
+    },
+    {
+     "id": "xmyxh7b3jmg5",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 100,
+     "clue": "A circle of evergreens hung on the front door",
+     "answer": "A wreath"
+    },
+    {
+     "id": "xmpsq05pyseh",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 200,
+     "clue": "A shiny ball you hang on the tree",
+     "answer": "An ornament"
+    },
+    {
+     "id": "xmtklrii2br1",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 300,
+     "clue": "A plant with spiky leaves and red berries",
+     "answer": "Holly"
+    },
+    {
+     "id": "xm8ht2l6b96c",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 400,
+     "clue": "The season of counting down the weeks to Christmas",
+     "answer": "Advent"
+    },
+    {
+     "id": "xm6v2rgl97dp",
+     "board": "Christmas",
+     "category": "Deck the Halls",
+     "value": 500,
+     "clue": "This flower is named after Joel Poinsett, the first U.S. minister to Mexico",
+     "answer": "Poinsettia"
     }
    ],
    "wheel": [
@@ -61136,6 +62589,126 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Early Warning System"
      ]
+    },
+    {
+     "id": "xma5whx2ibg8",
+     "category": "Phrase",
+     "phrase": "DECK THE HALLS",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmlnvo5nyzra",
+     "category": "Thing",
+     "phrase": "GINGERBREAD HOUSE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjq34l58zu9",
+     "category": "Event",
+     "phrase": "UGLY SWEATER CONTEST",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm4f0b3zowok",
+     "category": "Thing",
+     "phrase": "HOT COCOA WITH MARSHMALLOWS",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm8epy5gl2o7",
+     "category": "Phrase",
+     "phrase": "HO HO HO",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm4vc3ln1h80",
+     "category": "Thing",
+     "phrase": "CANDY CANE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmdsn2c50zfp",
+     "category": "Place",
+     "phrase": "NORTH POLE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmugsq5sz351",
+     "category": "Phrase",
+     "phrase": "MERRY AND BRIGHT",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm71hvxsdu9y",
+     "category": "Event",
+     "phrase": "COOKIE EXCHANGE",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmz72qkezvgy",
+     "category": "Thing",
+     "phrase": "STRING OF LIGHTS",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm26t7n03cs7",
+     "category": "Phrase",
+     "phrase": "TIS THE SEASON",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmf8l60leumr",
+     "category": "Phrase",
+     "phrase": "BUILDING A SNOWMAN",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xme8bzi6pzwl",
+     "category": "Thing",
+     "phrase": "WRAPPING PAPER",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmzhub7uv2wh",
+     "category": "Place",
+     "phrase": "WINTER WONDERLAND",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm7tmd5smdhi",
+     "category": "Event",
+     "phrase": "SINGING CAROLS",
+     "sets": [
+      "Christmas"
+     ]
     }
    ],
    "words": [
@@ -65060,6 +66633,102 @@ window.GS_MY_CONTENT = {
      "hint": "Warning Signs",
      "sets": [
       "Early Warning System"
+     ]
+    },
+    {
+     "id": "xma83fozpiid",
+     "word": "SLEIGH",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmfittf24z58",
+     "word": "WREATH",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmwfhaqsbve5",
+     "word": "TINSEL",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm12do2hmzcm",
+     "word": "GARLAND",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmkidyqd779c",
+     "word": "STOCKING",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmu42njcwd36",
+     "word": "MITTENS",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm0nolelx6i0",
+     "word": "REINDEER",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm159cki0hl9",
+     "word": "SNOWFLAKE",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmo6kuejd2zw",
+     "word": "ORNAMENT",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmrq500tto65",
+     "word": "CAROLS",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmewz4ln6qb2",
+     "word": "PRESENT",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmm80t4qexdb",
+     "word": "COCOA",
+     "hint": "Christmas",
+     "sets": [
+      "Christmas"
      ]
     }
    ],
@@ -73584,6 +75253,286 @@ window.GS_MY_CONTENT = {
      ],
      "sets": [
       "Early Warning System"
+     ]
+    },
+    {
+     "id": "xm6dfxti4o4r",
+     "word": "a snowman",
+     "level": "easy",
+     "banned": [
+      "snow",
+      "carrot",
+      "cold",
+      "frosty"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmovm0f442a9",
+     "word": "a candy cane",
+     "level": "easy",
+     "banned": [
+      "candy",
+      "stripes",
+      "peppermint",
+      "cane"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmw9tuqwd039",
+     "word": "a Christmas tree",
+     "level": "easy",
+     "banned": [
+      "tree",
+      "pine",
+      "star",
+      "decorate"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmb0xyl6ghur",
+     "word": "a present",
+     "level": "easy",
+     "banned": [
+      "gift",
+      "wrap",
+      "box",
+      "bow"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm8zuo2r20a0",
+     "word": "a stocking",
+     "level": "easy",
+     "banned": [
+      "sock",
+      "hang",
+      "fireplace",
+      "fill"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjy1y7sfcv8",
+     "word": "a wreath",
+     "level": "easy",
+     "banned": [
+      "door",
+      "circle",
+      "green",
+      "ring"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmfjgenm63xn",
+     "word": "a snowflake",
+     "level": "easy",
+     "banned": [
+      "snow",
+      "ice",
+      "cold",
+      "flake"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm77xa4j3nqv",
+     "word": "mittens",
+     "level": "easy",
+     "banned": [
+      "gloves",
+      "hands",
+      "warm",
+      "winter"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmvr13hy6xlx",
+     "word": "a reindeer",
+     "level": "medium",
+     "banned": [
+      "antlers",
+      "deer",
+      "sleigh",
+      "santa"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm8uajiibr90",
+     "word": "wrapping a present",
+     "level": "medium",
+     "banned": [
+      "wrap",
+      "gift",
+      "paper",
+      "tape"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmka4sqo1bhe",
+     "word": "sledding",
+     "level": "medium",
+     "banned": [
+      "sled",
+      "hill",
+      "snow",
+      "slide"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xm693717ri1z",
+     "word": "ice skating",
+     "level": "medium",
+     "banned": [
+      "ice",
+      "skate",
+      "rink",
+      "glide"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjqzfa59ai0",
+     "word": "a sleigh",
+     "level": "medium",
+     "banned": [
+      "santa",
+      "sled",
+      "reindeer",
+      "ride"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xms345j7h454",
+     "word": "a fireplace",
+     "level": "medium",
+     "banned": [
+      "fire",
+      "warm",
+      "chimney",
+      "logs"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmb5g7voh1zg",
+     "word": "hot cocoa",
+     "level": "medium",
+     "banned": [
+      "chocolate",
+      "drink",
+      "mug",
+      "marshmallow"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmjscpg36xa7",
+     "word": "an ornament",
+     "level": "medium",
+     "banned": [
+      "tree",
+      "ball",
+      "hang",
+      "decoration"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmq8vmorwygd",
+     "word": "building a gingerbread house",
+     "level": "hard",
+     "banned": [
+      "gingerbread",
+      "cookie",
+      "house",
+      "candy"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmm3aisdhz5n",
+     "word": "hanging stockings",
+     "level": "hard",
+     "banned": [
+      "stocking",
+      "sock",
+      "fireplace",
+      "hang"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmqw67i34f4b",
+     "word": "caroling",
+     "level": "hard",
+     "banned": [
+      "sing",
+      "songs",
+      "door",
+      "group"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xmz5mj04lp20",
+     "word": "decorating the tree",
+     "level": "hard",
+     "banned": [
+      "tree",
+      "lights",
+      "ornaments",
+      "star"
+     ],
+     "sets": [
+      "Christmas"
      ]
     }
    ],
@@ -88018,6 +89967,431 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 15
+    },
+    {
+     "id": "xm8btv3ui6cw",
+     "question": "What do people traditionally put on top of a Christmas tree?",
+     "answer": "A star or an angel",
+     "wrong": [
+      "A snowman",
+      "A stocking",
+      "A candy cane"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "xmmej7yngivv",
+     "question": "What colors is Santa's suit traditionally?",
+     "answer": "Red and white",
+     "wrong": [
+      "Green and gold",
+      "Blue and silver",
+      "Purple (he's bold)"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "xm29mxuoet8p",
+     "question": "What do kids hang up on Christmas Eve hoping it gets filled?",
+     "answer": "A stocking",
+     "wrong": [
+      "A mitten",
+      "A pillowcase (ambitious)",
+      "A scarf"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "xm2n7kzet0tf",
+     "question": "What are Santa's helpers at the North Pole usually called?",
+     "answer": "Elves",
+     "wrong": [
+      "Gnomes",
+      "Trolls",
+      "Interns"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 4
+    },
+    {
+     "id": "xmqza6qfu5w3",
+     "question": "What do you build out of snow and give a carrot nose?",
+     "answer": "A snowman",
+     "wrong": [
+      "A sandcastle",
+      "A sled",
+      "An igloo"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 1,
+     "ord": 5
+    },
+    {
+     "id": "xmywmdht35cv",
+     "question": "Which red-and-green plant is a popular Christmas decoration?",
+     "answer": "Poinsettia",
+     "wrong": [
+      "Tulip",
+      "Daisy",
+      "Cactus (festive-ish)"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "xmqpa95t5if1",
+     "question": "On what date is Christmas celebrated in the United States?",
+     "answer": "December 25",
+     "wrong": [
+      "December 24",
+      "December 31",
+      "Whenever the cookies are ready"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 7
+    },
+    {
+     "id": "xmxq8mx10awg",
+     "question": "What do you call a house made of cookie and decorated with candy?",
+     "answer": "A gingerbread house",
+     "wrong": [
+      "A sugar shack",
+      "A cookie castle",
+      "A shortbread shed"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 8
+    },
+    {
+     "id": "xmmrkzbtc85n",
+     "question": "Which reindeer is famous for his shiny red nose?",
+     "answer": "Rudolph",
+     "wrong": [
+      "Dasher",
+      "Blitzen",
+      "Steve"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 9
+    },
+    {
+     "id": "xmy1nr7qtldv",
+     "question": "What plant are people supposed to kiss under at Christmas?",
+     "answer": "Mistletoe",
+     "wrong": [
+      "Holly",
+      "A wreath",
+      "The ceiling fan"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 2,
+     "ord": 10
+    },
+    {
+     "id": "xmz3g535rbgt",
+     "question": "What is the calendar with little doors that counts down to Christmas called?",
+     "answer": "An Advent calendar",
+     "wrong": [
+      "A Noel calendar",
+      "A countdown clock",
+      "A cookie log"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 11
+    },
+    {
+     "id": "xm9ccsvw9s27",
+     "question": "In 'The Twelve Days of Christmas,' what is given on the first day?",
+     "answer": "A partridge in a pear tree",
+     "wrong": [
+      "Two turtle doves",
+      "Five golden rings",
+      "A gift card"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 12
+    },
+    {
+     "id": "xmquaema1w79",
+     "question": "Which country started the tradition of the decorated Christmas tree?",
+     "answer": "Germany",
+     "wrong": [
+      "England",
+      "The United States",
+      "Norway"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 13
+    },
+    {
+     "id": "xmcs10ab5xqt",
+     "question": "Before they had a hook, what shape were candy canes?",
+     "answer": "Straight white sticks",
+     "wrong": [
+      "Circles",
+      "Stars",
+      "Hearts"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 14
+    },
+    {
+     "id": "xmzlhm163r76",
+     "question": "Which country sends a giant Christmas tree to London's Trafalgar Square every year?",
+     "answer": "Norway",
+     "wrong": [
+      "Sweden",
+      "Canada",
+      "Germany"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 3,
+     "ord": 15
+    },
+    {
+     "id": "xmrbzdsbmd5e",
+     "question": "'Feliz Navidad' means Merry Christmas in which language?",
+     "answer": "Spanish",
+     "wrong": [
+      "Italian",
+      "Portuguese",
+      "French"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 16
+    },
+    {
+     "id": "xmcwblh6b1yc",
+     "question": "What is the nine-night celebration before Christmas in Mexico called?",
+     "answer": "Las Posadas",
+     "wrong": [
+      "Las Mañanitas",
+      "La Piñata",
+      "El Día de Reyes"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 17
+    },
+    {
+     "id": "xmxmxwn8b49q",
+     "question": "Which U.S. state was the first to make Christmas an official holiday?",
+     "answer": "Alabama",
+     "wrong": [
+      "New York",
+      "Virginia",
+      "Massachusetts"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 18
+    },
+    {
+     "id": "xm6ezevb60jl",
+     "question": "How many reindeer pull the sleigh in the 1823 poem 'A Visit from St. Nicholas'?",
+     "answer": "Eight",
+     "wrong": [
+      "Six",
+      "Nine",
+      "Twelve"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 19
+    },
+    {
+     "id": "xmvmqsfiacqp",
+     "question": "What was a 'yule log' originally?",
+     "answer": "A big log burned in the fireplace over the holidays",
+     "wrong": [
+      "A list of naughty kids",
+      "A wooden sled",
+      "A Christmas tree stand"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 4,
+     "ord": 20
+    },
+    {
+     "id": "xmljx3c56rgg",
+     "question": "Which composer wrote the music for 'The Nutcracker' ballet?",
+     "answer": "Tchaikovsky",
+     "wrong": [
+      "Mozart",
+      "Beethoven",
+      "Bach"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 21
+    },
+    {
+     "id": "xmtkednpvl1t",
+     "question": "In what year was the first Christmas card sold in England?",
+     "answer": "1843",
+     "wrong": [
+      "1776",
+      "1901",
+      "1920"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 22
+    },
+    {
+     "id": "xmg2e8cyv0ar",
+     "question": "What is the tall Italian Christmas bread with dried fruit called?",
+     "answer": "Panettone",
+     "wrong": [
+      "Focaccia",
+      "Ciabatta",
+      "Biscotti"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 23
+    },
+    {
+     "id": "xmlc8rzkkgp9",
+     "question": "In Japan, what meal has become a popular Christmas tradition?",
+     "answer": "Fried chicken",
+     "wrong": [
+      "Sushi",
+      "Pizza",
+      "Ramen"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 24
+    },
+    {
+     "id": "xm4z78nz5ysl",
+     "question": "When tinsel was first made in Germany in the 1600s, what was it made of?",
+     "answer": "Real silver",
+     "wrong": [
+      "Plastic",
+      "Paper",
+      "Aluminum foil"
+     ],
+     "category": "Christmas",
+     "time": 20,
+     "sets": [
+      "Christmas"
+     ],
+     "lvl": 5,
+     "ord": 25
     }
    ]
   }
@@ -93991,6 +96365,84 @@ window.GS_MY_CONTENT = {
    "away",
    "hands",
    "shove"
+  ],
+  "a christmas tree": [
+   "tree",
+   "pine",
+   "star",
+   "decorate"
+  ],
+  "a stocking": [
+   "sock",
+   "hang",
+   "fireplace",
+   "fill"
+  ],
+  "a wreath": [
+   "door",
+   "circle",
+   "green",
+   "ring"
+  ],
+  "mittens": [
+   "gloves",
+   "hands",
+   "warm",
+   "winter"
+  ],
+  "a reindeer": [
+   "antlers",
+   "deer",
+   "sleigh",
+   "santa"
+  ],
+  "a sleigh": [
+   "santa",
+   "sled",
+   "reindeer",
+   "ride"
+  ],
+  "a fireplace": [
+   "fire",
+   "warm",
+   "chimney",
+   "logs"
+  ],
+  "hot cocoa": [
+   "chocolate",
+   "drink",
+   "mug",
+   "marshmallow"
+  ],
+  "an ornament": [
+   "tree",
+   "ball",
+   "hang",
+   "decoration"
+  ],
+  "building a gingerbread house": [
+   "gingerbread",
+   "cookie",
+   "house",
+   "candy"
+  ],
+  "hanging stockings": [
+   "stocking",
+   "sock",
+   "fireplace",
+   "hang"
+  ],
+  "caroling": [
+   "sing",
+   "songs",
+   "door",
+   "group"
+  ],
+  "decorating the tree": [
+   "tree",
+   "lights",
+   "ornaments",
+   "star"
   ]
  }
 };

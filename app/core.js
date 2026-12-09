@@ -1,4 +1,4 @@
-const APP_VERSION = '20261203-1325'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261209-1805'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -42,6 +42,7 @@ const App = {
     $('#fsBtn').onclick = () => this.toggleFullscreen();
     $('#sndBtn').onclick = () => this.setSound(!this.data.settings.sound);
     this.paintSound();
+    if (this.data.settings.snow) Snow.set(true);
     $('#menuBtn').onclick = () => { if (!(typeof Demo !== 'undefined' && Demo.running)) Menu.open(); };
     document.addEventListener('keydown', e => {
       if (e.key === 'F11') { e.preventDefault(); this.toggleFullscreen(); }
@@ -608,6 +609,7 @@ function showHelp() {
       <p><b>🧑‍🏫 Whiteboard</b> — a big board for teaching. Same pens as Draw It (Options: colors, pen sizes, eraser, undo, clear). <b>＋ New page</b> adds a blank page; ◀ ▶ (or the arrow keys) flip between pages. When you're done, <b>✅ Finished</b> asks <i>Save as PDF</i> (every page goes into one PDF in your Downloads) or <i>Don't save</i>. Your pages stay put if you visit another screen.</p>
       <p><b>🫙 Gratitude Jar</b> — press Pull a slip and the jar cat fetches one for you (two meows on the way down!). Finish the sentence out loud, then press ✅ Done. The number on the jar counts how many you've shared. No scores, just good feelings. 🖨 Print slips to cut out and a jar label.</p>
       <p><b style="color:var(--yellow)">🏆 Final Round</b> — after the Quiz Board, there's one last question. Teams secretly bet points (anyone under 1,000 can still bet up to 1,000), you type the bets in, then reveal and mark each team right or wrong. Turn it off in ☰ Menu → Settings.</p>
+      <p><b>❄️ Falling snow</b> — Settings → Every game → Falling snow puts gentle snow over every screen. It never blocks a tap and doesn’t print.</p>
       <p><b>Getting around:</b> every game has <b>◀ Back</b> and <b>Next ▶</b> (or the <kbd>←</kbd> <kbd>→</kbd> keys) for questions, boards or puzzles, and the <b>☰ Menu</b> has 🏁 End game, 🏠 Quit to Home and ⏸ Pause. In Everyone-answers Trivia, going back to a scored question lets you fix who got it right.</p>
       <p><b>Look:</b> switch between <b>🎩 Classic</b> (navy &amp; gold), <b>🎈 Playful</b> (the original bright colours) and <b>🌿 Recovery</b> (calm and friendly) in <b>☰ Menu → 🎨 Look</b> or Settings. Recovery also switches every game to the <b>Mental Health &amp; Recovery</b> question set; Classic and Playful use your regular questions.</p>
       <p><b>Tips:</b> Press <kbd>F11</kbd> for full screen on a projector. Press <kbd>Esc</kbd> to close a pop-up.</p></div>`,
@@ -667,6 +669,7 @@ App.screens.settings = (el) => {
       </div>
       <div class="panel"><h3>🏆 Every game</h3>
         <label class="field"><span>Sound effects</span>${sel('sSound', [[1, 'On'], [0, 'Off']], s.sound ? 1 : 0)}</label>
+        <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look'], ['recovery', '🌿 Recovery — friendly look + mental health & recovery questions']], App.look)}</label>
       </div>
     </div>`;
@@ -679,6 +682,7 @@ App.screens.settings = (el) => {
   on('sBonus', v => s.wheelBonus = v === '1');
   on('sFinal', v => s.finalRound = v === '1');
   on('sSound', v => { s.sound = v === '1'; App.paintSound(); });
+  on('sSnow', v => { s.snow = v === '1'; Snow.set(s.snow); });
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
 };
 
