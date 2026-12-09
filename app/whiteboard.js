@@ -63,7 +63,7 @@ App.screens.whiteboard = (el) => {
   };
   const line = (ctx, W, H, st, from) => {
     const k = W / 1000;   // pen sizes scale with the board
-    ctx.strokeStyle = st.erase ? '#ffffff' : st.color; ctx.lineWidth = (st.erase ? st.size * 3 : st.size) * k;
+    ctx.strokeStyle = st.erase ? '#ffffff' : st.color; ctx.lineWidth = (st.erase ? Math.max(st.size * 3, 18) : st.size) * k;
     ctx.lineCap = ctx.lineJoin = 'round';
     const p = st.pts;
     if (p.length === 1) { ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(p[0][0] * W, p[0][1] * H, ctx.lineWidth / 2, 0, 7); ctx.fill(); return; }

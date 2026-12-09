@@ -53,7 +53,7 @@ App.screens.drawPlay = (el, opts) => {
   let deck = Played.order(GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level));
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT;
   // on-screen whiteboard: strokes are kept (in 0..1 board coordinates) so the drawing survives a Peek or a resize
-  let strokes = [], pen = { color: '#111111', size: 6, erase: false }, boardRO = null;
+  let strokes = [], pen = { color: '#111111', size: 1.5, erase: false }, boardRO = null;
   // opts.rounds = how many drawings in the game. Whoever guesses a drawing draws the next one.
   const totalTurns = teamsMode ? opts.rounds : Infinity;
   const multi = teamsMode && teams.length > 1;
@@ -143,7 +143,7 @@ App.screens.drawPlay = (el, opts) => {
       <div class="dr-big">Got it? Start drawing! ✏️</div><div class="dr-sub">Tap <b>👀 Peek</b> again if you need another look.</div></div>`);
   }
   const COLORS = [['#111111', 'Black'], ['#e53935', 'Red'], ['#1e63d6', 'Blue'], ['#2e9d4a', 'Green'], ['#f28c18', 'Orange'], ['#8e44c9', 'Purple'], ['#8b5a2b', 'Brown']];
-  const SIZES = [[3, 'Thin'], [6, 'Medium'], [12, 'Thick']];
+  const SIZES = [[1.5, 'Extra thin'], [3, 'Thin'], [6, 'Medium'], [12, 'Thick']];
   function drawingCard() {
     $('#dCard', el).classList.add('wb-on'); el.querySelector('.dr').classList.add('wb-mode'); document.body.classList.add('wb-drawing');
     card(`<div class="wb"><div class="wb-board"><canvas id="wbCanvas" aria-label="Drawing board"></canvas>
@@ -153,7 +153,7 @@ App.screens.drawPlay = (el, opts) => {
           <div class="wb-label">Color</div>
           <div class="wb-group">${COLORS.map(([c, n]) => `<button class="wb-color" data-c="${c}" style="--c:${c}" title="${n}" aria-label="${n} pen"></button>`).join('')}</div>
           <div class="wb-label">Pen size</div>
-          <div class="wb-group">${SIZES.map(([z, n]) => `<button class="wb-size" data-z="${z}" title="${n} pen" aria-label="${n} pen"><i style="--z:${z + 4}px"></i></button>`).join('')}</div>
+          <div class="wb-group">${SIZES.map(([z, n]) => `<button class="wb-size" data-z="${z}" title="${n} pen" aria-label="${n} pen"><i style="--z:${Math.round(z * 1.4 + 3)}px"></i></button>`).join('')}</div>
           <div class="wb-group wb-row">
             <button class="wb-btn" id="wbErase" title="Eraser">🧽 Eraser</button>
             <button class="wb-btn" id="wbUndo" title="Undo the last line">↶ Undo</button>
@@ -191,7 +191,7 @@ App.screens.drawPlay = (el, opts) => {
     };
     const line = (st, from) => {
       const W = cv.width, H = cv.height, k = W / 1000; // pen sizes scale with the board
-      g.strokeStyle = st.erase ? '#ffffff' : st.color; g.lineWidth = (st.erase ? st.size * 3 : st.size) * k;
+      g.strokeStyle = st.erase ? '#ffffff' : st.color; g.lineWidth = (st.erase ? Math.max(st.size * 3, 18) : st.size) * k;
       g.lineCap = g.lineJoin = 'round';
       const p = st.pts;
       if (p.length === 1) { g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(p[0][0] * W, p[0][1] * H, g.lineWidth / 2, 0, 7); g.fill(); return; }
@@ -270,7 +270,7 @@ App.screens.drawPlay = (el, opts) => {
   function startDrawing() {
     if (phase !== 'ready') return;
     phase = 'draw'; paused = false; left = opts.time;
-    strokes = []; pen = { color: '#111111', size: 6, erase: false };
+    strokes = []; pen = { color: '#111111', size: 1.5, erase: false };
     drawingCard(); msg('');
     acts(''); // everything for drawing lives on the board: ✓ Got it! and the Options menu
     if (!opts.time) return; // ♾️ no time limit: the host taps Got it! or Options › Show the word
