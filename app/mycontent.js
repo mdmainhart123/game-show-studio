@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-09-christmas",
+ "id": "matt-2026-12-09-christmas-5letter",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -21666,91 +21666,102 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "xma83fozpiid",
-     "word": "SLEIGH",
+     "word": "CAROL",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmfittf24z58",
-     "word": "WREATH",
+     "word": "HOLLY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmwfhaqsbve5",
-     "word": "TINSEL",
+     "word": "ELVES",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xm12do2hmzcm",
-     "word": "GARLAND",
+     "word": "MERRY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmkidyqd779c",
-     "word": "STOCKING",
+     "word": "CANDY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmu42njcwd36",
-     "word": "MITTENS",
+     "word": "GIFTS",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xm0nolelx6i0",
-     "word": "REINDEER",
+     "word": "SANTA",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xm159cki0hl9",
-     "word": "SNOWFLAKE",
+     "word": "CHEER",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmo6kuejd2zw",
-     "word": "ORNAMENT",
+     "word": "FROST",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmrq500tto65",
-     "word": "CAROLS",
+     "word": "JOLLY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmewz4ln6qb2",
-     "word": "PRESENT",
+     "word": "BELLS",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmm80t4qexdb",
@@ -66637,91 +66648,102 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "xma83fozpiid",
-     "word": "SLEIGH",
+     "word": "CAROL",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmfittf24z58",
-     "word": "WREATH",
+     "word": "HOLLY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmwfhaqsbve5",
-     "word": "TINSEL",
+     "word": "ELVES",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xm12do2hmzcm",
-     "word": "GARLAND",
+     "word": "MERRY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmkidyqd779c",
-     "word": "STOCKING",
+     "word": "CANDY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmu42njcwd36",
-     "word": "MITTENS",
+     "word": "GIFTS",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xm0nolelx6i0",
-     "word": "REINDEER",
+     "word": "SANTA",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xm159cki0hl9",
-     "word": "SNOWFLAKE",
+     "word": "CHEER",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmo6kuejd2zw",
-     "word": "ORNAMENT",
+     "word": "FROST",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmrq500tto65",
-     "word": "CAROLS",
+     "word": "JOLLY",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmewz4ln6qb2",
-     "word": "PRESENT",
+     "word": "BELLS",
      "hint": "Christmas",
      "sets": [
       "Christmas"
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "xmm80t4qexdb",

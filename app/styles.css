@@ -2420,3 +2420,9 @@ body.theme-classic .wyr-whypop span { color: var(--gold); }
 /* ❄ falling snow layer */
 #snowLayer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
 @media print { #snowLayer { display: none; } }
+
+/* Word Guess: make the on-screen Enter key easy to spot (no keyboard needed) */
+.wg-kb .k.enter { background: #22a35a; flex: 2; max-width: 130px; font-size: clamp(16px, 2.2vh, 21px); font-weight: 800; }
+body.theme-classic .wg-kb .k.enter { background: #3d7a57; }
+body.theme-recovery .wg-kb .k.enter { background: #5ea877; }
+.wg-kb .k.enter:hover { filter: brightness(1.15); }

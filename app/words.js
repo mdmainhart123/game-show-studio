@@ -39,7 +39,13 @@ App.screens.wordsSetup = (el) => {
     </div>`;
   if (!d.words.length) { $('#add', el).onclick = () => App.show('editor', 'words'); return; }
   $('#demo', el).onclick = () => Demo.start('words');
-  $('#go', el).onclick = () => App.show('wordsPlay', shuffle(GameFiles.pick('words')), { hints: $('#hints', el).value === '1' });
+  // only ever play real 5-letter words (longer or shorter ones are skipped)
+  $('#go', el).onclick = () => {
+    const seen = new Set();
+    const ok = GameFiles.pick('words').filter(w => { const x = String(w.word || '').toUpperCase(); return /^[A-Z]{5}$/.test(x) && !seen.has(x) && seen.add(x); });
+    if (!ok.length) return toast('No 5-letter words in this list yet.');
+    App.show('wordsPlay', shuffle(ok.map(w => ({ ...w, word: String(w.word).toUpperCase() }))), { hints: $('#hints', el).value === '1' });
+  };
 };
 
 // Simple, whole-room game: no teams, no points.
@@ -58,7 +64,7 @@ App.screens.wordsPlay = (el, words, opts = {}) => {
         <div class="wg-meta"><span id="wCount"></span><span id="wHint"></span></div>
         <div class="status" id="wStatus"></div>
         <div class="wg-kb" id="kb">${['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'].map(r => `<div class="kr">${[...r].map(k =>
-          k === '+' ? `<button class="k wide" data-k="ENTER">Enter</button>` : k === '-' ? `<button class="k wide del" data-k="BACK" title="Delete a letter (Backspace)">⌫ Delete</button>` : `<button class="k" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>
+          k === '+' ? `<button class="k wide enter" data-k="ENTER" title="Check the guess (Enter)">Enter ✓</button>` : k === '-' ? `<button class="k wide del" data-k="BACK" title="Delete a letter (Backspace)">⌫ Delete</button>` : `<button class="k" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>
         <div class="wh-actions" id="wActions"></div>
       </div>
     </div>`;
@@ -82,7 +88,7 @@ App.screens.wordsPlay = (el, words, opts = {}) => {
     $('#wCount', el).textContent = `Word ${wIdx + 1}`;
     $('#wHint', el).innerHTML = opts.hints && hint ? `<span class="pill wg-hint">💡 ${esc(hint)}</span>` : '';
     drawGrid(); drawKeys();
-    status('Shout out a 5-letter word! Type it in and press <b>Enter</b>. Tap a square to change a letter.');
+    status('Shout out a 5-letter word! Type it in and tap <b>Enter ✓</b>. Tap a square to change a letter.');
     playing();
   }
 
