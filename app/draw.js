@@ -51,7 +51,7 @@ App.screens.drawPlay = (el, opts) => {
   const teams = Scores.teams();
   App.inGame = teamsMode; // the scoreboard only shows when teams are playing for points
   let deck = Played.order(GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level));
-  let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT;
+  let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, peekFrom;
   // on-screen whiteboard: strokes are kept (in 0..1 board coordinates) so the drawing survives a Peek or a resize
   let strokes = [], pen = { color: '#111111', size: 1.5, erase: false }, boardRO = null;
   // opts.rounds = how many drawings in the game. Whoever guesses a drawing draws the next one.
@@ -119,7 +119,7 @@ App.screens.drawPlay = (el, opts) => {
   // show the word on the big screen for a few seconds, with a warning first
   function peek() {
     if (phase === 'peek') return;
-    const back = phase; phase = 'peek';
+    const back = peekFrom = phase; phase = 'peek';
     let n = 3;
     const look = () => card(`<div class="dr-ready"><div class="dr-big">🙈 Everyone else — look away!</div><div class="dr-sub">Showing the word in ${n}…</div></div>`);
     look();
@@ -245,7 +245,9 @@ App.screens.drawPlay = (el, opts) => {
         const pts = $('#dGot small', el); if (pts) pts.textContent = `+${fmt(DRAW_POINTS[word.level] || 100)}`;
         strokes = []; redraw();
         let n = 4;
-        const show = () => { skipCard.innerHTML = `<div class="dr-word">${esc(word.word)}</div><div class="dr-sub">Back to drawing in ${n}…</div>`; };
+        const done = () => { clearTimeout(peekT); skipBox.hidden = true; strokes = []; redraw(); resume(); };
+        const show = () => { skipCard.innerHTML = `<div class="dr-word">${esc(word.word)}</div><div class="dr-sub">Back to drawing in ${n}…</div>
+          <div class="wb-stop-btns"><button class="btn lg pink" id="wbSkipGo">Start drawing ▶</button></div>`; $('#wbSkipGo', el).onclick = done; };
         show();
         const tick = () => {
           n--;
@@ -268,6 +270,8 @@ App.screens.drawPlay = (el, opts) => {
 
   // 2. the clock runs while they draw and guess
   function startDrawing() {
+    // the artist can start right away during a Peek — no need to wait out the countdown
+    if (phase === 'peek' && peekFrom === 'ready') { clearTimeout(peekT); phase = 'ready'; }
     if (phase !== 'ready') return;
     phase = 'draw'; paused = false; left = opts.time;
     strokes = []; pen = { color: '#111111', size: 1.5, erase: false };
@@ -347,7 +351,7 @@ App.screens.drawPlay = (el, opts) => {
     if (Modal.stack.length || Menu.isOpen() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code !== 'Space' && e.key !== 'Enter') return;
     e.preventDefault();
-    if (phase === 'ready') startDrawing();
+    if (phase === 'ready' || (phase === 'peek' && peekFrom === 'ready')) startDrawing();
     else if (phase === 'reveal') ready();
   };
   document.addEventListener('keydown', onKey);
