@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-09-christmas-5letter",
+ "id": "matt-2026-12-09-christmas-draw15",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -31042,6 +31042,216 @@ window.GS_MY_CONTENT = {
       "lights",
       "ornaments",
       "star"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdrhfz1y65w6",
+     "word": "a gingerbread man",
+     "level": "easy",
+     "banned": [
+      "cookie",
+      "gingerbread",
+      "run",
+      "man"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdc530i53fmm",
+     "word": "holly",
+     "level": "easy",
+     "banned": [
+      "berries",
+      "leaves",
+      "red",
+      "green"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdp1hc9zvayd",
+     "word": "an elf hat",
+     "level": "easy",
+     "banned": [
+      "elf",
+      "hat",
+      "pointy",
+      "santa"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xd4apjc04el7",
+     "word": "a star on a tree",
+     "level": "easy",
+     "banned": [
+      "star",
+      "top",
+      "tree",
+      "shine"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xd60dz2tsjum",
+     "word": "a snow globe",
+     "level": "medium",
+     "banned": [
+      "snow",
+      "globe",
+      "shake",
+      "glass"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdionpbblmml",
+     "word": "Christmas lights",
+     "level": "medium",
+     "banned": [
+      "lights",
+      "string",
+      "bulbs",
+      "glow"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdiolxgmi3u5",
+     "word": "mistletoe",
+     "level": "medium",
+     "banned": [
+      "kiss",
+      "plant",
+      "hang",
+      "berries"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdz7pesatlwf",
+     "word": "a nutcracker",
+     "level": "medium",
+     "banned": [
+      "nut",
+      "soldier",
+      "crack",
+      "ballet"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xds0rnijv6fq",
+     "word": "an ugly sweater",
+     "level": "medium",
+     "banned": [
+      "sweater",
+      "ugly",
+      "knit",
+      "wear"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdu8sa2spy3l",
+     "word": "Santa going down the chimney",
+     "level": "hard",
+     "banned": [
+      "santa",
+      "chimney",
+      "roof",
+      "fireplace"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdvq51zn49dn",
+     "word": "leaving cookies for Santa",
+     "level": "hard",
+     "banned": [
+      "cookies",
+      "milk",
+      "santa",
+      "plate"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdgx8yvo5c5q",
+     "word": "opening presents",
+     "level": "hard",
+     "banned": [
+      "gift",
+      "unwrap",
+      "open",
+      "paper"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdh479539n9d",
+     "word": "a family photo by the tree",
+     "level": "hard",
+     "banned": [
+      "picture",
+      "camera",
+      "family",
+      "smile"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xd27zhuc9z19",
+     "word": "a polar bear",
+     "level": "medium",
+     "banned": [
+      "bear",
+      "white",
+      "arctic",
+      "polar"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdu25lqmzbcm",
+     "word": "building a snow fort",
+     "level": "hard",
+     "banned": [
+      "snow",
+      "fort",
+      "wall",
+      "build"
      ],
      "sets": [
       "Christmas"
@@ -75556,6 +75766,216 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Christmas"
      ]
+    },
+    {
+     "id": "xdrhfz1y65w6",
+     "word": "a gingerbread man",
+     "level": "easy",
+     "banned": [
+      "cookie",
+      "gingerbread",
+      "run",
+      "man"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdc530i53fmm",
+     "word": "holly",
+     "level": "easy",
+     "banned": [
+      "berries",
+      "leaves",
+      "red",
+      "green"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdp1hc9zvayd",
+     "word": "an elf hat",
+     "level": "easy",
+     "banned": [
+      "elf",
+      "hat",
+      "pointy",
+      "santa"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xd4apjc04el7",
+     "word": "a star on a tree",
+     "level": "easy",
+     "banned": [
+      "star",
+      "top",
+      "tree",
+      "shine"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xd60dz2tsjum",
+     "word": "a snow globe",
+     "level": "medium",
+     "banned": [
+      "snow",
+      "globe",
+      "shake",
+      "glass"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdionpbblmml",
+     "word": "Christmas lights",
+     "level": "medium",
+     "banned": [
+      "lights",
+      "string",
+      "bulbs",
+      "glow"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdiolxgmi3u5",
+     "word": "mistletoe",
+     "level": "medium",
+     "banned": [
+      "kiss",
+      "plant",
+      "hang",
+      "berries"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdz7pesatlwf",
+     "word": "a nutcracker",
+     "level": "medium",
+     "banned": [
+      "nut",
+      "soldier",
+      "crack",
+      "ballet"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xds0rnijv6fq",
+     "word": "an ugly sweater",
+     "level": "medium",
+     "banned": [
+      "sweater",
+      "ugly",
+      "knit",
+      "wear"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdu8sa2spy3l",
+     "word": "Santa going down the chimney",
+     "level": "hard",
+     "banned": [
+      "santa",
+      "chimney",
+      "roof",
+      "fireplace"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdvq51zn49dn",
+     "word": "leaving cookies for Santa",
+     "level": "hard",
+     "banned": [
+      "cookies",
+      "milk",
+      "santa",
+      "plate"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdgx8yvo5c5q",
+     "word": "opening presents",
+     "level": "hard",
+     "banned": [
+      "gift",
+      "unwrap",
+      "open",
+      "paper"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdh479539n9d",
+     "word": "a family photo by the tree",
+     "level": "hard",
+     "banned": [
+      "picture",
+      "camera",
+      "family",
+      "smile"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xd27zhuc9z19",
+     "word": "a polar bear",
+     "level": "medium",
+     "banned": [
+      "bear",
+      "white",
+      "arctic",
+      "polar"
+     ],
+     "sets": [
+      "Christmas"
+     ]
+    },
+    {
+     "id": "xdu25lqmzbcm",
+     "word": "building a snow fort",
+     "level": "hard",
+     "banned": [
+      "snow",
+      "fort",
+      "wall",
+      "build"
+     ],
+     "sets": [
+      "Christmas"
+     ]
     }
    ],
    "trivia": [
@@ -96465,6 +96885,96 @@ window.GS_MY_CONTENT = {
    "lights",
    "ornaments",
    "star"
+  ],
+  "a gingerbread man": [
+   "cookie",
+   "gingerbread",
+   "run",
+   "man"
+  ],
+  "holly": [
+   "berries",
+   "leaves",
+   "red",
+   "green"
+  ],
+  "an elf hat": [
+   "elf",
+   "hat",
+   "pointy",
+   "santa"
+  ],
+  "a star on a tree": [
+   "star",
+   "top",
+   "tree",
+   "shine"
+  ],
+  "a snow globe": [
+   "snow",
+   "globe",
+   "shake",
+   "glass"
+  ],
+  "christmas lights": [
+   "lights",
+   "string",
+   "bulbs",
+   "glow"
+  ],
+  "mistletoe": [
+   "kiss",
+   "plant",
+   "hang",
+   "berries"
+  ],
+  "a nutcracker": [
+   "nut",
+   "soldier",
+   "crack",
+   "ballet"
+  ],
+  "an ugly sweater": [
+   "sweater",
+   "ugly",
+   "knit",
+   "wear"
+  ],
+  "santa going down the chimney": [
+   "santa",
+   "chimney",
+   "roof",
+   "fireplace"
+  ],
+  "leaving cookies for santa": [
+   "cookies",
+   "milk",
+   "santa",
+   "plate"
+  ],
+  "opening presents": [
+   "gift",
+   "unwrap",
+   "open",
+   "paper"
+  ],
+  "a family photo by the tree": [
+   "picture",
+   "camera",
+   "family",
+   "smile"
+  ],
+  "a polar bear": [
+   "bear",
+   "white",
+   "arctic",
+   "polar"
+  ],
+  "building a snow fort": [
+   "snow",
+   "fort",
+   "wall",
+   "build"
   ]
  }
 };
