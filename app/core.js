@@ -1,4 +1,4 @@
-const APP_VERSION = '20261212-0150'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261212-0155'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -434,6 +434,22 @@ function toast(msg, bad) {
 }
 
 // ================= SOUND (generated, no files needed) =================
+// 🐐 Visitor stats (GoatCounter dashboard) — opened by the goat on Home and in the Menu
+const STATS_URL = 'https://mattsgameshowstudio.goatcounter.com';
+function goatBaa() {
+  if (!App.data?.settings.sound) return;
+  try {
+    Sfx.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const c = Sfx.ctx, t = c.currentTime;
+    const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), f = c.createBiquadFilter(), g = c.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(380, t); o.frequency.linearRampToValueAtTime(330, t + 0.7);
+    lfo.frequency.value = 11; lg.gain.value = 22; lfo.connect(lg).connect(o.frequency);   // the wobbly "baa-a-a"
+    f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 1.4;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.05); g.gain.setValueAtTime(0.25, t + 0.45); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+    o.connect(f).connect(g).connect(c.destination); o.start(t); lfo.start(t); o.stop(t + 0.85); lfo.stop(t + 0.85);
+  } catch (e) {}
+}
+function openStats() { goatBaa(); setTimeout(() => window.open(STATS_URL, '_blank', 'noopener'), 250); }
 const Sfx = {
   ctx: null,
   tone(freq, dur = 0.15, type = 'sine', vol = 0.18, when = 0) {
@@ -583,7 +599,9 @@ App.screens.home = (el) => {
       <button class="act-card wbd" data-s="whiteboard"><span class="emoji">🧑‍🏫</span><span><b>Whiteboard</b><small>Teach it · save as PDF</small></span></button>
     </div>
     <div class="home-teams">${App.data.teams.map(t => `<span style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}</div>
-    <div class="home-hint">Host: teams, questions, settings and demos are in the <b>☰ Menu</b> (top right)</div>`;
+    <div class="home-hint">Host: teams, questions, settings and demos are in the <b>☰ Menu</b> (top right)</div>
+    <button class="goat-btn" id="goatBtn" title="Visitor stats" aria-label="Visitor stats (opens GoatCounter)"><span class="goat-say">Visitor stats! Baa!</span><span class="goat">🐐</span></button>`;
+  $('#goatBtn', el).onclick = openStats;
   $$('.game-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.g + 'Setup'); });
   $$('.act-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.s); });
 };
@@ -729,6 +747,7 @@ const Menu = {
       </section>
       <section><h4>For the host</h4>
         <button class="mi" id="mKey">🖨️ Answer key (print or save as PDF)</button>
+        <button class="mi" id="mStats">🐐 Visitor stats</button>
       </section>
       <section><h4>Display &amp; data</h4>
         <button class="mi" id="mSound">${s.sound ? '🔊 Sound on' : '🔇 Sound off'}</button>
@@ -757,6 +776,7 @@ const Menu = {
     q('mHelp').onclick = () => { this.close(); showHelp(); };
     q('mKey').onclick = () => { this.close(); answerKey(); };
     q('mSound').onclick = () => App.setSound(!s.sound);
+    q('mStats').onclick = () => { this.close(); openStats(); };
     $$('[data-look]', back).forEach(b => b.onclick = async () => {
       if (b.dataset.look === App.look) return;
       this.close();

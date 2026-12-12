@@ -2426,3 +2426,14 @@ body.theme-classic .wyr-whypop span { color: var(--gold); }
 body.theme-classic .wg-kb .k.enter { background: #3d7a57; }
 body.theme-recovery .wg-kb .k.enter { background: #5ea877; }
 .wg-kb .k.enter:hover { filter: brightness(1.15); }
+
+/* 🐐 Visitor stats goat (Home, bottom right) */
+.goat-btn { position: fixed; right: 18px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.goat-btn .goat { font-size: 46px; line-height: 1; display: inline-block; transform-origin: 50% 90%; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); animation: goatIdle 6s ease-in-out infinite; }
+.goat-btn .goat-say { opacity: 0; transform: translateX(10px) scale(.9); transition: opacity .2s, transform .2s; background: #fff; color: #1b1f33; font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 14px 14px 4px 14px; box-shadow: 0 3px 8px rgba(0,0,0,.3); white-space: nowrap; }
+.goat-btn:hover .goat-say, .goat-btn:focus-visible .goat-say { opacity: 1; transform: none; }
+.goat-btn:hover .goat { animation: goatHop .5s ease-in-out infinite; }
+.goat-btn:active .goat { transform: scale(.9) rotate(-8deg); }
+@keyframes goatIdle { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-10deg); } 94% { transform: rotate(8deg); } 97% { transform: rotate(-4deg); } }
+@keyframes goatHop { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-6deg); } }
+@media print { .goat-btn { display: none; } }
