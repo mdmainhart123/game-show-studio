@@ -1,4 +1,4 @@
-const APP_VERSION = '20261212-0155'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261212-0157'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -599,9 +599,7 @@ App.screens.home = (el) => {
       <button class="act-card wbd" data-s="whiteboard"><span class="emoji">🧑‍🏫</span><span><b>Whiteboard</b><small>Teach it · save as PDF</small></span></button>
     </div>
     <div class="home-teams">${App.data.teams.map(t => `<span style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}</div>
-    <div class="home-hint">Host: teams, questions, settings and demos are in the <b>☰ Menu</b> (top right)</div>
-    <button class="goat-btn" id="goatBtn" title="Visitor stats" aria-label="Visitor stats (opens GoatCounter)"><span class="goat-say">Visitor stats! Baa!</span><span class="goat">🐐</span></button>`;
-  $('#goatBtn', el).onclick = openStats;
+    <div class="home-hint">Host: teams, questions, settings and demos are in the <b>☰ Menu</b> (top right)</div>`;
   $$('.game-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.g + 'Setup'); });
   $$('.act-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.s); });
 };
