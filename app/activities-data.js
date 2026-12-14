@@ -23,6 +23,7 @@ window.GS_ACTIVITIES = {
       'Describe your happy place and remind your future self to visit it when things get hard. Describe it in detail so future you can find it again.',
       'Imagine yourself one year from now. What do you hope has changed? What do you hope has stayed the same?',
       'Imagine yourself one year from now. What warning signs do you hope you\'ve learned to notice? What would you want your future self to know about paying attention to how you feel?',
+      'Dear future me, when the pessimistic voice gets loud, remember…',
     ] },
     { id: 'past', icon: '🌟', name: 'To your past self — look how far you’ve come', greet: 'Dear Younger Me,', prompts: [
       'Tell your younger self about something you can do now that they would be amazed by. Describe how you learned it.',
@@ -93,6 +94,7 @@ window.GS_ACTIVITIES = {
       'What is something you have done recently that you are proud of? Give yourself full credit — no minimizing allowed.',
       'What is something you have done recently that you are proud of — big or small? Write it down and own it.',
       'What is something you did recently — even something small — that showed you were paying attention to yourself? A choice you made, a signal you caught, a moment you honored what you needed.',
+      'Dear pessimistic voice, I hear you — but here is what I know now…',
     ] },
     { id: 'encourage', icon: '🌱', name: 'Encourage someone starting something new', greet: 'Dear Friend,', prompts: [
       'Write to someone starting a new job, class or chapter. What would you want them to know? Include one thing you learned the hard way.',
@@ -131,6 +133,7 @@ window.GS_ACTIVITIES = {
       'Write a letter to your recovery itself. What has it given you, and what do you want to say to it?',
       'Write to a version of you who is having a hard day in recovery. What encouragement would you offer?',
       'Celebrate a recovery win in a letter to yourself — big or small. Give yourself full credit.',
+      'A setback I once thought was permanent, and how it turned out…',
     ] },
   ],
   // ---------------------------------------------------------------- 📓 journal
@@ -174,6 +177,7 @@ window.GS_ACTIVITIES = {
       'What is your favorite thing about winter? Describe it with as much detail as you can.',
       'What is a small daily habit that helps you feel like yourself? Describe how it helps.',
       'What is your favorite Christmas or winter memory? Who was there, and why does it stick with you?',
+      'Describe a time something turned out better than you expected. How did it change the way you saw things?',
     ] },
     { id: 'gratitude', icon: '🙏', name: 'Gratitude', prompts: [
       'List three things you are grateful for today. Pick one and explain why it matters to you.',
@@ -258,6 +262,7 @@ window.GS_ACTIVITIES = {
       'Have you noticed changes in your mood or energy during winter months? What helps you most?',
       'What is a winter routine that helps you feel your best? Walk through it and explain how it helps.',
       'What is a time you listened to your gut and it paid off? Describe what happened.',
+      'Think of a time optimism helped you get through something hard. What did you tell yourself that kept you going?',
     ] },
     { id: 'goals', icon: '🎯', name: 'Goals and dreams', prompts: [
       'What is one small goal you can work on this week? What\'s your first step, and when will you take it?',
@@ -310,6 +315,8 @@ window.GS_ACTIVITIES = {
       'What is one way you can get more daylight this week? Describe your plan and when you\'ll do it.',
       'What is one simple check-in you could add to your day? When will you do it, and how will it help?',
       'What is one way you could make this season feel peaceful for yourself? What would help you stick with it?',
+      'What is one small thing you could do this week to practice optimistic thinking? When will you try it?',
+      'Pick a pessimistic thought you have often. How could you reframe it using the three questions — permanent, everywhere, all about me?',
     ] },
     { id: 'connect', icon: '🤝', name: 'People and connection', prompts: [
       'Who is someone who always makes you laugh? Share a story that shows why.',
@@ -360,6 +367,7 @@ window.GS_ACTIVITIES = {
       'Who could you invite on a winter walk this week? Where would you go, and what would you talk about?',
       'Who is someone that can tell when you\'re having an off day? What do they do that helps?',
       'Who would you love to spend a cozy winter evening with? What would you do together?',
+      'Who in your life helps you see the brighter side? How could you lean on them when pessimism shows up?',
     ] },
     { id: 'fun', icon: '🌈', name: 'Just for fun', prompts: [
       'If you could have dinner with anyone, who would it be and what would you ask? Why them, and what do you hope you\'d learn?',
@@ -431,6 +439,8 @@ window.GS_ACTIVITIES = {
       'What is the most important thing you\'ve learned about your own warning signs that someone new to recovery should know? Why?',
       'What would you tell someone who feels like they don\'t know their own warning signs yet? Be specific.',
       'What does it look like to take a warning sign seriously without panicking — and how did you learn that?',
+      'How has your mindset — optimistic or pessimistic — shaped your recovery journey? What would you like to shift?',
+      'When has the pessimistic voice been wrong about you? What actually happened instead?',
     ] },
   ],
   // ---------------------------------------------------------------- 🧐 myth or fact
@@ -764,6 +774,19 @@ window.GS_ACTIVITIES = {
     { cat: 'Christmas', s: 'Rudolph was one of Santa\'s original eight reindeer.', fact: false, why: 'Rudolph first appeared in a 1939 story written for a department store — more than 100 years after the original eight.' },
     { cat: 'Christmas', s: 'Reindeer can only live at the North Pole.', fact: false, why: 'Reindeer live in Norway, Finland, Russia, Canada and Alaska — no North Pole required.' },
     { cat: 'Christmas', s: 'Santa\'s elves have been part of Christmas stories from the very beginning.', fact: false, why: 'Elves didn\'t show up as Santa\'s workshop helpers until the 1800s, in American magazines and poems.' },
+    // Optimist vs. Pessimist
+    { cat: 'Optimist vs. Pessimist', s: 'Optimism means pretending everything is fine.', fact: false, why: 'Real optimism is honest about problems — it\'s believing you have what it takes to face them.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Pessimism is just being realistic.', fact: false, why: 'Pessimism tends to see setbacks as more permanent and widespread than they really are. Realistic optimism is honest AND hopeful.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Optimism can be learned.', fact: true, why: 'Martin Seligman\'s research showed thinking styles are habits — and habits can be practiced and changed.' },
+    { cat: 'Optimist vs. Pessimist', s: 'You\'re either born an optimist or a pessimist.', fact: false, why: 'Thinking styles aren\'t fixed personality traits. They\'re learned patterns, and what\'s learned can be relearned.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Pessimistic thinking is linked to a higher risk of relapse.', fact: true, why: 'Pessimism wears down hope, and hope is fuel for recovery. Optimism is linked to stronger coping and better treatment completion.' },
+    { cat: 'Optimist vs. Pessimist', s: 'The same event can be explained in an optimistic or a pessimistic way.', fact: true, why: 'A missed call can mean \'they\'re busy\' or \'people always let me down\' — the event is the same, the explanation is what changes.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Optimists never feel sad or discouraged.', fact: false, why: 'Optimists feel hard feelings too. The difference is they see those moments as temporary — \'right now,\' not \'forever.\'' },
+    { cat: 'Optimist vs. Pessimist', s: 'Asking \'Is this permanent?\' can weaken a pessimistic thought.', fact: true, why: 'Questioning permanence helps you see a setback as \'right now,\' not \'forever\' — one of the three questions.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Blaming yourself for everything shows you\'re taking responsibility.', fact: false, why: 'That\'s personalization — a pessimistic habit. Responsibility means owning your part while seeing other factors too.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Optimism is linked to stronger coping and reaching out for help.', fact: true, why: 'People with a hopeful outlook are more likely to use coping skills and ask for support when things get tough.' },
+    { cat: 'Optimist vs. Pessimist', s: 'One bad day means your whole recovery is off track.', fact: false, why: 'Optimists contain setbacks: a hard day is one day, not a verdict on your whole journey.' },
+    { cat: 'Optimist vs. Pessimist', s: 'Writing down evidence for and against a thought can help you see it more clearly.', fact: true, why: 'Looking at the facts is the heart of disputation — the D in the ABCDE model.' },
   ],
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
@@ -893,6 +916,11 @@ window.GS_ACTIVITIES = {
     'a favorite holiday memory, because…',
     'a cozy winter comfort, because…',
     'a kind thing someone did for me this season, because…',
+    'a time things worked out better than I feared, because…',
+    'someone who helps me see the bright side, because…',
+    'a hard week I made it through, because…',
+    'a second chance I was given, because…',
+    'a small win from this week, because…',
   ],
   // Would You Rather? — { cat, a, b }
   wyr: [

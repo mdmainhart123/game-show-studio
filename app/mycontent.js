@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-09-christmas-draw15",
+ "id": "matt-2026-12-14-optimist-pessimist",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -3336,6 +3336,84 @@ window.GS_MY_CONTENT = {
       {
        "word": "icicle",
        "clue": "Frozen drip hanging from a roof"
+      }
+     ]
+    },
+    {
+     "id": "opasip4ymzdh",
+     "title": "Optimist vs. Pessimist",
+     "entries": [
+      {
+       "word": "optimism",
+       "clue": "Sees setbacks as temporary and contained"
+      },
+      {
+       "word": "pessimism",
+       "clue": "Sees setbacks as permanent and all-encompassing"
+      },
+      {
+       "word": "seligman",
+       "clue": "Psychologist behind Learned Optimism"
+      },
+      {
+       "word": "permanent",
+       "clue": "How a pessimist sees bad events"
+      },
+      {
+       "word": "reframe",
+       "clue": "Look at a situation from a more helpful angle"
+      },
+      {
+       "word": "hope",
+       "clue": "Belief that change is possible and effort matters"
+      },
+      {
+       "word": "habit",
+       "clue": "What optimism and pessimism really are — not fixed traits"
+      },
+      {
+       "word": "evidence",
+       "clue": "Facts that test whether a belief is true"
+      },
+      {
+       "word": "disputation",
+       "clue": "The D in ABCDE — challenging the belief"
+      },
+      {
+       "word": "pervasive",
+       "clue": "When one setback spreads to every area of life"
+      },
+      {
+       "word": "resilience",
+       "clue": "Bouncing back from setbacks"
+      },
+      {
+       "word": "recovery",
+       "clue": "The ongoing process optimism helps sustain"
+      },
+      {
+       "word": "mindset",
+       "clue": "Your overall framework of beliefs"
+      },
+      {
+       "word": "belief",
+       "clue": "An interpretation of events that can be questioned"
+      },
+      {
+       "word": "temporary",
+       "clue": "How optimists see setbacks"
+      },
+      {
+       "word": "realistic",
+       "clue": "Optimism that is honest about difficulty but keeps hope"
+      },
+      {
+       "word": "pattern",
+       "clue": "A repeated way of thinking that becomes automatic"
+      },
+      {
+       "word": "outlook",
+       "clue": "The lens you view life through"
       }
      ]
     }
@@ -11941,6 +12019,206 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "This flower is named after Joel Poinsett, the first U.S. minister to Mexico",
      "answer": "Poinsettia"
+    },
+    {
+     "id": "op2y8opn2jc0",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 100,
+     "clue": "A thinking style that sees setbacks as temporary and contained",
+     "answer": "Optimism"
+    },
+    {
+     "id": "opdxm1sjqprm",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 200,
+     "clue": "A thinking style that sees setbacks as permanent and all-encompassing",
+     "answer": "Pessimism"
+    },
+    {
+     "id": "opg9dkfjuztw",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 300,
+     "clue": "Optimism and pessimism aren't fixed traits — they're these, and they can change",
+     "answer": "Habits"
+    },
+    {
+     "id": "oplqkpbpu0x8",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 400,
+     "clue": "Optimism isn't pretending things are fine — it's asking honest questions that open these",
+     "answer": "Doors"
+    },
+    {
+     "id": "opsa5ftian1d",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 500,
+     "clue": "The psychologist behind 'Learned Optimism'",
+     "answer": "Martin Seligman"
+    },
+    {
+     "id": "opi4ku0z3xpv",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 100,
+     "clue": "Optimists see setbacks as this — the opposite of permanent",
+     "answer": "Temporary"
+    },
+    {
+     "id": "opvo0waqv37u",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 200,
+     "clue": "This P asks: is this forever, or just for now?",
+     "answer": "Permanence"
+    },
+    {
+     "id": "opg9kh2495dd",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 300,
+     "clue": "This P asks: does this affect one area or everything?",
+     "answer": "Pervasiveness"
+    },
+    {
+     "id": "opeqnd05adbd",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 400,
+     "clue": "This P asks: is this all about me?",
+     "answer": "Personalization"
+    },
+    {
+     "id": "oplpkhcob9kn",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 500,
+     "clue": "'I failed this test, so I'll fail everything' is an example of this P",
+     "answer": "Pervasiveness"
+    },
+    {
+     "id": "opk7pexmtkek",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 100,
+     "clue": "The A — what happened",
+     "answer": "Adversity"
+    },
+    {
+     "id": "op5obnczuza0",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 200,
+     "clue": "The B — what you automatically told yourself",
+     "answer": "Belief"
+    },
+    {
+     "id": "opfeq0x2segt",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 300,
+     "clue": "The C — how that belief made you feel or act",
+     "answer": "Consequence"
+    },
+    {
+     "id": "opv9tu3xuhcn",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 400,
+     "clue": "The D — challenging the automatic belief",
+     "answer": "Disputation"
+    },
+    {
+     "id": "oppli1nkrxrz",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 500,
+     "clue": "The E — how you feel after you challenge the belief",
+     "answer": "Energization"
+    },
+    {
+     "id": "opwotxcm0x4i",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 100,
+     "clue": "A friend didn't call back. The optimist figures they're probably this",
+     "answer": "Busy"
+    },
+    {
+     "id": "opbfszehqgwx",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 200,
+     "clue": "'People always let me down' — this thinker is talking",
+     "answer": "The pessimist"
+    },
+    {
+     "id": "opf9bdetxz88",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 300,
+     "clue": "A pessimist calls a good result this — so it 'won't last'",
+     "answer": "Luck"
+    },
+    {
+     "id": "ope0qk45bbaq",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 400,
+     "clue": "After a rough interview, the optimist says: 'I'll get more of this and try again'",
+     "answer": "Practice"
+    },
+    {
+     "id": "ophm5xp7vpsp",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 500,
+     "clue": "'I've gotten through hard weeks before' is this kind of optimism — honest and hopeful",
+     "answer": "Realistic optimism"
+    },
+    {
+     "id": "oprfc110yukd",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 100,
+     "clue": "The essential fuel for recovery that pessimism wears down",
+     "answer": "Hope"
+    },
+    {
+     "id": "op3h7tmno7b0",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 200,
+     "clue": "Looking at a situation from a new angle to find a more helpful view",
+     "answer": "Reframing"
+    },
+    {
+     "id": "op1lg62mkov8",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 300,
+     "clue": "Pessimistic thinking is linked to a higher risk of this",
+     "answer": "Relapse"
+    },
+    {
+     "id": "opgl1uvhwo3e",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 400,
+     "clue": "Facts you gather to test whether a belief is true",
+     "answer": "Evidence"
+    },
+    {
+     "id": "op1h2mhlvknx",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 500,
+     "clue": "Optimism strengthens coping, help-seeking and the belief that this matters",
+     "answer": "Your effort"
     }
    ],
    "wheel": [
@@ -17480,6 +17758,102 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Christmas"
      ]
+    },
+    {
+     "id": "opgf0gkx2g7c",
+     "category": "Phrase",
+     "phrase": "YOU CAN CHANGE YOUR MINDSET",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opqceyeqxfx6",
+     "category": "Phrase",
+     "phrase": "THIS TOO SHALL PASS",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opcuhkwmz9x0",
+     "category": "Phrase",
+     "phrase": "HOPE IS FUEL FOR RECOVERY",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opqz0iaxj24g",
+     "category": "Thing",
+     "phrase": "A GLASS HALF FULL",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opxcby0s87tv",
+     "category": "Phrase",
+     "phrase": "LOOK ON THE BRIGHT SIDE",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opmo4glqk5mw",
+     "category": "Phrase",
+     "phrase": "REFRAME THE THOUGHT",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opmkzpsuysmm",
+     "category": "Phrase",
+     "phrase": "JUST THIS SITUATION",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgnlqcnfj07",
+     "category": "Phrase",
+     "phrase": "NOT FOREVER JUST FOR NOW",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op9jluwb1j1a",
+     "category": "Thing",
+     "phrase": "A NEW PERSPECTIVE",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "oprbik0v4qkn",
+     "category": "Thing",
+     "phrase": "LEARNED OPTIMISM",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opfn7g6oovgo",
+     "category": "Event",
+     "phrase": "ASKING THE THREE QUESTIONS",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opcl8gnaznhn",
+     "category": "Thing",
+     "phrase": "A SILVER LINING",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
     }
    ],
    "words": [
@@ -21769,6 +22143,102 @@ window.GS_MY_CONTENT = {
      "hint": "Christmas",
      "sets": [
       "Christmas"
+     ]
+    },
+    {
+     "id": "ope4wiqe9k42",
+     "word": "HOPES",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op4hdyras246",
+     "word": "BRAVE",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opdz8tsjx472",
+     "word": "SHIFT",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opnf8lg0qrue",
+     "word": "FOCUS",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgqi3esewxx",
+     "word": "LIGHT",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opwwxthemy0g",
+     "word": "TRUST",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opnpt5wl10hm",
+     "word": "ADAPT",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opla74z4q1xp",
+     "word": "LEARN",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opd8ft1ora8p",
+     "word": "POWER",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opkppxljhaty",
+     "word": "SUNNY",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op582lt980t5",
+     "word": "SPARK",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op0hi6yajvqd",
+     "word": "TRIES",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
      ]
     }
    ],
@@ -31255,6 +31725,216 @@ window.GS_MY_CONTENT = {
      ],
      "sets": [
       "Christmas"
+     ]
+    },
+    {
+     "id": "op03qtnvl8n1",
+     "word": "a glass half full",
+     "level": "medium",
+     "banned": [
+      "glass",
+      "half",
+      "water",
+      "cup"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op04dkozx29o",
+     "word": "the sun peeking out from a cloud",
+     "level": "medium",
+     "banned": [
+      "sun",
+      "cloud",
+      "weather",
+      "sky"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "oppnfnx70qka",
+     "word": "rose-colored glasses",
+     "level": "medium",
+     "banned": [
+      "glasses",
+      "rose",
+      "pink",
+      "see"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op001om73mq4",
+     "word": "a seed sprouting",
+     "level": "medium",
+     "banned": [
+      "seed",
+      "grow",
+      "plant",
+      "sprout"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opui01bh90a1",
+     "word": "turning a frown upside down",
+     "level": "hard",
+     "banned": [
+      "frown",
+      "smile",
+      "upside",
+      "flip"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op6xqsau8nfp",
+     "word": "a flower growing through a crack in the sidewalk",
+     "level": "hard",
+     "banned": [
+      "flower",
+      "crack",
+      "sidewalk",
+      "grow"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op27zhuc9z19",
+     "word": "a hot air balloon",
+     "level": "medium",
+     "banned": [
+      "balloon",
+      "hot",
+      "air",
+      "float"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opu25lqmzbcm",
+     "word": "a sunflower facing the sun",
+     "level": "medium",
+     "banned": [
+      "sunflower",
+      "sun",
+      "yellow",
+      "petals"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op6qiy2xbmdw",
+     "word": "a butterfly leaving its cocoon",
+     "level": "hard",
+     "banned": [
+      "butterfly",
+      "cocoon",
+      "wings",
+      "change"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opj6kzxs78kq",
+     "word": "a bouncing ball",
+     "level": "easy",
+     "banned": [
+      "ball",
+      "bounce",
+      "up",
+      "down"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgflpnzxr42",
+     "word": "a balance scale",
+     "level": "medium",
+     "banned": [
+      "scale",
+      "balance",
+      "weigh",
+      "justice"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgohu3ayfkv",
+     "word": "a kite flying high",
+     "level": "easy",
+     "banned": [
+      "kite",
+      "wind",
+      "string",
+      "fly"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opyhw5cov55s",
+     "word": "a heart with a bandage",
+     "level": "medium",
+     "banned": [
+      "heart",
+      "bandage",
+      "heal",
+      "hurt"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op7plkbo9vmd",
+     "word": "a pair of binoculars",
+     "level": "medium",
+     "banned": [
+      "binoculars",
+      "look",
+      "see",
+      "far"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op9vjeyubx6u",
+     "word": "a sunrise over hills",
+     "level": "easy",
+     "banned": [
+      "sun",
+      "morning",
+      "dawn",
+      "rise"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
      ]
     }
    ],
@@ -47014,6 +47694,431 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 25
+    },
+    {
+     "id": "oprhfz1y65w6",
+     "question": "Optimism is best described as…",
+     "answer": "Seeing setbacks as temporary and contained",
+     "wrong": [
+      "Pretending everything is fine",
+      "Ignoring problems until they go away",
+      "Always expecting the best possible outcome"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "op30i53fmmp1",
+     "question": "Optimism and pessimism are NOT fixed personality traits — they are…",
+     "answer": "Habits of thinking that can change",
+     "wrong": [
+      "Determined by genetics and can't change",
+      "The same as being happy or sad",
+      "Only relevant to people with a diagnosis"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "op9zvayd4apj",
+     "question": "Which thought sounds most like an optimist facing a setback?",
+     "answer": "'This is just this situation — and it won't last.'",
+     "wrong": [
+      "'Everything always falls apart for me.'",
+      "'I am the problem — it's always my fault.'",
+      "'Nothing in my life ever goes right.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "op4el760dz2t",
+     "question": "Two people lose their jobs. Which thought sounds most like the pessimist?",
+     "answer": "'I always fail — nothing works out for me.'",
+     "wrong": [
+      "'I'll update my resume and reach out to my network.'",
+      "'This is temporary — something else will come along.'",
+      "'This might be a chance to try something new.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 4
+    },
+    {
+     "id": "opumionpbblm",
+     "question": "A friend didn't return your call. Which is the OPTIMISTIC thought?",
+     "answer": "'They're probably busy. I'll check in tomorrow.'",
+     "wrong": [
+      "'They're avoiding me — people always let me down.'",
+      "'I must have done something wrong again.'",
+      "'I'm never calling anyone first again.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 5
+    },
+    {
+     "id": "opiolxgmi3u5",
+     "question": "Pessimism is most accurately described as…",
+     "answer": "Seeing setbacks as permanent, pervasive and personal",
+     "wrong": [
+      "Being realistic and honest",
+      "Having low energy",
+      "Giving up easily"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "oppesatlwfs0",
+     "question": "Cognitive reframing means…",
+     "answer": "Finding a more helpful way to see a situation",
+     "wrong": [
+      "Pretending a negative event didn't happen",
+      "Agreeing with whatever others say about you",
+      "Focusing only on positive thoughts"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 7
+    },
+    {
+     "id": "opijv6fqu8sa",
+     "question": "Which is a good reframe of 'I always mess everything up'?",
+     "answer": "'I made a mistake this time — it doesn't define every time.'",
+     "wrong": [
+      "'Actually, I'm perfect and never make mistakes.'",
+      "'Other people are the real problem.'",
+      "'I should stop trying so I can't fail.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 8
+    },
+    {
+     "id": "oppy3lvq51zn",
+     "question": "Why is self-talk like 'I always fail' risky in recovery?",
+     "answer": "It erodes hope, which fuels recovery",
+     "wrong": [
+      "It lowers expectations so you're never disappointed",
+      "It makes you take things too seriously",
+      "It only affects people new to treatment"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 9
+    },
+    {
+     "id": "opdngx8yvo5c",
+     "question": "When something GOOD happens, a pessimist is most likely to say…",
+     "answer": "'That was just luck. It won't last.'",
+     "wrong": [
+      "'I worked hard for this — it makes sense.'",
+      "'I'm proud of how I handled that.'",
+      "'More good things are on the way.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 10
+    },
+    {
+     "id": "oph479539n9d",
+     "question": "The 'Permanence' dimension asks whether a setback is…",
+     "answer": "Temporary or lasting forever",
+     "wrong": [
+      "Expensive to deal with",
+      "Something that happens often",
+      "Physical or emotional"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 11
+    },
+    {
+     "id": "op864qqvp6qm",
+     "question": "When a pessimist sees a bad event as 'pervasive,' it means they think it…",
+     "answer": "Affects every area of life",
+     "wrong": [
+      "Is very expensive to deal with",
+      "Was caused by other people",
+      "Happens to everyone"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 12
+    },
+    {
+     "id": "opclhaxn1xzt",
+     "question": "'Personalization' in pessimistic thinking means…",
+     "answer": "Blaming yourself, even when other factors are involved",
+     "wrong": [
+      "Oversharing personal details",
+      "Taking credit for others' success",
+      "Having a strong personal identity"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 13
+    },
+    {
+     "id": "opfzgyrl3g9n",
+     "question": "Which thought CONTAINS a setback (the optimistic approach)?",
+     "answer": "'I struggled this week, but my recovery is still moving forward.'",
+     "wrong": [
+      "'One bad date means I'll never find a relationship.'",
+      "'I failed this test, so I'll fail everything.'",
+      "'Nothing I do ever makes a difference.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 14
+    },
+    {
+     "id": "opt1io6c0p0r",
+     "question": "Which is an example of REALISTIC optimism?",
+     "answer": "'This week was hard, and I've gotten through hard weeks before.'",
+     "wrong": [
+      "'I've never slipped and I never will.'",
+      "'Recovery is easy once you decide to do it.'",
+      "'I feel great, so I can stop doing this work.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 15
+    },
+    {
+     "id": "opbn372updmh",
+     "question": "Which psychologist developed the 'explanatory style' model of optimism and pessimism?",
+     "answer": "Martin Seligman",
+     "wrong": [
+      "Sigmund Freud",
+      "Carl Rogers",
+      "Abraham Maslow"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 16
+    },
+    {
+     "id": "op2impl7ftez",
+     "question": "In the ABCDE model, what does the 'D' stand for?",
+     "answer": "Disputation",
+     "wrong": [
+      "Denial",
+      "Doubt",
+      "Distraction"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 17
+    },
+    {
+     "id": "opvepx7cfdw3",
+     "question": "Which question best challenges the 'Permanence' part of pessimism?",
+     "answer": "'Is this temporary — or does it have to last forever?'",
+     "wrong": [
+      "'Whose fault is this really?'",
+      "'Is this really as bad as I think?'",
+      "'How can I avoid this next time?'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 18
+    },
+    {
+     "id": "opqce50gnv8s",
+     "question": "Optimism in recovery does NOT mean…",
+     "answer": "Pretending the struggle isn't real or that recovery is easy",
+     "wrong": [
+      "Believing change is possible",
+      "Keeping hope alive through setbacks",
+      "Seeing setbacks as temporary, not permanent"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 19
+    },
+    {
+     "id": "opyo8q3hp6zu",
+     "question": "In the ABCDE model, what does the 'B' stand for?",
+     "answer": "Belief",
+     "wrong": [
+      "Behavior",
+      "Balance",
+      "Blame"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 20
+    },
+    {
+     "id": "op9l4ib4j4lw",
+     "question": "Research links pessimistic thinking in recovery to…",
+     "answer": "Higher relapse risk and lower treatment completion",
+     "wrong": [
+      "Better focus on realistic goals",
+      "Fewer setbacks overall",
+      "More honest self-assessment"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 21
+    },
+    {
+     "id": "op22h78omwq7",
+     "question": "Optimism improves recovery outcomes mainly by…",
+     "answer": "Strengthening coping and the belief that effort matters",
+     "wrong": [
+      "Helping people avoid all stress",
+      "Making problems seem smaller than they are",
+      "Getting rid of negative emotions"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 22
+    },
+    {
+     "id": "opp3nx3rfsha",
+     "question": "The most important thing to remember about pessimistic thinking is…",
+     "answer": "It's a learned habit — and it can be relearned",
+     "wrong": [
+      "It's a personality flaw that's hard to change",
+      "It means you see the world accurately",
+      "It only affects people who are depressed"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 23
+    },
+    {
+     "id": "opsqkjz2ep26",
+     "question": "In the ABCDE model, what does the 'E' stand for?",
+     "answer": "Energization",
+     "wrong": [
+      "Evaluation",
+      "Escape",
+      "Effort"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 24
+    },
+    {
+     "id": "opai559z6nbk",
+     "question": "Which of the 'three questions' challenges PERSONALIZATION?",
+     "answer": "'Is this all about me — or are there other factors?'",
+     "wrong": [
+      "'Is this permanent?'",
+      "'Is this everywhere?'",
+      "'How do I avoid this?'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 25
     }
    ]
   },
@@ -49851,6 +50956,84 @@ window.GS_MY_CONTENT = {
       {
        "word": "icicle",
        "clue": "Frozen drip hanging from a roof"
+      }
+     ]
+    },
+    {
+     "id": "opasip4ymzdh",
+     "title": "Optimist vs. Pessimist",
+     "entries": [
+      {
+       "word": "optimism",
+       "clue": "Sees setbacks as temporary and contained"
+      },
+      {
+       "word": "pessimism",
+       "clue": "Sees setbacks as permanent and all-encompassing"
+      },
+      {
+       "word": "seligman",
+       "clue": "Psychologist behind Learned Optimism"
+      },
+      {
+       "word": "permanent",
+       "clue": "How a pessimist sees bad events"
+      },
+      {
+       "word": "reframe",
+       "clue": "Look at a situation from a more helpful angle"
+      },
+      {
+       "word": "hope",
+       "clue": "Belief that change is possible and effort matters"
+      },
+      {
+       "word": "habit",
+       "clue": "What optimism and pessimism really are — not fixed traits"
+      },
+      {
+       "word": "evidence",
+       "clue": "Facts that test whether a belief is true"
+      },
+      {
+       "word": "disputation",
+       "clue": "The D in ABCDE — challenging the belief"
+      },
+      {
+       "word": "pervasive",
+       "clue": "When one setback spreads to every area of life"
+      },
+      {
+       "word": "resilience",
+       "clue": "Bouncing back from setbacks"
+      },
+      {
+       "word": "recovery",
+       "clue": "The ongoing process optimism helps sustain"
+      },
+      {
+       "word": "mindset",
+       "clue": "Your overall framework of beliefs"
+      },
+      {
+       "word": "belief",
+       "clue": "An interpretation of events that can be questioned"
+      },
+      {
+       "word": "temporary",
+       "clue": "How optimists see setbacks"
+      },
+      {
+       "word": "realistic",
+       "clue": "Optimism that is honest about difficulty but keeps hope"
+      },
+      {
+       "word": "pattern",
+       "clue": "A repeated way of thinking that becomes automatic"
+      },
+      {
+       "word": "outlook",
+       "clue": "The lens you view life through"
       }
      ]
     }
@@ -57856,6 +59039,206 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "This flower is named after Joel Poinsett, the first U.S. minister to Mexico",
      "answer": "Poinsettia"
+    },
+    {
+     "id": "op2y8opn2jc0",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 100,
+     "clue": "A thinking style that sees setbacks as temporary and contained",
+     "answer": "Optimism"
+    },
+    {
+     "id": "opdxm1sjqprm",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 200,
+     "clue": "A thinking style that sees setbacks as permanent and all-encompassing",
+     "answer": "Pessimism"
+    },
+    {
+     "id": "opg9dkfjuztw",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 300,
+     "clue": "Optimism and pessimism aren't fixed traits — they're these, and they can change",
+     "answer": "Habits"
+    },
+    {
+     "id": "oplqkpbpu0x8",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 400,
+     "clue": "Optimism isn't pretending things are fine — it's asking honest questions that open these",
+     "answer": "Doors"
+    },
+    {
+     "id": "opsa5ftian1d",
+     "board": "Optimist vs. Pessimist",
+     "category": "Optimism 101",
+     "value": 500,
+     "clue": "The psychologist behind 'Learned Optimism'",
+     "answer": "Martin Seligman"
+    },
+    {
+     "id": "opi4ku0z3xpv",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 100,
+     "clue": "Optimists see setbacks as this — the opposite of permanent",
+     "answer": "Temporary"
+    },
+    {
+     "id": "opvo0waqv37u",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 200,
+     "clue": "This P asks: is this forever, or just for now?",
+     "answer": "Permanence"
+    },
+    {
+     "id": "opg9kh2495dd",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 300,
+     "clue": "This P asks: does this affect one area or everything?",
+     "answer": "Pervasiveness"
+    },
+    {
+     "id": "opeqnd05adbd",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 400,
+     "clue": "This P asks: is this all about me?",
+     "answer": "Personalization"
+    },
+    {
+     "id": "oplpkhcob9kn",
+     "board": "Optimist vs. Pessimist",
+     "category": "The Three P's",
+     "value": 500,
+     "clue": "'I failed this test, so I'll fail everything' is an example of this P",
+     "answer": "Pervasiveness"
+    },
+    {
+     "id": "opk7pexmtkek",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 100,
+     "clue": "The A — what happened",
+     "answer": "Adversity"
+    },
+    {
+     "id": "op5obnczuza0",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 200,
+     "clue": "The B — what you automatically told yourself",
+     "answer": "Belief"
+    },
+    {
+     "id": "opfeq0x2segt",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 300,
+     "clue": "The C — how that belief made you feel or act",
+     "answer": "Consequence"
+    },
+    {
+     "id": "opv9tu3xuhcn",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 400,
+     "clue": "The D — challenging the automatic belief",
+     "answer": "Disputation"
+    },
+    {
+     "id": "oppli1nkrxrz",
+     "board": "Optimist vs. Pessimist",
+     "category": "A-B-C-D-E",
+     "value": 500,
+     "clue": "The E — how you feel after you challenge the belief",
+     "answer": "Energization"
+    },
+    {
+     "id": "opwotxcm0x4i",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 100,
+     "clue": "A friend didn't call back. The optimist figures they're probably this",
+     "answer": "Busy"
+    },
+    {
+     "id": "opbfszehqgwx",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 200,
+     "clue": "'People always let me down' — this thinker is talking",
+     "answer": "The pessimist"
+    },
+    {
+     "id": "opf9bdetxz88",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 300,
+     "clue": "A pessimist calls a good result this — so it 'won't last'",
+     "answer": "Luck"
+    },
+    {
+     "id": "ope0qk45bbaq",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 400,
+     "clue": "After a rough interview, the optimist says: 'I'll get more of this and try again'",
+     "answer": "Practice"
+    },
+    {
+     "id": "ophm5xp7vpsp",
+     "board": "Optimist vs. Pessimist",
+     "category": "Same Event, Two Views",
+     "value": 500,
+     "clue": "'I've gotten through hard weeks before' is this kind of optimism — honest and hopeful",
+     "answer": "Realistic optimism"
+    },
+    {
+     "id": "oprfc110yukd",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 100,
+     "clue": "The essential fuel for recovery that pessimism wears down",
+     "answer": "Hope"
+    },
+    {
+     "id": "op3h7tmno7b0",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 200,
+     "clue": "Looking at a situation from a new angle to find a more helpful view",
+     "answer": "Reframing"
+    },
+    {
+     "id": "op1lg62mkov8",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 300,
+     "clue": "Pessimistic thinking is linked to a higher risk of this",
+     "answer": "Relapse"
+    },
+    {
+     "id": "opgl1uvhwo3e",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 400,
+     "clue": "Facts you gather to test whether a belief is true",
+     "answer": "Evidence"
+    },
+    {
+     "id": "op1h2mhlvknx",
+     "board": "Optimist vs. Pessimist",
+     "category": "Hope in Recovery",
+     "value": 500,
+     "clue": "Optimism strengthens coping, help-seeking and the belief that this matters",
+     "answer": "Your effort"
     }
    ],
    "wheel": [
@@ -62930,6 +64313,102 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Christmas"
      ]
+    },
+    {
+     "id": "opgf0gkx2g7c",
+     "category": "Phrase",
+     "phrase": "YOU CAN CHANGE YOUR MINDSET",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opqceyeqxfx6",
+     "category": "Phrase",
+     "phrase": "THIS TOO SHALL PASS",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opcuhkwmz9x0",
+     "category": "Phrase",
+     "phrase": "HOPE IS FUEL FOR RECOVERY",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opqz0iaxj24g",
+     "category": "Thing",
+     "phrase": "A GLASS HALF FULL",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opxcby0s87tv",
+     "category": "Phrase",
+     "phrase": "LOOK ON THE BRIGHT SIDE",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opmo4glqk5mw",
+     "category": "Phrase",
+     "phrase": "REFRAME THE THOUGHT",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opmkzpsuysmm",
+     "category": "Phrase",
+     "phrase": "JUST THIS SITUATION",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgnlqcnfj07",
+     "category": "Phrase",
+     "phrase": "NOT FOREVER JUST FOR NOW",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op9jluwb1j1a",
+     "category": "Thing",
+     "phrase": "A NEW PERSPECTIVE",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "oprbik0v4qkn",
+     "category": "Thing",
+     "phrase": "LEARNED OPTIMISM",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opfn7g6oovgo",
+     "category": "Event",
+     "phrase": "ASKING THE THREE QUESTIONS",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opcl8gnaznhn",
+     "category": "Thing",
+     "phrase": "A SILVER LINING",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
     }
    ],
    "words": [
@@ -66961,6 +68440,102 @@ window.GS_MY_CONTENT = {
      "hint": "Christmas",
      "sets": [
       "Christmas"
+     ]
+    },
+    {
+     "id": "ope4wiqe9k42",
+     "word": "HOPES",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op4hdyras246",
+     "word": "BRAVE",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opdz8tsjx472",
+     "word": "SHIFT",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opnf8lg0qrue",
+     "word": "FOCUS",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgqi3esewxx",
+     "word": "LIGHT",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opwwxthemy0g",
+     "word": "TRUST",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opnpt5wl10hm",
+     "word": "ADAPT",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opla74z4q1xp",
+     "word": "LEARN",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opd8ft1ora8p",
+     "word": "POWER",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opkppxljhaty",
+     "word": "SUNNY",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op582lt980t5",
+     "word": "SPARK",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op0hi6yajvqd",
+     "word": "TRIES",
+     "hint": "Optimism",
+     "sets": [
+      "Optimist vs. Pessimist"
      ]
     }
    ],
@@ -75975,6 +77550,216 @@ window.GS_MY_CONTENT = {
      ],
      "sets": [
       "Christmas"
+     ]
+    },
+    {
+     "id": "op03qtnvl8n1",
+     "word": "a glass half full",
+     "level": "medium",
+     "banned": [
+      "glass",
+      "half",
+      "water",
+      "cup"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op04dkozx29o",
+     "word": "the sun peeking out from a cloud",
+     "level": "medium",
+     "banned": [
+      "sun",
+      "cloud",
+      "weather",
+      "sky"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "oppnfnx70qka",
+     "word": "rose-colored glasses",
+     "level": "medium",
+     "banned": [
+      "glasses",
+      "rose",
+      "pink",
+      "see"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op001om73mq4",
+     "word": "a seed sprouting",
+     "level": "medium",
+     "banned": [
+      "seed",
+      "grow",
+      "plant",
+      "sprout"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opui01bh90a1",
+     "word": "turning a frown upside down",
+     "level": "hard",
+     "banned": [
+      "frown",
+      "smile",
+      "upside",
+      "flip"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op6xqsau8nfp",
+     "word": "a flower growing through a crack in the sidewalk",
+     "level": "hard",
+     "banned": [
+      "flower",
+      "crack",
+      "sidewalk",
+      "grow"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op27zhuc9z19",
+     "word": "a hot air balloon",
+     "level": "medium",
+     "banned": [
+      "balloon",
+      "hot",
+      "air",
+      "float"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opu25lqmzbcm",
+     "word": "a sunflower facing the sun",
+     "level": "medium",
+     "banned": [
+      "sunflower",
+      "sun",
+      "yellow",
+      "petals"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op6qiy2xbmdw",
+     "word": "a butterfly leaving its cocoon",
+     "level": "hard",
+     "banned": [
+      "butterfly",
+      "cocoon",
+      "wings",
+      "change"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opj6kzxs78kq",
+     "word": "a bouncing ball",
+     "level": "easy",
+     "banned": [
+      "ball",
+      "bounce",
+      "up",
+      "down"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgflpnzxr42",
+     "word": "a balance scale",
+     "level": "medium",
+     "banned": [
+      "scale",
+      "balance",
+      "weigh",
+      "justice"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opgohu3ayfkv",
+     "word": "a kite flying high",
+     "level": "easy",
+     "banned": [
+      "kite",
+      "wind",
+      "string",
+      "fly"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "opyhw5cov55s",
+     "word": "a heart with a bandage",
+     "level": "medium",
+     "banned": [
+      "heart",
+      "bandage",
+      "heal",
+      "hurt"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op7plkbo9vmd",
+     "word": "a pair of binoculars",
+     "level": "medium",
+     "banned": [
+      "binoculars",
+      "look",
+      "see",
+      "far"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "op9vjeyubx6u",
+     "word": "a sunrise over hills",
+     "level": "easy",
+     "banned": [
+      "sun",
+      "morning",
+      "dawn",
+      "rise"
+     ],
+     "sets": [
+      "Optimist vs. Pessimist"
      ]
     }
    ],
@@ -90834,6 +92619,431 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 25
+    },
+    {
+     "id": "oprhfz1y65w6",
+     "question": "Optimism is best described as…",
+     "answer": "Seeing setbacks as temporary and contained",
+     "wrong": [
+      "Pretending everything is fine",
+      "Ignoring problems until they go away",
+      "Always expecting the best possible outcome"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 1
+    },
+    {
+     "id": "op30i53fmmp1",
+     "question": "Optimism and pessimism are NOT fixed personality traits — they are…",
+     "answer": "Habits of thinking that can change",
+     "wrong": [
+      "Determined by genetics and can't change",
+      "The same as being happy or sad",
+      "Only relevant to people with a diagnosis"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 2
+    },
+    {
+     "id": "op9zvayd4apj",
+     "question": "Which thought sounds most like an optimist facing a setback?",
+     "answer": "'This is just this situation — and it won't last.'",
+     "wrong": [
+      "'Everything always falls apart for me.'",
+      "'I am the problem — it's always my fault.'",
+      "'Nothing in my life ever goes right.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 3
+    },
+    {
+     "id": "op4el760dz2t",
+     "question": "Two people lose their jobs. Which thought sounds most like the pessimist?",
+     "answer": "'I always fail — nothing works out for me.'",
+     "wrong": [
+      "'I'll update my resume and reach out to my network.'",
+      "'This is temporary — something else will come along.'",
+      "'This might be a chance to try something new.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 4
+    },
+    {
+     "id": "opumionpbblm",
+     "question": "A friend didn't return your call. Which is the OPTIMISTIC thought?",
+     "answer": "'They're probably busy. I'll check in tomorrow.'",
+     "wrong": [
+      "'They're avoiding me — people always let me down.'",
+      "'I must have done something wrong again.'",
+      "'I'm never calling anyone first again.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 1,
+     "ord": 5
+    },
+    {
+     "id": "opiolxgmi3u5",
+     "question": "Pessimism is most accurately described as…",
+     "answer": "Seeing setbacks as permanent, pervasive and personal",
+     "wrong": [
+      "Being realistic and honest",
+      "Having low energy",
+      "Giving up easily"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 6
+    },
+    {
+     "id": "oppesatlwfs0",
+     "question": "Cognitive reframing means…",
+     "answer": "Finding a more helpful way to see a situation",
+     "wrong": [
+      "Pretending a negative event didn't happen",
+      "Agreeing with whatever others say about you",
+      "Focusing only on positive thoughts"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 7
+    },
+    {
+     "id": "opijv6fqu8sa",
+     "question": "Which is a good reframe of 'I always mess everything up'?",
+     "answer": "'I made a mistake this time — it doesn't define every time.'",
+     "wrong": [
+      "'Actually, I'm perfect and never make mistakes.'",
+      "'Other people are the real problem.'",
+      "'I should stop trying so I can't fail.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 8
+    },
+    {
+     "id": "oppy3lvq51zn",
+     "question": "Why is self-talk like 'I always fail' risky in recovery?",
+     "answer": "It erodes hope, which fuels recovery",
+     "wrong": [
+      "It lowers expectations so you're never disappointed",
+      "It makes you take things too seriously",
+      "It only affects people new to treatment"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 9
+    },
+    {
+     "id": "opdngx8yvo5c",
+     "question": "When something GOOD happens, a pessimist is most likely to say…",
+     "answer": "'That was just luck. It won't last.'",
+     "wrong": [
+      "'I worked hard for this — it makes sense.'",
+      "'I'm proud of how I handled that.'",
+      "'More good things are on the way.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 2,
+     "ord": 10
+    },
+    {
+     "id": "oph479539n9d",
+     "question": "The 'Permanence' dimension asks whether a setback is…",
+     "answer": "Temporary or lasting forever",
+     "wrong": [
+      "Expensive to deal with",
+      "Something that happens often",
+      "Physical or emotional"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 11
+    },
+    {
+     "id": "op864qqvp6qm",
+     "question": "When a pessimist sees a bad event as 'pervasive,' it means they think it…",
+     "answer": "Affects every area of life",
+     "wrong": [
+      "Is very expensive to deal with",
+      "Was caused by other people",
+      "Happens to everyone"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 12
+    },
+    {
+     "id": "opclhaxn1xzt",
+     "question": "'Personalization' in pessimistic thinking means…",
+     "answer": "Blaming yourself, even when other factors are involved",
+     "wrong": [
+      "Oversharing personal details",
+      "Taking credit for others' success",
+      "Having a strong personal identity"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 13
+    },
+    {
+     "id": "opfzgyrl3g9n",
+     "question": "Which thought CONTAINS a setback (the optimistic approach)?",
+     "answer": "'I struggled this week, but my recovery is still moving forward.'",
+     "wrong": [
+      "'One bad date means I'll never find a relationship.'",
+      "'I failed this test, so I'll fail everything.'",
+      "'Nothing I do ever makes a difference.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 14
+    },
+    {
+     "id": "opt1io6c0p0r",
+     "question": "Which is an example of REALISTIC optimism?",
+     "answer": "'This week was hard, and I've gotten through hard weeks before.'",
+     "wrong": [
+      "'I've never slipped and I never will.'",
+      "'Recovery is easy once you decide to do it.'",
+      "'I feel great, so I can stop doing this work.'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 3,
+     "ord": 15
+    },
+    {
+     "id": "opbn372updmh",
+     "question": "Which psychologist developed the 'explanatory style' model of optimism and pessimism?",
+     "answer": "Martin Seligman",
+     "wrong": [
+      "Sigmund Freud",
+      "Carl Rogers",
+      "Abraham Maslow"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 16
+    },
+    {
+     "id": "op2impl7ftez",
+     "question": "In the ABCDE model, what does the 'D' stand for?",
+     "answer": "Disputation",
+     "wrong": [
+      "Denial",
+      "Doubt",
+      "Distraction"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 17
+    },
+    {
+     "id": "opvepx7cfdw3",
+     "question": "Which question best challenges the 'Permanence' part of pessimism?",
+     "answer": "'Is this temporary — or does it have to last forever?'",
+     "wrong": [
+      "'Whose fault is this really?'",
+      "'Is this really as bad as I think?'",
+      "'How can I avoid this next time?'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 18
+    },
+    {
+     "id": "opqce50gnv8s",
+     "question": "Optimism in recovery does NOT mean…",
+     "answer": "Pretending the struggle isn't real or that recovery is easy",
+     "wrong": [
+      "Believing change is possible",
+      "Keeping hope alive through setbacks",
+      "Seeing setbacks as temporary, not permanent"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 19
+    },
+    {
+     "id": "opyo8q3hp6zu",
+     "question": "In the ABCDE model, what does the 'B' stand for?",
+     "answer": "Belief",
+     "wrong": [
+      "Behavior",
+      "Balance",
+      "Blame"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 4,
+     "ord": 20
+    },
+    {
+     "id": "op9l4ib4j4lw",
+     "question": "Research links pessimistic thinking in recovery to…",
+     "answer": "Higher relapse risk and lower treatment completion",
+     "wrong": [
+      "Better focus on realistic goals",
+      "Fewer setbacks overall",
+      "More honest self-assessment"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 21
+    },
+    {
+     "id": "op22h78omwq7",
+     "question": "Optimism improves recovery outcomes mainly by…",
+     "answer": "Strengthening coping and the belief that effort matters",
+     "wrong": [
+      "Helping people avoid all stress",
+      "Making problems seem smaller than they are",
+      "Getting rid of negative emotions"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 22
+    },
+    {
+     "id": "opp3nx3rfsha",
+     "question": "The most important thing to remember about pessimistic thinking is…",
+     "answer": "It's a learned habit — and it can be relearned",
+     "wrong": [
+      "It's a personality flaw that's hard to change",
+      "It means you see the world accurately",
+      "It only affects people who are depressed"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 23
+    },
+    {
+     "id": "opsqkjz2ep26",
+     "question": "In the ABCDE model, what does the 'E' stand for?",
+     "answer": "Energization",
+     "wrong": [
+      "Evaluation",
+      "Escape",
+      "Effort"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 24
+    },
+    {
+     "id": "opai559z6nbk",
+     "question": "Which of the 'three questions' challenges PERSONALIZATION?",
+     "answer": "'Is this all about me — or are there other factors?'",
+     "wrong": [
+      "'Is this permanent?'",
+      "'Is this everywhere?'",
+      "'How do I avoid this?'"
+     ],
+     "category": "Optimist vs. Pessimist",
+     "time": 20,
+     "sets": [
+      "Optimist vs. Pessimist"
+     ],
+     "lvl": 5,
+     "ord": 25
     }
    ]
   }
@@ -96975,6 +99185,96 @@ window.GS_MY_CONTENT = {
    "fort",
    "wall",
    "build"
+  ],
+  "a glass half full": [
+   "glass",
+   "half",
+   "water",
+   "cup"
+  ],
+  "the sun peeking out from a cloud": [
+   "sun",
+   "cloud",
+   "weather",
+   "sky"
+  ],
+  "rose-colored glasses": [
+   "glasses",
+   "rose",
+   "pink",
+   "see"
+  ],
+  "a seed sprouting": [
+   "seed",
+   "grow",
+   "plant",
+   "sprout"
+  ],
+  "turning a frown upside down": [
+   "frown",
+   "smile",
+   "upside",
+   "flip"
+  ],
+  "a flower growing through a crack in the sidewalk": [
+   "flower",
+   "crack",
+   "sidewalk",
+   "grow"
+  ],
+  "a hot air balloon": [
+   "balloon",
+   "hot",
+   "air",
+   "float"
+  ],
+  "a sunflower facing the sun": [
+   "sunflower",
+   "sun",
+   "yellow",
+   "petals"
+  ],
+  "a butterfly leaving its cocoon": [
+   "butterfly",
+   "cocoon",
+   "wings",
+   "change"
+  ],
+  "a bouncing ball": [
+   "ball",
+   "bounce",
+   "up",
+   "down"
+  ],
+  "a balance scale": [
+   "scale",
+   "balance",
+   "weigh",
+   "justice"
+  ],
+  "a kite flying high": [
+   "kite",
+   "wind",
+   "string",
+   "fly"
+  ],
+  "a heart with a bandage": [
+   "heart",
+   "bandage",
+   "heal",
+   "hurt"
+  ],
+  "a pair of binoculars": [
+   "binoculars",
+   "look",
+   "see",
+   "far"
+  ],
+  "a sunrise over hills": [
+   "sun",
+   "morning",
+   "dawn",
+   "rise"
   ]
  }
 };
