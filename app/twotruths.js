@@ -3,31 +3,33 @@
 //  • Topic mode: two FACTS + one MYTH from a Myth or Fact topic (with the "here's why" on reveal).
 //  • Our Stories: a group member secretly types their own two truths and a lie.
 // No teams: the room plays together and we keep a friendly "lies spotted" count.
-const ttCats = () => {
-  const M = window.GS_ACTIVITIES.myths || [];
-  return [...new Set(M.map(m => m.cat))].filter(c => M.some(m => m.cat === c && !m.fact) && M.filter(m => m.cat === c && m.fact).length >= 2);
-};
-
-// build rounds: each = { cat, items:[{s, lie, why}] } shuffled; no statement repeats in a game
+const ttBank = () => window.GS_ACTIVITIES.twoTruths || [];
+const ttCats = () => [...new Set(ttBank().map(r => r.cat))];
+// rounds for a choice: a challenge topic, 'mix' (all challenge topics) or 'easy' (built from Myth or Fact statements)
 function ttRounds(cat, n) {
+  if (cat === 'easy') return ttEasyRounds(n);
+  const pool = ttBank().filter(r => cat === 'mix' || r.cat === cat);
+  const order = Played.order ? Played.order(pool) : shuffle(pool);
+  return order.slice(0, n).map(r => ({ cat: r.cat, items: shuffle([{ s: r.t[0], lie: false }, { s: r.t[1], lie: false }, { s: r.lie, lie: true, why: r.why }]) }));
+}
+function ttEasyRounds(n) {
   const M = window.GS_ACTIVITIES.myths || [];
-  const cats = cat === 'mix' ? ttCats() : [cat];
+  const cats = [...new Set(M.map(m => m.cat))];
   const pools = {}; cats.forEach(c => pools[c] = { t: shuffle(M.filter(m => m.cat === c && m.fact)), f: shuffle(M.filter(m => m.cat === c && !m.fact)) });
-  const out = []; let guard = 0, ci = 0, order = shuffle(cats);
-  while (out.length < n && guard++ < 500) {
-    const c = order[ci++ % order.length], p = pools[c];
-    if (p.t.length < 2 || !p.f.length) { if (cats.every(k => pools[k].t.length < 2 || !pools[k].f.length)) break; continue; }
-    const items = shuffle([{ ...p.t.pop(), lie: false }, { ...p.t.pop(), lie: false }, { ...p.f.pop(), lie: true }]);
-    out.push({ cat: c, items: items.map(m => ({ s: m.s, lie: m.lie, why: m.why })) });
+  const out = []; let i = 0, order = shuffle(cats), dead = 0;
+  while (out.length < n && dead < order.length) {
+    const c = order[i++ % order.length], p = pools[c];
+    if (p.t.length < 2 || !p.f.length) { dead++; continue; }
+    dead = 0;
+    out.push({ cat: c, items: shuffle([{ ...p.t.pop(), lie: false }, { ...p.t.pop(), lie: false }, { ...p.f.pop(), lie: true }]).map(m => ({ s: m.s, lie: m.lie, why: m.why })) });
   }
   return out;
 }
+const ttAvail = c => c === 'easy' ? 15 : ttBank().filter(r => c === 'mix' || r.cat === c).length;
 
 App.screens.ttSetup = (el) => {
   const s = App.data.settings, cats = ttCats();
-  const cur = cats.includes(s.ttCat) ? s.ttCat : 'mix';
-  const max = c => { const M = window.GS_ACTIVITIES.myths; const C = c === 'mix' ? cats : [c];
-    return C.reduce((a, k) => a + Math.min(Math.floor(M.filter(m => m.cat === k && m.fact).length / 2), M.filter(m => m.cat === k && !m.fact).length), 0); };
+  const cur = cats.includes(s.ttCat) || s.ttCat === 'easy' ? s.ttCat : 'mix';
   let mode = s.ttMode === 'stories' ? 'stories' : 'topic';
   el.innerHTML = `
     <div class="setup">
@@ -41,10 +43,10 @@ App.screens.ttSetup = (el) => {
         <div id="ttTopicOpts">
           <div class="field-row">
             <label class="field"><span>Topic</span><select class="input" id="ttCat">
-              <option value="mix" ${cur === 'mix' ? 'selected' : ''}>🎲 Mix of everything</option>
-              ${cats.map(c => `<option value="${esc(c)}" ${cur === c ? 'selected' : ''}>${esc(c)} — ${max(c)} rounds</option>`).join('')}</select></label>
-            <label class="field"><span>How many?</span><select class="input" id="ttN">
-              ${[5, 8, 10].map(n => `<option value="${n}" ${n === (s.ttN || 5) ? 'selected' : ''}>${n} rounds</option>`).join('')}</select></label>
+              <option value="mix" ${cur === 'mix' ? 'selected' : ''}>🎲 Mix of everything — ${ttAvail('mix')} rounds</option>
+              ${cats.map(c => `<option value="${esc(c)}" ${cur === c ? 'selected' : ''}>${esc(c)} — ${ttAvail(c)} rounds</option>`).join('')}
+              <option value="easy" ${cur === 'easy' ? 'selected' : ''}>🙂 Easier mix (from Myth or Fact)</option></select></label>
+            <label class="field"><span>How many?</span><select class="input" id="ttN"></select></label>
           </div>
         </div>
         <div class="hint" id="ttHint"></div>
@@ -55,10 +57,18 @@ App.screens.ttSetup = (el) => {
     $$('#ttMode .mode', el).forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     $('#ttTopicOpts', el).hidden = mode !== 'topic';
     $('#ttHint', el).innerHTML = mode === 'topic'
-      ? 'Tap the statement the room thinks is the lie (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), then <b>Reveal</b>.'
+      ? 'The lies are sneaky twists on real facts! Tap the statement the room thinks is the lie (or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), then <b>Reveal</b>.'
       : 'One person types their statements while everyone else looks away 🙈 — then the room guesses. No scores, just stories.';
   };
   $$('#ttMode .mode', el).forEach(b => b.onclick = () => { mode = b.dataset.m; paint(); });
+  // 10–15 rounds, depending on how many the topic has
+  const fillN = () => {
+    const av = ttAvail($('#ttCat', el).value), want = s.ttN || 10;
+    const opts = [...new Set([10, 12, 15].filter(n => n <= av).concat(av < 15 && av >= 10 ? [av] : []))].sort((a, b) => a - b);
+    if (!opts.length) opts.push(av);
+    $('#ttN', el).innerHTML = opts.map(n => `<option value="${n}" ${n === Math.min(want, av) || (!opts.includes(want) && n === opts[0]) ? 'selected' : ''}>${n === av && av < 15 ? `All ${n}` : n} rounds</option>`).join('');
+  };
+  $('#ttCat', el).onchange = fillN; fillN();
   paint();
   $('#go', el).onclick = () => {
     s.ttMode = mode;
