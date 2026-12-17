@@ -1,4 +1,4 @@
-const APP_VERSION = '20261214-1749'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261217-1534'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -590,6 +590,7 @@ App.screens.home = (el) => {
       <button class="game-card charades" data-g="charades"><div class="emoji">🎭</div><h2>Charades</h2><p>Act it out — no talking!</p></button>
       <button class="game-card myth" data-g="myth"><div class="emoji">🧐</div><h2>Myth or Fact?</h2><p>Call it, then see the big reveal</p></button>
       <button class="game-card wyr" data-g="wyr"><div class="emoji">🤔</div><h2>Would You Rather?</h2><p>Pick a side, then tell us why</p></button>
+      <button class="game-card tt" data-g="tt"><div class="emoji">🤥</div><h2>Two Truths &amp; a Lie</h2><p>Spot the lie, then the big reveal</p></button>
     </div>
     <div class="home-acts">
       <span class="home-acts-label">Activities</span>
@@ -622,6 +623,7 @@ function showHelp() {
       <p><b style="color:#ff9ad5">🎭 Charades</b> — A team picks an actor who acts out a word: <b>no talking, no sounds, no pointing at things in the room</b>. The actor taps <b>👀 Peek</b> while everyone else looks away (the clock pauses), then <b>✓ Got it!</b>, <b>⏭ Skip</b> or <b>✋ Stop</b>. <i>One word per turn</i> scores by level (Easy 100 · Medium 200 · Hard 300); <i>Speed round</i> is as many words as you can before time runs out, 100 each. The screen shows how many words the answer has. Uses your Draw It words and Question sets.</p>
       <p><b>🧐 Myth or Fact?</b> — a fun statement pops up; teams (or the whole room) call MYTH or FACT, then see the reveal and the "here's why." Keys: <b>M</b> / <b>F</b>, Space for next. 🖨 Print gives you MYTH/FACT paddles, a fold-over card set and an answer sheet.</p>
       <p><b style="color:#ff9f43">🤔 Would You Rather?</b> — two choices side by side. The player taps the side they’d pick (or press <kbd>←</kbd> / <kbd>→</kbd>), then “…and why?” pops up so they can explain their choice. <b>Next ▶</b> (<kbd>Space</kbd>) unlocks once a side is picked. No teams or points.</p>
+      <p><b style="color:#e8578a">🤥 Two Truths and a Lie</b> — three statements, one is a lie. <b>Topic mode</b> uses two facts and a myth from a Myth or Fact topic (with the "here’s why" on the reveal). <b>Our stories</b> lets a group member secretly type their own two truths and a lie while everyone looks away. Tap the one the room thinks is the lie (or press <kbd>1</kbd>–<kbd>3</kbd>), then <b>🎭 Reveal</b> (<kbd>Space</kbd>).</p>
       <p><b>✍️ Prompt Studio</b> — upbeat letter-writing and journal prompts on the big screen. 🎰 Random (or Space) flashes through prompts and lands on one — no repeats until every prompt has had a turn. 📋 Pick a specific prompt from the dropdown. ⏱ Quiet writing timer. 📁 Import your own prompts from a .txt file (download the sample to see the format). 🖨 Print a writing sheet for the prompt on screen, a take-home list of 10, or every prompt.</p>
       <p><b>⏱ Timer</b> — a big countdown for the board. It starts at 3:00 — tap the hours, minutes or seconds (or use ▲▼) to change it, then Start. Click the food bowl to name the cat. The cat walks to its food bowl as time runs out — then meows twice and eats. Drag the cat back and forth to change the time left. Space starts/pauses, R resets. It keeps running if you visit another screen.</p>
       <p><b>🧑‍🏫 Whiteboard</b> — a big board for teaching. Same pens as Draw It (Options: colors, pen sizes, eraser, undo, clear). <b>＋ New page</b> adds a blank page; ◀ ▶ (or the arrow keys) flip between pages. When you're done, <b>✅ Finished</b> asks <i>Save as PDF</i> (every page goes into one PDF in your Downloads) or <i>Don't save</i>. Your pages stay put if you visit another screen.</p>

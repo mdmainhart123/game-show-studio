@@ -2437,3 +2437,62 @@ body.theme-recovery .wg-kb .k.enter { background: #5ea877; }
 @keyframes goatIdle { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-10deg); } 94% { transform: rotate(8deg); } 97% { transform: rotate(-4deg); } }
 @keyframes goatHop { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-6deg); } }
 @media print { .goat-btn { display: none; } }
+
+/* 🤥 Two Truths and a Lie */
+.game-card.tt { background: linear-gradient(145deg, #f58bb0, #b8457a); }
+body.theme-classic .game-card.tt { --accent: #c76b92; }
+body.theme-recovery .game-card.tt { background: linear-gradient(145deg, #f6b7cc, #d9849f); }
+.tt-tg { color: #3ee08f; } .tt-tl { color: #ff6b6b; }
+.tt { display: flex; flex-direction: column; height: 100%; gap: clamp(10px, 2.2vh, 22px); max-width: 1300px; margin: 0 auto; }
+.tt .dr-top { justify-content: center; gap: 14px; height: auto; min-height: 40px; margin-bottom: auto; }
+.tt .mf-acts { align-self: center; margin-bottom: auto; }
+.tt-ask { text-align: center; font-size: clamp(26px, 5vh, 50px); font-weight: 900; }
+.tt-ask b { color: var(--yellow, #ffd23f); }
+body.theme-classic .tt-ask b { color: var(--gold); }
+.tt-cards { display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 16px); width: 100%; max-width: 1100px; align-self: center; }
+.tt-card { position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "n s tag" ". why why"; align-items: center; gap: 4px 18px; text-align: left; font: inherit; color: #fff; cursor: pointer;
+  background: linear-gradient(150deg, #3b4a8a, #283267); border: 0; border-radius: 20px; padding: clamp(10px, 2vh, 20px) clamp(14px, 2vw, 26px); box-shadow: 0 7px 0 rgba(0,0,0,.28); transition: transform .12s, box-shadow .15s, filter .3s, opacity .3s; }
+.tt-cards.in .tt-card { animation: ttIn .45s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: var(--d); }
+@keyframes ttIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.tt-card:hover { transform: translateY(-2px); }
+.tt-num { grid-area: n; width: clamp(38px, 6vh, 56px); height: clamp(38px, 6vh, 56px); border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: clamp(20px, 3.4vh, 30px); background: rgba(255,255,255,.16); }
+.tt-s { grid-area: s; font-size: clamp(20px, 3.6vh, 36px); font-weight: 800; line-height: 1.2; }
+.tt-tag { grid-area: tag; font-weight: 900; font-size: clamp(16px, 2.6vh, 24px); white-space: nowrap; }
+.tt-tag:empty, .tt-why:empty { display: none; }
+.tt-why { grid-area: why; font-size: clamp(15px, 2.3vh, 21px); font-weight: 600; line-height: 1.3; opacity: .95; }
+.tt-card.picked { box-shadow: 0 0 0 5px var(--yellow, #ffd23f), 0 7px 0 rgba(0,0,0,.28); transform: scale(1.015); }
+body.theme-classic .tt-card.picked { box-shadow: 0 0 0 5px var(--gold), 0 7px 0 rgba(0,0,0,.28); }
+.tt-cards.shown .tt-card { cursor: default; }
+.tt-card.is-true { background: linear-gradient(150deg, #2f9e67, #1f6e48); }
+.tt-card.is-lie { background: linear-gradient(150deg, #e05a6a, #a8304a); animation: ttLie .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes ttLie { 0% { transform: scale(1); } 30% { transform: scale(1.04) rotate(-1deg); } 55% { transform: scale(.99) rotate(.8deg); } 100% { transform: scale(1.015); } }
+.tt-cards.shown .tt-card.is-true:not(.picked) { opacity: .85; }
+body.theme-classic .tt-card { border-radius: 12px; background: linear-gradient(160deg, #2c3a64, #1c2645); }
+body.theme-classic .tt-card.is-true { background: linear-gradient(160deg, #3d7a57, #275239); }
+body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a, #6e2838); }
+body.theme-recovery .tt-card { border-radius: 28px; background: linear-gradient(150deg, #7d8fc9, #5b6aa6); }
+body.theme-recovery .tt-card.is-true { background: linear-gradient(150deg, #6fb98c, #4d9a6c); }
+body.theme-recovery .tt-card.is-lie { background: linear-gradient(150deg, #e3889a, #c45d74); }
+.tt-cards.done { flex: 1; justify-content: center; }
+.tt-end { font-size: clamp(26px, 4.6vh, 46px); font-weight: 800; text-align: center; line-height: 1.35; }
+.tt-end small { font-size: .6em; font-weight: 600; color: var(--muted); }
+/* Our stories entry */
+.tt-story .panel { max-width: 900px; margin: 0 auto; }
+.tt-story-tip { font-size: 19px; margin: 6px 0 12px; }
+.tt-in-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; border-radius: 14px; padding: 4px; transition: background .2s; }
+.tt-in-row.is-lie { background: rgba(255,107,107,.18); }
+.tt-in-n { font-weight: 900; font-size: 22px; width: 28px; text-align: center; }
+.tt-in.input { flex: 1; font-size: 20px; }
+.tt-lie-pick { font-size: 28px; width: 56px; height: 52px; border-radius: 12px; border: 3px solid transparent; background: rgba(0,0,0,.25); cursor: pointer; filter: grayscale(1); opacity: .6; transition: all .15s; }
+.tt-lie-pick:hover { opacity: .9; }
+.tt-lie-pick.on { filter: none; opacity: 1; border-color: #ff6b6b; background: rgba(255,107,107,.2); transform: scale(1.08); }
+/* Home: 13 games → 7 + 6 on wide screens */
+@media (min-width: 1101px) and (min-height: 501px) {
+  .game-cards { display: grid; grid-template-columns: repeat(14, 1fr); grid-auto-rows: 1fr; gap: 14px; }
+  .game-cards .game-card { grid-column: span 2; flex: none; min-height: 0; }
+  .game-cards .game-card:nth-child(8) { grid-column: 2 / span 2; }   /* centre the 6-card second row */
+  .game-cards .game-card { padding: clamp(8px, 1.6vh, 16px) 10px; gap: 2px; }
+  .game-cards .game-card .emoji { font-size: clamp(30px, 5.6vh, 50px); margin-bottom: 2px; }
+  .game-cards .game-card h2 { font-size: clamp(16px, 2.7vh, 24px); line-height: 1.12; margin: 2px 0; }
+  .game-cards .game-card p { font-size: clamp(12px, 1.85vh, 15px); line-height: 1.25; margin: 2px 0 0; }
+}
