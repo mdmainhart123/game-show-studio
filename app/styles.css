@@ -2496,3 +2496,37 @@ body.theme-recovery .tt-card.is-lie { background: linear-gradient(150deg, #e3889
   .game-cards .game-card h2 { font-size: clamp(16px, 2.7vh, 24px); line-height: 1.12; margin: 2px 0; }
   .game-cards .game-card p { font-size: clamp(12px, 1.85vh, 15px); line-height: 1.25; margin: 2px 0 0; }
 }
+
+/* ===== 🐈 CAT START — wandering cat companion (kitty.js). Remove this block on "REVERT CAT". ===== */
+#kittyLayer { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 45; }
+#kittyLayer * { pointer-events: none !important; }
+.kitty { position: absolute; bottom: 2px; font-size: clamp(36px, 6.4vh, 56px); line-height: 1; transform: scaleX(var(--dir, 1)); transition: opacity .35s; will-change: left; }
+.k-body { display: inline-block; transform-origin: 50% 95%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.kitty.walk .k-body { animation: kWalk .5s ease-in-out infinite; }
+.kitty.run .k-body { animation: kRun .26s ease-in-out infinite; }
+.kitty.sit .k-body { transform: scaleY(.93) translateY(2px); animation: kBreathe 2.4s ease-in-out infinite; }
+.kitty.groom .k-body { transform-origin: 20% 80%; animation: kGroom .55s ease-in-out infinite; }
+.kitty.bat .k-body { transform-origin: 70% 95%; animation: kBat .32s ease-in-out infinite alternate; }
+.kitty.eat .k-body { transform-origin: 25% 95%; animation: kEat .5s ease-in-out infinite; }
+.kitty.nap .k-body { transform: scaleY(.7) scaleX(1.05) translateY(9px); animation: kSnooze 2.6s ease-in-out infinite; }
+.kitty.stretch .k-body { animation: kStretch 1.3s ease-in-out; }
+@keyframes kWalk { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-4px) rotate(-3deg); } 75% { transform: translateY(-2px) rotate(3deg); } }
+@keyframes kRun { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(-8deg) scaleX(1.06); } }
+@keyframes kBreathe { 0%, 100% { transform: scaleY(.93) translateY(2px); } 50% { transform: scaleY(.96) translateY(1px); } }
+@keyframes kGroom { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg) translateY(1px); } }
+@keyframes kBat { from { transform: rotate(0) translateY(0); } to { transform: rotate(-14deg) translateY(-7px); } }
+@keyframes kEat { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(18deg) translateY(2px); } }
+@keyframes kSnooze { 0%, 100% { transform: scaleY(.7) scaleX(1.05) translateY(9px); } 50% { transform: scaleY(.74) scaleX(1.05) translateY(8px); } }
+@keyframes kStretch { 0% { transform: scaleY(.7) translateY(9px); } 45% { transform: scaleX(1.18) scaleY(.82) translateY(5px); } 100% { transform: none; } }
+.k-prop { position: absolute; bottom: 4px; line-height: 1; transition: opacity .35s; }
+.k-yarn { font-size: clamp(20px, 3.4vh, 30px); bottom: 3px; }
+.k-fly { font-size: clamp(20px, 3.4vh, 30px); bottom: clamp(40px, 8vh, 70px); animation: kFlutter .7s ease-in-out infinite; }
+@keyframes kFlutter { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 18px; } }
+.k-bowl { width: clamp(40px, 6.5vh, 58px); bottom: 2px; }
+.k-bowl svg { width: 100%; display: block; }
+.k-nom { font: 800 15px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); bottom: clamp(44px, 8vh, 64px); animation: kFloat 1.4s ease-out forwards; }
+.k-z { font: 900 18px/1 system-ui, sans-serif; color: #cfe3ff; text-shadow: 0 1px 3px rgba(0,0,0,.6); bottom: clamp(34px, 6vh, 52px); animation: kFloat 2.6s ease-out forwards; }
+@keyframes kFloat { 0% { opacity: 0; transform: translateY(0) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.2); } }
+#kittyLayer .k-faded { opacity: .12 !important; }
+@media print { #kittyLayer { display: none !important; } }
+/* ===== 🐈 CAT END ===== */
