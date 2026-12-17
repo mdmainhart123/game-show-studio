@@ -38,33 +38,36 @@ App.screens.checkin = (el) => {
   const N = CHECKIN.length, seg = 360 / N;
   let rot = 0, spinning = false, landed = null, turns = 0, lastQ = {}, tickT = [];
   App.gameBar({ title: '💬 Check-In Wheel' });
-  // wheel slices (SVG), pointer at the top
-  const R = 200, cx = 210, cy = 210;
+  // wheel slices (SVG), pointer at the top — colors come from the current look (styles.css)
+  const R = 196, cx = 220, cy = 220;
   const pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
   const slices = CHECKIN.map((s, i) => {
     const a0 = i * seg, a1 = a0 + seg, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), mid = a0 + seg / 2;
-    const [ex, ey] = pt(mid, R * 0.865), [lx, ly] = pt(mid, R * 0.49);
-    return `<g class="ci-slice" data-i="${i}">
-      <path d="M${cx},${cy} L${x0},${y0} A${R},${R} 0 0,1 ${x1},${y1} Z" fill="${s.c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-      <text x="${ex}" y="${ey}" font-size="28" text-anchor="middle" dominant-baseline="central" transform="rotate(${mid} ${ex} ${ey})">${s.e}</text>
-      <text x="${lx}" y="${ly}" class="ci-lbl" text-anchor="middle" dominant-baseline="central" transform="rotate(${mid > 180 ? mid + 90 : mid - 90} ${lx} ${ly})">${esc(s.label)}</text></g>`;
+    const [ex, ey] = pt(mid, R * 0.66);
+    return `<g class="ci-slice c${i % 5}" data-i="${i}">
+      <path d="M${cx},${cy} L${x0},${y0} A${R},${R} 0 0,1 ${x1},${y1} Z"/>
+      <text x="${ex}" y="${ey}" font-size="40" text-anchor="middle" dominant-baseline="central" transform="rotate(${mid} ${ex} ${ey})">${s.e}</text></g>`;
   }).join('');
+  const bulbs = Array.from({ length: 30 }, (_, i) => { const [bx, by] = pt(i * 12 + 6, R + 12); return `<circle class="ci-bulb${i % 2 ? ' alt' : ''}" cx="${bx}" cy="${by}" r="4.6"/>`; }).join('');
+  const pegs = CHECKIN.map((_, i) => { const [px, py] = pt(i * seg, R - 3); return `<circle class="ci-peg" cx="${px}" cy="${py}" r="4"/>`; }).join('');
   el.innerHTML = `
     <div class="ci">
       <div class="ci-wheelbox">
-        <div class="ci-pointer">▼</div>
-        <svg class="ci-wheel" id="ciWheel" viewBox="0 0 420 420" aria-label="Check-in wheel">
-          <g id="ciRot">${slices}</g>
-          <circle cx="${cx}" cy="${cy}" r="34" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="3"/>
-          <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="30">💬</text>
+        <svg class="ci-pointer" viewBox="0 0 60 56" aria-hidden="true"><path d="M30 54 L4 6 Q2 2 7 2 H53 Q58 2 56 6 Z"/></svg>
+        <svg class="ci-wheel" id="ciWheel" viewBox="0 0 440 440" aria-label="Check-in wheel">
+          <circle class="ci-rim" cx="${cx}" cy="${cy}" r="${R + 20}"/>
+          ${bulbs}
+          <g id="ciRot">${slices}<circle class="ci-shine" cx="${cx}" cy="${cy}" r="${R}"/>${pegs}</g>
+          <circle class="ci-hubc" cx="${cx}" cy="${cy}" r="44"/>
+          <text class="ci-hubt" x="${cx}" y="${cy + 1}" text-anchor="middle" dominant-baseline="central">SPIN</text>
         </svg>
-        <button class="ci-hub" id="ciHub" title="Spin">SPIN</button>
+        <button class="ci-hub" id="ciHub" title="Spin" aria-label="Spin the wheel"></button>
       </div>
       <div class="ci-side">
         <div class="ci-card" id="ciCard">
           <div class="ci-card-top">Welcome to check-in! 👋</div>
-          <div class="ci-q">Tap <b>Spin</b> to get started.</div>
-          <div class="ci-note">Answer as much or as little as you like — “pass” is always okay.</div>
+          <div class="ci-q">Spin the wheel to get started.</div>
+          <div class="ci-note">Share as much or as little as you like — passing is always okay.</div>
         </div>
         <div class="ci-acts" id="ciActs"></div>
         <div class="ci-count" id="ciCount"></div>
@@ -74,7 +77,7 @@ App.screens.checkin = (el) => {
   const acts = (h, hs = {}) => { $('#ciActs', el).innerHTML = h; Object.entries(hs).forEach(([id, fn]) => { const b = $('#' + id, el); if (b) b.onclick = fn; }); };
   const pickQ = s => { const opts = s.q.filter(q => q !== lastQ[s.k]); const q = opts[Math.floor(Math.random() * opts.length)]; lastQ[s.k] = q; return q; };
   function idle() {
-    acts(`<button class="btn xl pink" id="ciSpin">🎡 Spin! <kbd>Space</kbd></button>`, { ciSpin: spin });
+    acts(`<button class="btn lg pink ci-btn" id="ciSpin">🎡 Spin</button>`, { ciSpin: spin });
   }
   function spin() {
     if (spinning) return; spinning = true;
@@ -89,7 +92,7 @@ App.screens.checkin = (el) => {
     wheel.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`;
     wheel.style.transform = `rotate(${rot}deg)`;
     $('#ciCard', el).classList.add('dim');
-    acts(`<button class="btn xl pink" disabled>🎡 Spinning…</button>`);
+    acts(`<button class="btn lg pink ci-btn" disabled>🎡 Spinning…</button>`);
     // ticking that slows down with the wheel
     let t = 0, gap = 45; while (t < dur - 250) { tickT.push(setTimeout(() => Sfx.click(), t)); t += gap; gap *= 1.075; }
     setTimeout(() => land(target), dur + 80);
@@ -106,12 +109,12 @@ App.screens.checkin = (el) => {
     HostView.set?.({ game: '💬 Check-In Wheel', meta: s.label, prompt: q });
     const card = $('#ciCard', el);
     card.classList.remove('dim', 'pop'); void card.offsetWidth; card.classList.add('pop');
-    card.style.setProperty('--c', s.c);
+    card.style.setProperty('--c', `var(--c${CHECKIN.indexOf(s) % 5})`);
     card.innerHTML = `<div class="ci-card-top"><span class="ci-chip">${s.e} ${esc(s.label)}</span></div>
       <div class="ci-q">${esc(q)}</div>
-      <div class="ci-note">Answer as much or as little as you like — “pass” is always okay.</div>`;
-    acts(`<button class="btn ghost" id="ciOther">🔀 Different question</button>
-      <button class="btn xl pink" id="ciPass">👉 Pass it on & spin <kbd>Space</kbd></button>`,
+      <div class="ci-note">Share as much or as little as you like — passing is always okay.</div>`;
+    acts(`<button class="btn lg ghost ci-btn" id="ciOther">🔄 New question</button>
+      <button class="btn lg pink ci-btn" id="ciPass">🎡 Spin again</button>`,
       { ciOther: () => showQ(s, pickQ(s)), ciPass: spin });
   }
   $('#ciHub', el).onclick = spin;

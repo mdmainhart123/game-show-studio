@@ -2534,27 +2534,39 @@ body.theme-recovery .tt-card.is-lie { background: linear-gradient(150deg, #e3889
 /* 💬 Check-In Wheel (Activities) */
 .act-card.ckin { background: linear-gradient(145deg, #c58bf2, #7a4fd1); }
 body.theme-recovery .act-card.ckin { background: linear-gradient(145deg, #c9aef0, #9b7fd6); }
-.ci { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-content: center; gap: clamp(20px, 4vw, 60px); height: 100%; max-width: 1400px; margin: 0 auto; padding: 0 12px; }
-.ci-wheelbox { position: relative; width: min(78vh, 46vw); aspect-ratio: 1; }
-.ci-wheel { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.4)); }
-#ciRot { transform-origin: 210px 210px; transform-box: view-box; }
-.ci-lbl { font: 800 14px/1 system-ui, 'Segoe UI', sans-serif; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 3px; }
-.ci-slice path { transition: filter .3s; }
-.ci-slice.hit path { filter: brightness(1.25) saturate(1.2); }
-.ci-pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: clamp(30px, 6vh, 48px); color: var(--yellow, #ffd23f); text-shadow: 0 3px 0 rgba(0,0,0,.4); line-height: 1; }
-body.theme-classic .ci-pointer { color: var(--gold); }
-.ci-hub { position: absolute; left: 50%; top: 50%; width: 17%; height: 17%; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: transparent; color: transparent; cursor: pointer; }
-.ci-side { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.4vh, 24px); min-width: 0; }
-.ci-card { --c: #7a4fd1; width: 100%; max-width: 640px; background: rgba(255,255,255,.07); border: 3px solid var(--c); border-radius: 26px; padding: clamp(16px, 3vh, 30px) clamp(18px, 2.4vw, 34px); text-align: center; box-shadow: 0 10px 0 rgba(0,0,0,.22); transition: opacity .3s; }
+.ci { --c0: #ff3d8b; --c1: #2f7bff; --c2: #f5a300; --c3: #1fb866; --c4: #9b5bff; --rim1: #24156b; --rim2: #7d6bff; --bulb: #e6f4ff; --bulb2: #3d2f9c; --hub: #ffd23f; --hubtxt: #2a1a00; --peg: #fff;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-content: center; gap: clamp(24px, 4.5vw, 70px); height: 100%; max-width: 1400px; margin: 0 auto; padding: 0 12px; }
+body.theme-classic .ci { --c0: #8c3a4d; --c1: #2f5687; --c2: #9a7a32; --c3: #3d7356; --c4: #5d4a86; --rim1: #2b2008; --rim2: #c9a24a; --bulb: #ffe9a8; --bulb2: #5b4512; --hub: #d4af5a; --hubtxt: #1b1408; --peg: #f3dfa6; }
+body.theme-recovery .ci { --c0: #e8896f; --c1: #4fa3a5; --c2: #f2c46d; --c3: #7fb685; --c4: #9b8ec4; --rim1: #5a4214; --rim2: #e9c98c; --bulb: #fff6c4; --bulb2: #7a6230; --hub: #fff3d6; --hubtxt: #5a4214; --peg: #fff8e6; }
+.ci-wheelbox { position: relative; width: min(80vh, 46vw); aspect-ratio: 1; }
+.ci-wheel { width: 100%; height: 100%; display: block; filter: drop-shadow(0 12px 20px rgba(0,0,0,.45)); }
+#ciRot { transform-origin: 220px 220px; transform-box: view-box; }
+.ci-rim { fill: var(--rim1); stroke: var(--rim2); stroke-width: 6; }
+.ci-bulb { fill: var(--bulb); filter: drop-shadow(0 0 4px var(--bulb)); animation: ciBulb 1.2s steps(1) infinite; }
+.ci-bulb.alt { animation-delay: .6s; }
+@keyframes ciBulb { 0% { fill: var(--bulb); } 50% { fill: var(--bulb2); } }
+.ci-slice path { stroke: rgba(0,0,0,.28); stroke-width: 2; transition: filter .3s; }
+.ci-slice.c0 path { fill: var(--c0); } .ci-slice.c1 path { fill: var(--c1); } .ci-slice.c2 path { fill: var(--c2); } .ci-slice.c3 path { fill: var(--c3); } .ci-slice.c4 path { fill: var(--c4); }
+.ci-slice text { filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.ci-slice.hit path { filter: brightness(1.28) saturate(1.15); }
+.ci-shine { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 10; }
+.ci-peg { fill: var(--peg); stroke: rgba(0,0,0,.3); stroke-width: 1.5; }
+.ci-hubc { fill: var(--hub); stroke: var(--rim1); stroke-width: 5; }
+.ci-hubt { font: 800 22px/1 Oswald, 'Arial Narrow', sans-serif; letter-spacing: 1.5px; fill: var(--hubtxt); pointer-events: none; }
+.ci-pointer { position: absolute; top: -2.5%; left: 50%; width: 9%; transform: translateX(-50%); z-index: 2; fill: var(--hub); stroke: var(--rim1); stroke-width: 3; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4)); }
+.ci-hub { position: absolute; left: 50%; top: 50%; width: 21%; height: 21%; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: transparent; cursor: pointer; }
+.ci-hub:hover + * , .ci-hub:hover { outline: none; }
+.ci-side { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.4vh, 22px); min-width: 0; }
+.ci-card { --c: var(--hub); width: 100%; max-width: 640px; background: rgba(255,255,255,.07); border: 3px solid var(--c); border-radius: 26px; padding: clamp(16px, 3vh, 30px) clamp(18px, 2.4vw, 34px); text-align: center; box-shadow: 0 10px 0 rgba(0,0,0,.22); transition: opacity .3s; }
 .ci-card.dim { opacity: .35; }
 .ci-card.pop { animation: ciPop .5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes ciPop { 0% { transform: scale(.85); opacity: 0; } 100% { transform: none; opacity: 1; } }
 .ci-card-top { font-size: clamp(18px, 2.8vh, 26px); font-weight: 800; margin-bottom: 10px; }
-.ci-chip { display: inline-block; background: var(--c); color: #fff; padding: 6px 18px; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.ci-chip { display: inline-block; background: var(--c); color: #fff; padding: 6px 18px; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
 .ci-q { font-size: clamp(26px, 4.8vh, 46px); font-weight: 800; line-height: 1.2; }
-.ci-q b { color: var(--yellow, #ffd23f); }
 .ci-note { margin-top: 14px; font-size: clamp(14px, 2vh, 18px); color: var(--muted); }
-.ci-acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.ci-acts { display: flex; gap: 14px; justify-content: center; width: 100%; max-width: 640px; }
+.ci-acts .ci-btn { flex: 1; max-width: 240px; justify-content: center; font-size: clamp(18px, 2.6vh, 22px); padding: 12px 18px; }
 .ci-count { font-size: 16px; color: var(--muted); min-height: 1.2em; }
 body.theme-classic .ci-card { border-radius: 14px; background: linear-gradient(180deg, var(--navy-2), var(--navy)); }
 @media (max-width: 900px) { .ci { grid-template-columns: 1fr; align-content: center; } .ci-wheelbox { width: min(60vh, 80vw); margin: 0 auto; } }
