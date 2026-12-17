@@ -1,4 +1,4 @@
-const APP_VERSION = '20261217-1626'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261217-1634'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -596,6 +596,7 @@ App.screens.home = (el) => {
     <div class="home-acts">
       <span class="home-acts-label">Activities</span>
       <button class="act-card prompts" data-s="prompts"><span class="emoji">✍️</span><span><b>Prompt Studio</b><small>Letter &amp; journal prompts</small></span></button>
+      <button class="act-card ckin" data-s="checkin"><span class="emoji">💬</span><span><b>Check-In Wheel</b><small>Spin to open group</small></span></button>
       <button class="act-card gratjar" data-s="gratjar"><span class="emoji">🫙</span><span><b>Gratitude Jar</b><small>Pull a slip &amp; share</small></span></button>
       <button class="act-card tmr" data-s="timer"><span class="emoji">⏱</span><span><b>Timer</b><small>Countdown race to the finish</small></span></button>
       <button class="act-card wbd" data-s="whiteboard"><span class="emoji">🧑‍🏫</span><span><b>Whiteboard</b><small>Teach it · save as PDF</small></span></button>
@@ -630,6 +631,7 @@ function showHelp() {
       <p><b>🧑‍🏫 Whiteboard</b> — a big board for teaching. Same pens as Draw It (Options: colors, pen sizes, eraser, undo, clear). <b>＋ New page</b> adds a blank page; ◀ ▶ (or the arrow keys) flip between pages. When you're done, <b>✅ Finished</b> asks <i>Save as PDF</i> (every page goes into one PDF in your Downloads) or <i>Don't save</i>. Your pages stay put if you visit another screen.</p>
       <p><b>🫙 Gratitude Jar</b> — press Pull a slip and the jar cat fetches one for you (two meows on the way down!). Finish the sentence out loud, then press ✅ Done. The number on the jar counts how many you've shared. No scores, just good feelings. 🖨 Print slips to cut out and a jar label.</p>
       <p><b style="color:var(--yellow)">🏆 Final Round</b> — after the Quiz Board, there's one last question. Teams secretly bet points (anyone under 1,000 can still bet up to 1,000), you type the bets in, then reveal and mark each team right or wrong. Turn it off in ☰ Menu → Settings.</p>
+      <p><b>💬 Check-In Wheel</b> (Activities) — a warm way to open group. Tap <b>Spin</b> (or <kbd>Space</kbd>) and the wheel lands on a slice like A Win, Energy, Mood Weather or Grateful, with a check-in question for whoever’s turn it is. <b>🔀 Different question</b> swaps it; <b>👉 Pass it on & spin</b> goes to the next person. “Pass” is always okay.</p>
       <p><b>🐈 Wandering cat</b> — every so often a little cat strolls along the bottom of the screen: chasing a butterfly, batting yarn, snacking or napping. He can’t be tapped and fades out whenever he’s in front of a button. Turn him off in Settings → Every game → Wandering cat.</p>
       <p><b>❄️ Falling snow</b> — Settings → Every game → Falling snow puts gentle snow over every screen. It never blocks a tap and doesn’t print.</p>
       <p><b>Getting around:</b> every game has <b>◀ Back</b> and <b>Next ▶</b> (or the <kbd>←</kbd> <kbd>→</kbd> keys) for questions, boards or puzzles, and the <b>☰ Menu</b> has 🏁 End game, 🏠 Quit to Home and ⏸ Pause. In Everyone-answers Trivia, going back to a scored question lets you fix who got it right.</p>
