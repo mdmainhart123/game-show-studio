@@ -58,7 +58,7 @@ App.screens.hotseatSetup = (el, opts = {}) => {
       <h1>🪑 Hot Seat</h1>
       ${d.trivia.length >= 10 ? `
       <div class="panel">
-        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines, and you can <b>walk away</b> with what you've won at any time.</p>
+        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines (three when the whole group plays: 50:50 and two Google Its), and you can <b>walk away</b> with what you've won at any time.</p>
         <label class="field"><span>Questions from</span><select class="input" id="hSrc">
           <option value="all" ${src === 'all' ? 'selected' : ''}>${esc(sources[0].label)}</option>
           ${Archive.options(sources.slice(1).map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
@@ -94,7 +94,11 @@ App.screens.hotseatPlay = (el, opts) => {
   const who = teams.find(t => t.id === opts.who);
   App.inGame = !!who;
   if (who) Scores.setActive(who.id);
-  let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false, google: false }, hidden = new Set(), timerId, left, paused = false, sT;
+  // Whole group (or no teams): Ask the Group / Phone a Peer don't fit, so two Google Its instead
+  const LIFE = who
+    ? [['hFifty', 'fifty'], ['hAsk', 'ask'], ['hPhone', 'phone'], ['hGoogle', 'google']]
+    : [['hFifty', 'fifty'], ['hGoogle', 'google'], ['hGoogle2', 'google2']];
+  let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false, google: false, google2: false }, hidden = new Set(), timerId, left, paused = false, sT;
   const L = ['A', 'B', 'C', 'D'];
   const won = () => qi > 0 ? ladder[qi - 1] : 0;
   const banked = () => { const m = safe.filter(n => n <= qi).pop(); return m ? ladder[m - 1] : 0; };
@@ -112,9 +116,10 @@ App.screens.hotseatPlay = (el, opts) => {
         <div class="hs-top">
           <div class="hs-lifelines">
             <button class="hs-life" id="hFifty" title="50:50 — remove two wrong answers">50:50</button>
-            <button class="hs-life" id="hAsk" title="Ask the Group — everyone votes">👥</button>
-            <button class="hs-life" id="hPhone" title="Phone a Peer — 30 seconds with one person">📞</button>
+            ${who ? `<button class="hs-life" id="hAsk" title="Ask the Group — everyone votes">👥</button>
+            <button class="hs-life" id="hPhone" title="Phone a Peer — 30 seconds with one person">📞</button>` : ''}
             <button class="hs-life" id="hGoogle" title="Google It — 30 seconds to look it up">🔍</button>
+            ${who ? '' : `<button class="hs-life" id="hGoogle2" title="Google It again — another 30 seconds to look it up">🔍</button>`}
           </div>
           <div class="hs-for" id="hFor"></div>
           <div class="spacer"></div>
@@ -150,7 +155,7 @@ App.screens.hotseatPlay = (el, opts) => {
     if (b) b.innerHTML = `<span>Won <b>${fmt(won())}</b></span><span>🛡 Safe <b>${fmt(banked())}</b></span>`;
   }
   function lifelines() {
-    [['hFifty', 'fifty'], ['hAsk', 'ask'], ['hPhone', 'phone'], ['hGoogle', 'google']].forEach(([id, k]) => { const b = $('#' + id, el); b.classList.toggle('used', used[k]); b.disabled = used[k] || phase !== 'ask'; });
+    LIFE.forEach(([id, k]) => { const b = $('#' + id, el); b.classList.toggle('used', used[k]); b.disabled = used[k] || phase !== 'ask'; });
     $('#hWalk', el).disabled = phase !== 'ask' || qi === 0;
   }
 
@@ -256,7 +261,7 @@ App.screens.hotseatPlay = (el, opts) => {
     if (hidden.has(pick)) pick = null;
     drawAnswers(); lifelines(); msg('✂️ 50:50 — two wrong answers are gone!');
   };
-  $('#hAsk', el).onclick = () => {
+  if (who) $('#hAsk', el).onclick = () => {
     if (used.ask || phase !== 'ask') return;
     used.ask = true; lifelines(); Sfx.ding();
     const votes = [0, 0, 0, 0];
@@ -277,7 +282,7 @@ App.screens.hotseatPlay = (el, opts) => {
     };
     draw();
   };
-  $('#hPhone', el).onclick = () => {
+  if (who) $('#hPhone', el).onclick = () => {
     if (used.phone || phase !== 'ask') return;
     used.phone = true; lifelines(); Sfx.ding();
     const over = $('#hOver', el); over.hidden = false;
@@ -288,9 +293,9 @@ App.screens.hotseatPlay = (el, opts) => {
     $('#hDone', over).onclick = end;
     pT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hPhoneClock', over), t, 30, false); if (t <= 0) { clearInterval(pT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
   };
-  $('#hGoogle', el).onclick = () => {
-    if (used.google || phase !== 'ask') return;
-    used.google = true; lifelines(); Sfx.ding();
+  const google = k => () => {
+    if (used[k] || phase !== 'ask') return;
+    used[k] = true; lifelines(); Sfx.ding();
     const over = $('#hOver', el); over.hidden = false;
     let t = 30, gT;
     over.innerHTML = `<div class="hs-pop hs-askpop"><h2>🔍 Google It</h2>
@@ -302,6 +307,8 @@ App.screens.hotseatPlay = (el, opts) => {
     $('#hDone', over).onclick = end;
     gT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hGoogleClock', over), t, 30, false); if (t <= 0) { clearInterval(gT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
   };
+  $('#hGoogle', el).onclick = google('google');
+  if (!who) $('#hGoogle2', el).onclick = google('google2');
   $('#hWalk', el).onclick = () => {
     if (phase !== 'ask' || qi === 0) return;
     confirmBox(`🚶 Walk away and take home ${fmt(won())}?`, 'Walk away').then(ok => { if (ok && phase === 'ask') gameOver('walk'); });
