@@ -2867,3 +2867,46 @@ body.theme-classic .er-clock { border-color: var(--gold); }
 .er-order .er-os { min-width: 56px; justify-content: center; }
 .er-lbl { position: relative; z-index: 3; }
 .er-room.any .fsel-panel { width: 340px; left: auto; right: 0; max-height: 360px; }
+/* ✨ MOTION START — screen fades, home entrance, score roll, podium rise, Calm mode
+   (Settings → Every game → Animations). Calm also turns on by itself when the computer asks for reduced motion. */
+#screen.scr-in { animation: scrIn .28s ease-out; }
+@keyframes scrIn { from { opacity: 0; } }
+
+.hm-card, .hm-act { animation: hmIn .42s cubic-bezier(.2,1.2,.4,1) backwards; animation-delay: calc(var(--i, 0) * 32ms); }
+@keyframes hmIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+.score-delta { position: fixed; z-index: 70; pointer-events: none; transform: translate(-50%, -100%);
+  font-weight: 800; font-size: 30px; padding: 2px 14px; border-radius: 999px; background: var(--tc, #2fd27a); color: #fff;
+  border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); text-shadow: 0 2px 0 rgba(0,0,0,.25);
+  animation: scoreFloat 1.35s ease-out forwards; }
+.score-delta.down { background: #5b5f6e; }
+@keyframes scoreFloat { 0% { opacity: 0; transform: translate(-50%, -60%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -110%) scale(1.08); }
+  25% { transform: translate(-50%, -110%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -190%); } }
+body.theme-classic .score-delta { border-color: #d4af6a; font-family: inherit; }
+
+.results h1 { animation: qzPop .5s cubic-bezier(.2,1.5,.4,1) backwards; }
+.podium .p .blk { transform-origin: 50% 100%; animation: podRise .6s cubic-bezier(.2,1.3,.4,1) backwards; animation-delay: var(--d, 0ms); }
+.podium .p .nm, .podium .p .sc { animation: podName .45s ease-out backwards; animation-delay: calc(var(--d, 0ms) + 450ms); }
+.results .others { animation: podName .45s ease-out backwards; animation-delay: var(--d, 0ms); }
+@keyframes podRise { from { transform: scaleY(0); } }
+@keyframes podName { from { opacity: 0; transform: translateY(-16px); } }
+
+/* Calm: keep gentle fades, drop bounces, shakes and fast pulses (colour cues stay) */
+body.motion-calm .hm-card, body.motion-calm .hm-act { animation: scrIn .3s ease-out backwards; animation-delay: 0ms; }
+body.motion-calm .score-delta { animation: scoreCalm 1.3s ease-out forwards; }
+@keyframes scoreCalm { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; } }
+body.motion-calm .podium .p .blk, body.motion-calm .podium .p .nm, body.motion-calm .podium .p .sc,
+body.motion-calm .results .others, body.motion-calm .results h1 { animation: scrIn .5s ease-out backwards; animation-delay: 0ms; }
+body.motion-calm :is(.timer.low .num, .final-clock.low, .bonus-clock.low, .dr-clock.low, .steal-banner, .pc.low, .pc.crit,
+  .tm-clock.last, .hs-ans.locked, .hs-ladder li.now, .hs-ladder li.climb, .flip-card .front, .qz-art span, .si-talk, .ch-mime,
+  .wheel-box.bust, .wr.shake, .puzzle .cell.slot.bad, body .puzzle.wof .cell.l.slot.bad, .team-chip.bump .tscore, .turn-pill.pop) { animation: none; }
+body.motion-calm .pz-frame.party::before { animation: marquee 1.2s linear infinite; }
+body.motion-calm :is(.dd-splash, .final-title, .bonus-title, .qz-shape, .qz-shape.dia, .mf-stamp) { animation-name: scrIn; animation-timing-function: ease-out; }
+/* ✨ MOTION END */
+/* 🔐 Escape Room in Calm mode: gentle fades only */
+body.motion-calm .er :is(.er-badge, .er-room.on .ic, .er-story-ic, .er-win-ic, .er-shelf .note, .er-door.ready .er-art, .er-hintbtn.nudge, .er-clock) { animation: none !important; }
+body.motion-calm .er :is(.er-shake, .er-slot.got, .er-wheels.win .win, .er-a.right, .er-nw.done .sl, .er-note.win, .er-dials i.pop, .er-obj.solved .er-badge) { animation: scrIn .4s ease-out; }
+body.motion-calm .er-pop.zoom, body.motion-calm .er-pop.story .er-card { animation: scrIn .3s ease-out; }
+body.motion-calm .er-wheel .l { animation: none !important; }
+body.motion-calm .er-token { transition-duration: .5s; box-shadow: none; }
+body.motion-calm .er-door .slab { transition-duration: 1s; }
