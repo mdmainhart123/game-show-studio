@@ -3,7 +3,7 @@ const WEDGES = [500, 900, 700, 300, 800, 'BANKRUPT', 600, 400, 'MYSTERY', 'LOSE 
 // 🎁 Mystery wedge: plays as 1,000 per letter; after a correct consonant the team may give up
 // those points to flip it — 50/50 JACKPOT (+2,500) or BANKRUPT. Once flipped, it's a plain 1,000.
 const MYSTERY_VALUE = 1000, JACKPOT = 2500;
-// Special wedges. Classic & Playful: FREE PLAY + STEAL. Recovery: FREE PLAY + PAY IT FORWARD + GRATITUDE.
+// Special wedges: FREE PLAY + STEAL (Pay It Forward / Gratitude came from the retired Recovery look).
 const FREE_PLAY_VALUE = 500, STEAL_AMOUNT = 500, PAY_FORWARD = 300, GRATITUDE_POINTS = 500, BONUS_PRIZE = 2000;
 const SPECIAL_WEDGES = {
   'FREE PLAY': { label: '🔓 FREE PLAY', bg: '#13a07a' },
@@ -45,14 +45,12 @@ function wedgesFor(look, teamCount = 2) {
   const w = WEDGES.slice();
   w[3] = 'FREE PLAY';                       // replaces a 300
   w[6] = 'WILD CARD'; w[11] = 'DOUBLE PLAY'; w[21] = 'JACKPOT'; w[23] = 'EXPRESS'; // replace 600, 500, 400, 300
-  if (look === 'recovery') { w[18] = 'PAY IT FORWARD'; w[13] = 'GRATITUDE'; } // replace a 350 and a 300
-  else w[18] = 'STEAL';                     // replaces a 350
+  w[18] = 'STEAL';                          // replaces a 350
   if (teamCount < 2) w.forEach((x, k) => { if (x === 'STEAL' || x === 'PAY IT FORWARD') w[k] = 'BONUS'; }); // no one to steal from or give to
   if (teamCount < 2) w[w.indexOf('LOSE A TURN')] = 2500; // no one to pass the turn to: a big-money wedge instead
   return w;
 }
 const WEDGE_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#12b5cf'];
-const WEDGE_COLORS_RECOVERY = ['#e8896f', '#4fa3a5', '#f2c46d', '#7fb685', '#9b8ec4', '#e5a46b', '#6fb7d6'];
 const WEDGE_COLORS_CLASSIC = ['#8c3a4d', '#2f5687', '#9a7a32', '#3d7356', '#5d4a86', '#9c5f30', '#2f6f7c'];
 // Bright TV game-show wedge colours (Classic & Playful looks)
 const WEDGE_COLORS_SHOW = ['#e3262f', '#f5c518', '#1e6fd9', '#f07c1d', '#8a3fb5', '#1fa05a', '#e23d8e', '#17a2c6'];
@@ -248,16 +246,16 @@ App.screens.wheelPlay = (el, puzzles) => {
   // ---------- wheel drawing ----------
   function drawWheel() {
     const cx = 450, cy = 450, r = 408, rim = 440;
-    const pal = App.look === 'recovery' ? WEDGE_COLORS_RECOVERY : WEDGE_COLORS_SHOW;
+    const pal = WEDGE_COLORS_SHOW;
     ctx.clearRect(0, 0, 900, 900);
     // outer rim with a ring of light bulbs
-    const rg = ctx.createRadialGradient(cx, cy, r, cx, cy, rim), rec = App.look === 'recovery';
-    rg.addColorStop(0, rec ? '#3a2a10' : '#1a1050'); rg.addColorStop(0.5, rec ? '#e9c98c' : '#7d6bff'); rg.addColorStop(1, rec ? '#5a4214' : '#24156b');
+    const rg = ctx.createRadialGradient(cx, cy, r, cx, cy, rim);
+    rg.addColorStop(0, '#1a1050'); rg.addColorStop(0.5, '#7d6bff'); rg.addColorStop(1, '#24156b');
     ctx.beginPath(); ctx.arc(cx, cy, rim, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill();
     for (let b = 0; b < 48; b++) {
       const a = (b / 48) * Math.PI * 2, on = (b + bulbs) % 2 === 0;
       ctx.beginPath(); ctx.arc(cx + Math.cos(a) * (r + 16), cy + Math.sin(a) * (r + 16), 7, 0, Math.PI * 2);
-      ctx.fillStyle = on ? (rec ? '#fff6c4' : '#e6f4ff') : (rec ? '#7a6230' : '#3d2f9c'); ctx.shadowColor = on ? (rec ? '#ffe680' : '#8fd0ff') : 'transparent'; ctx.shadowBlur = on ? 14 : 0; ctx.fill();
+      ctx.fillStyle = on ? '#e6f4ff' : '#3d2f9c'; ctx.shadowColor = on ? '#8fd0ff' : 'transparent'; ctx.shadowBlur = on ? 14 : 0; ctx.fill();
     }
     ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
     W.forEach((w, i) => {

@@ -7,7 +7,7 @@
   function render(s) {
     if (!s || s.ts < lastTs) return;
     lastTs = s.ts;
-    document.body.className = s.look === 'recovery' ? 'theme-recovery' : s.look === 'playful' ? '' : 'theme-classic';
+    document.body.className = s.look === 'playful' ? '' : 'theme-classic';
     $('game').textContent = s.game || 'Game Show Studio';
     const t = $('team');
     if (s.team) { t.classList.remove('hidden'); t.textContent = s.team; t.style.setProperty('--tc', s.teamColor || '#555'); }
