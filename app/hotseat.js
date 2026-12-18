@@ -58,7 +58,7 @@ App.screens.hotseatSetup = (el, opts = {}) => {
       <h1>🪑 Hot Seat</h1>
       ${d.trivia.length >= 10 ? `
       <div class="panel">
-        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines (three when the whole group plays: 50:50 and two Google Its), and you can <b>walk away</b> with what you've won at any time.</p>
+        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines (five when the whole group plays), and you can <b>walk away</b> with what you've won at any time.</p>
         <label class="field"><span>Questions from</span><select class="input" id="hSrc">
           <option value="all" ${src === 'all' ? 'selected' : ''}>${esc(sources[0].label)}</option>
           ${Archive.options(sources.slice(1).map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
@@ -94,11 +94,12 @@ App.screens.hotseatPlay = (el, opts) => {
   const who = teams.find(t => t.id === opts.who);
   App.inGame = !!who;
   if (who) Scores.setActive(who.id);
-  // Whole group (or no teams): Ask the Group / Phone a Peer don't fit, so two Google Its instead
+  // Whole group (or no teams): Ask the Group / Phone a Peer don't fit a room that shouts answers
+  // together, so the group gets Switch the Question, Silent Vote and Quiet Voice instead
   const LIFE = who
     ? [['hFifty', 'fifty'], ['hAsk', 'ask'], ['hPhone', 'phone'], ['hGoogle', 'google']]
-    : [['hFifty', 'fifty'], ['hGoogle', 'google'], ['hGoogle2', 'google2']];
-  let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false, google: false, google2: false }, hidden = new Set(), timerId, left, paused = false, sT;
+    : [['hFifty', 'fifty'], ['hGoogle', 'google'], ['hSwitch', 'swap'], ['hSilent', 'silent'], ['hQuiet', 'quiet']];
+  let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false, google: false, swap: false, silent: false, quiet: false }, hidden = new Set(), timerId, left, paused = false, sT;
   const L = ['A', 'B', 'C', 'D'];
   const won = () => qi > 0 ? ladder[qi - 1] : 0;
   const banked = () => { const m = safe.filter(n => n <= qi).pop(); return m ? ladder[m - 1] : 0; };
@@ -119,7 +120,9 @@ App.screens.hotseatPlay = (el, opts) => {
             ${who ? `<button class="hs-life" id="hAsk" title="Ask the Group — everyone votes">👥</button>
             <button class="hs-life" id="hPhone" title="Phone a Peer — 30 seconds with one person">📞</button>` : ''}
             <button class="hs-life" id="hGoogle" title="Google It — 30 seconds to look it up">🔍</button>
-            ${who ? '' : `<button class="hs-life" id="hGoogle2" title="Google It again — another 30 seconds to look it up">🔍</button>`}
+            ${who ? '' : `<button class="hs-life" id="hSwitch" title="Switch the Question — swap it for a new one worth the same">🔄</button>
+            <button class="hs-life" id="hSilent" title="Silent Vote — everyone holds up 1–4 fingers at once">🤫</button>
+            <button class="hs-life" id="hQuiet" title="Quiet Voice — someone who hasn't answered yet makes the call">🎤</button>`}
           </div>
           <div class="hs-for" id="hFor"></div>
           <div class="spacer"></div>
@@ -261,16 +264,16 @@ App.screens.hotseatPlay = (el, opts) => {
     if (hidden.has(pick)) pick = null;
     drawAnswers(); lifelines(); msg('✂️ 50:50 — two wrong answers are gone!');
   };
-  if (who) $('#hAsk', el).onclick = () => {
-    if (used.ask || phase !== 'ask') return;
-    used.ask = true; lifelines(); Sfx.ding();
+  const poll = (k, title, how, says) => () => {
+    if (used[k] || phase !== 'ask') return;
+    used[k] = true; lifelines(); Sfx.ding();
     const votes = [0, 0, 0, 0];
     const over = $('#hOver', el); over.hidden = false;
     const draw = () => {
       const tot = votes.reduce((a, b) => a + b, 0) || 1;
-      over.innerHTML = `<div class="hs-pop hs-askpop"><h2>👥 Ask the Group</h2>
+      over.innerHTML = `<div class="hs-pop hs-askpop"><h2>${title}</h2>
         <div class="hs-askq">${esc(q.question)}</div>
-        <p>Show of hands — tap a bar to count each vote.</p>
+        <p>${how}</p>
         <div class="hs-poll">${L.map((l, i) => hidden.has(i) ? '' : `
           <div class="hs-pollcol"><button class="hs-bar" data-i="${i}"><span class="hs-bar-fill" style="height:${Math.round(votes[i] / tot * 100)}%"></span>
           <span class="hs-bar-n">${votes[i]}</span><span class="hs-bar-l">${l}</span></button>
@@ -278,9 +281,38 @@ App.screens.hotseatPlay = (el, opts) => {
         <div class="hs-pop-btns"><button class="btn ghost" id="hReset">Reset</button><button class="btn lg pink" id="hDone">Done ✓</button></div></div>`;
       $$('.hs-bar', over).forEach(b => b.onclick = () => { votes[+b.dataset.i]++; Sfx.click(); draw(); });
       $('#hReset', over).onclick = () => { votes.fill(0); draw(); };
-      $('#hDone', over).onclick = () => { over.hidden = true; const tot = votes.reduce((a, b) => a + b, 0); if (tot) msg(`👥 The group says: ${L.map((l, i) => hidden.has(i) ? '' : `<b>${l}</b> ${Math.round(votes[i] / tot * 100)}%`).filter(Boolean).join(' · ')}`); };
+      $('#hDone', over).onclick = () => { over.hidden = true; const tot = votes.reduce((a, b) => a + b, 0); if (tot) msg(`${says}: ${L.map((l, i) => hidden.has(i) ? '' : `<b>${l}</b> ${Math.round(votes[i] / tot * 100)}%`).filter(Boolean).join(' · ')}`); };
     };
     draw();
+  };
+  if (who) $('#hAsk', el).onclick = poll('ask', '👥 Ask the Group', 'Show of hands — tap a bar to count each vote.', '👥 The group says');
+  if (!who) $('#hSilent', el).onclick = poll('silent', '🤫 Silent Vote',
+    'No talking! On the count of three, everyone holds up fingers at once: <b>1 = A · 2 = B · 3 = C · 4 = D</b>. Tap a bar to count each vote.', '🤫 The silent vote');
+  // Quiet Voice: someone who hasn't answered yet gets 20 seconds to make the call
+  if (!who) $('#hQuiet', el).onclick = () => {
+    if (used.quiet || phase !== 'ask') return;
+    used.quiet = true; lifelines(); Sfx.ding();
+    const over = $('#hOver', el); over.hidden = false;
+    let t = 20, qT;
+    over.innerHTML = `<div class="hs-pop hs-askpop"><h2>🎤 Quiet Voice</h2>
+      <div class="hs-askq">${esc(q.question)}</div>
+      <p>Pick someone who hasn't answered yet. They have 20 seconds to make the call — and the room backs them up!</p>
+      ${RingClock.html('hQuietClock', 20)}<div class="hs-pop-btns"><button class="btn lg pink" id="hDone">Done ✓</button></div></div>`;
+    const end = () => { clearInterval(qT); over.hidden = true; msg('🎤 Their call — tap that answer, then 🔒 Final answer!'); };
+    $('#hDone', over).onclick = end;
+    qT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hQuietClock', over), t, 20, false); if (t <= 0) { clearInterval(qT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
+  };
+  // Switch the Question: a fresh question worth the same amount (same set and level when possible)
+  if (!who) $('#hSwitch', el).onclick = () => {
+    if (used.swap || phase !== 'ask') return;
+    const taken = new Set(opts.qs.map(x => x.id)), T = App.data.trivia.filter(x => !taken.has(x.id));
+    const sets = q.sets || [], same = x => (x.sets || []).some(n => sets.includes(n));
+    const pool = [T.filter(x => same(x) && (x.lvl || 0) === (q.lvl || 0)), T.filter(same), T].find(p => p.length);
+    if (!pool) { toast('No other questions to switch to.', true); return; }
+    used.swap = true; Sfx.ding();
+    opts.qs[qi] = shuffle(pool)[0];
+    ask();
+    msg('🔄 Switched! Here\'s a new question for the same amount.');
   };
   if (who) $('#hPhone', el).onclick = () => {
     if (used.phone || phase !== 'ask') return;
@@ -308,7 +340,6 @@ App.screens.hotseatPlay = (el, opts) => {
     gT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hGoogleClock', over), t, 30, false); if (t <= 0) { clearInterval(gT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
   };
   $('#hGoogle', el).onclick = google('google');
-  if (!who) $('#hGoogle2', el).onclick = google('google2');
   $('#hWalk', el).onclick = () => {
     if (phase !== 'ask' || qi === 0) return;
     confirmBox(`🚶 Walk away and take home ${fmt(won())}?`, 'Walk away').then(ok => { if (ok && phase === 'ask') gameOver('walk'); });
