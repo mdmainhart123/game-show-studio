@@ -1,0 +1,567 @@
+// 🔐 Escape Room — the whole group works together against the clock. Three locks open at once
+// (word lock, trivia safe, Myth or Fact light switches); solving all three unchains the bookshelf
+// (a scrambled note). Each lock drops one piece of the door code, marked with a symbol; the door
+// shows the symbols in order. Enter the code, the door swings open, everyone escaped.
+// Rooms are built from a topic set that's already in the app (words, trivia, phrases, myths).
+// No points, no losing: when time runs out the host can add 5 more minutes.
+
+// Story rooms: a set name → its story and a code word that fits the topic.
+const ER_ROOMS = [
+  { set: 'Intrusive Thoughts', name: 'The Thought Lab', ic: '🧪', code: 'PASS',
+    story: 'A scientist locked up the lab and left their notes behind. Everything they learned about how thoughts work is the key out. Thoughts come and go, and so can you!',
+    win: 'Just like a thought: you noticed it, worked with it, and let it pass.' },
+  { set: 'Winter SAD', name: 'The Winter Cabin', ic: '🏔️', code: 'GLOW', snow: true,
+    story: 'Snowed in at a mountain cabin! Find the light, the warmth and the routines that get you out before dark.',
+    win: 'You found your glow, even in the middle of winter.' },
+  { set: 'Hope and the Future', name: 'The Time Capsule', ic: '⏳', code: 'HOPE',
+    story: 'Your future self locked you inside the time capsule room and left one note: "Everything you need is already in here."',
+    win: 'Your future self knew you could do it.' },
+  { set: 'New Year, New Intentions', name: 'The Countdown Room', ic: '🎆', code: '2027',
+    story: 'The clock is ticking toward midnight. Open every lock to ring in the new year on the other side of the door.',
+    win: 'Happy New Year! You started it as a team.' },
+  { set: 'Christmas', name: 'The Holiday Workshop', ic: '🎁', code: 'GIFT', snow: true,
+    story: 'The elves locked the workshop for the night with the last gifts still inside. Crack the codes and deliver some cheer!',
+    win: 'The gifts are out the door. Nice teamwork!' },
+];
+// Myth or Fact uses slightly different topic names than the question sets.
+const ER_MYTH_CAT = {
+  'Intrusive Thoughts': "Thoughts Aren't Facts", 'Winter SAD': 'Winter Wellness', 'New Year, New Intentions': 'New Year Intentions',
+  'Inner Critics': 'Inner Critic & Self-Kindness', 'Holiday Cash': 'Holiday Money', 'Stressful Holiday Moments': 'Holiday Coping',
+  'Peer Pressure & Recovery': 'Peer Pressure', 'AI Utilization for Good': 'AI for Good', 'The Science of Leisure': 'Science of Leisure',
+  'Early Warning System': 'Early Warning Signs', 'Nutritional Values': 'Food & Nutrition', 'Loneliness': 'Staying Connected',
+  'Toxic Relationships': 'Healthy Relationships',
+};
+// the four locks that give a code piece, each with its own symbol + colour
+const ER_LOCKS = [
+  { k: 'drawer', name: 'Desk Drawer', what: 'Word lock', sym: '▲', col: '#ff8a3d' },
+  { k: 'safe', name: 'Wall Safe', what: 'Trivia safe', sym: '●', col: '#3d9bff' },
+  { k: 'lights', name: 'Light Switches', what: 'Myth or Fact', sym: '■', col: '#3ee08f' },
+  { k: 'shelf', name: 'Bookshelf', what: 'Scrambled note', sym: '★', col: '#ffd23f' },
+];
+const ER_HINT_AFTER = 180; // seconds on one lock before "Want a hint?" pops up
+
+const erNorm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const erInSet = (k, set) => (App.data[k] || []).filter(x => (x.sets || []).includes(set));
+const erWords = set => erInSet('words', set).filter(w => /^[A-Za-z]{5}$/.test(w.word || ''));
+const erTrivia = set => erInSet('trivia', set).filter(q => q.question && q.answer && (q.wrong || []).filter(Boolean).length >= 1);
+const erPhrases = set => erInSet('wheel', set).filter(p => {
+  const ws = String(p.phrase || '').toUpperCase().split(/\s+/).filter(Boolean);
+  return ws.length >= 2 && ws.length <= 5 && ws.every(w => /^[A-Z'\-]+$/.test(w) && w.length <= 10) && ws.join('').length <= 24 && ws.some(w => w.length >= 3);
+});
+function erMyths(set) {
+  const M = window.GS_ACTIVITIES?.myths || [];
+  const want = ER_MYTH_CAT[set] || set, n = erNorm(want);
+  const mine = M.filter(m => erNorm(m.cat) === n);
+  return mine.length >= 4 ? mine : M.filter(m => !/christmas|holiday/i.test(m.cat) || /christmas|holiday/i.test(set));
+}
+// every set that has enough material for a full room
+function erSets() {
+  const names = new Set();
+  ['words', 'trivia', 'wheel'].forEach(k => (App.data[k] || []).forEach(x => (x.sets || []).forEach(s => names.add(s))));
+  return [...names].filter(s => erWords(s).length && erTrivia(s).length >= 3 && erPhrases(s).length).sort((a, b) => a.localeCompare(b));
+}
+const erRoomFor = set => ER_ROOMS.find(r => r.set === set) || {
+  set, name: `The ${set} Room`, ic: '🔐', code: null,
+  story: `The door just locked behind you! Everything you need to get out is hidden in this room, and every clue connects to today's topic: ${set}.`,
+  win: 'You worked it out together. Great teamwork!',
+};
+const erTime = s => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, '0')}`;
+
+// ---------------------------------------------------------------- setup
+App.screens.escapeSetup = (el) => {
+  const s = App.data.settings, sets = erSets();
+  const rooms = ER_ROOMS.filter(r => sets.includes(r.set));
+  let pick = sets.includes(s.erSet) ? s.erSet : (rooms[0]?.set || sets[0] || '');
+  const others = sets.filter(x => !rooms.some(r => r.set === x));
+  el.innerHTML = `
+    <div class="setup er-setup">
+      <h1>🔐 Escape Room</h1>
+      <p class="er-tag">Work together to open every lock and escape before time runs out!</p>
+      ${sets.length ? `
+      <div class="er-rooms">
+        ${rooms.map(r => `<button class="er-room" data-set="${esc(r.set)}"><span class="ic">${r.ic}</span><b>${esc(r.name)}</b><small>${esc(r.set)}</small></button>`).join('')}
+        <label class="er-room any" data-set=""><span class="ic">🗝️</span><b>Any topic</b>
+          <select class="input" id="erAny"><option value="">Pick a topic…</option>${Archive.options(others.map(x => ({ value: x, label: x, name: x, selected: x === pick })))}</select></label>
+      </div>
+      <div class="er-go">
+        <label class="field"><span>Time</span><select class="input" id="erMin">
+          ${[15, 20, 30].map(m => `<option value="${m}" ${m === (s.erMin || 20) ? 'selected' : ''}>${m} minutes</option>`).join('')}</select></label>
+        <button class="btn xl pink" id="go">Enter the room ▶</button>
+      </div>
+      <div class="hint">Everyone plays together. A volunteer taps the answers while the group calls out ideas. Stuck? Every lock has 💡 hints.</div>`
+      : `<div class="panel"><p style="font-size:20px">Escape Room builds its rooms from your question sets. Add a set with Word Guess words, trivia and Spin &amp; Solve puzzles to play.</p></div>`}
+    </div>`;
+  if (!sets.length) return;
+  const mark = () => {
+    $$('.er-room', el).forEach(b => b.classList.toggle('on', !!b.dataset.set && b.dataset.set === pick));
+    $('.er-room.any', el).classList.toggle('on', others.includes(pick));
+  };
+  $$('button.er-room', el).forEach(b => b.onclick = () => { Sfx.click(); pick = b.dataset.set; mark(); });
+  $('#erAny', el).onchange = e => { if (e.target.value) { pick = e.target.value; Sfx.click(); mark(); } };
+  mark();
+  $('#go', el).onclick = () => {
+    if (!pick) return toast('Pick a room or a topic first', true);
+    s.erSet = pick; s.erMin = +$('#erMin', el).value; App.save();
+    App.show('escapePlay', { set: pick, minutes: s.erMin });
+  };
+};
+
+// ---------------------------------------------------------------- the room
+App.screens.escapePlay = (el, opts) => {
+  const set = opts.set, room = erRoomFor(set);
+  // ---- build the puzzles from the set
+  const word = shuffle(erWords(set))[0], W = word.word.toUpperCase();
+  const qs = shuffle(erTrivia(set)).slice(0, 3);
+  const myths = (() => { const all = shuffle(erMyths(set)), f = all.filter(m => m.fact), m = all.filter(m => !m.fact); const pick = [...m.slice(0, 2), ...f.slice(0, 2)]; return shuffle(pick.length === 4 ? pick : all.slice(0, 4)); })();
+  const phrase = shuffle(erPhrases(set))[0], P = phrase.phrase.toUpperCase().split(/\s+/);
+  // a matching Quiz Board clue makes a nicer word-lock clue than the set name
+  const wordClue = (() => {
+    const b = (App.data.board || []).find(c => erNorm(c.answer) === erNorm(W));
+    if (b) return b.clue;
+    const t = (App.data.trivia || []).find(q => erNorm(q.answer) === erNorm(W));
+    if (t) return t.question;
+    return word.hint && erNorm(word.hint) !== erNorm(set) ? word.hint : '';
+  })();
+  // ---- the door code: symbols in a random order on the door; each lock gives the piece for its symbol
+  const doorOrder = shuffle(ER_LOCKS.map(l => l.k));
+  const code = room.code || Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join('');
+  const digits = /^\d+$/.test(code);
+  const piece = {}; doorOrder.forEach((k, i) => { piece[k] = code[i]; });
+  const L = k => ER_LOCKS.find(l => l.k === k);
+
+  const st = { solved: {}, hints: {}, open: null, openSince: 0, onLock: {}, total: opts.minutes * 60, left: opts.minutes * 60, last: Date.now(), running: false, over: false, shared: false };
+  App.gameBar({ title: `${room.ic} ${esc(room.name)}`, extra: `<span class="er-clock" id="erClock">${erTime(st.left)}</span>`, endAction: async () => { if (await confirmBox('Leave the room? The game will end.', 'Leave')) App.show('escapeSetup'); } });
+
+  el.innerHTML = `
+    <div class="er ${room.snow ? 'snowy' : ''}">
+      <div class="er-scene" id="erScene">
+        <div class="er-wall"></div><div class="er-floor"></div>
+        <div class="er-lamp" id="erLamp"><i></i><b></b></div>
+        <div class="er-dark" id="erDark"></div>
+
+        <button class="er-obj er-desk" data-k="drawer" style="--lc:${L('drawer').col}">
+          <span class="er-art"><span class="top"></span><span class="drawer"><i></i></span><span class="leg l"></span><span class="leg r"></span><span class="er-plant">🪴</span></span>
+          <span class="er-badge">${L('drawer').sym}</span><span class="er-lbl">Desk Drawer<small>Word lock</small></span></button>
+
+        <button class="er-obj er-safe" data-k="safe" style="--lc:${L('safe').col}">
+          <span class="er-art"><span class="door"><span class="dial"></span><span class="lights"><i></i><i></i><i></i></span></span></span>
+          <span class="er-badge">${L('safe').sym}</span><span class="er-lbl">Wall Safe<small>Trivia</small></span></button>
+
+        <button class="er-obj er-switch" data-k="lights" style="--lc:${L('lights').col}">
+          <span class="er-art"><span class="plate"><i></i><i></i><i></i><i></i></span></span>
+          <span class="er-badge">${L('lights').sym}</span><span class="er-lbl">Light Switches<small>Myth or Fact</small></span></button>
+
+        <button class="er-obj er-window" data-k="window">
+          <span class="er-art"><span class="sky"><span class="sun"></span><span class="flakes"></span></span><span class="bars"></span></span>
+          <span class="er-badge bonus">+2</span><span class="er-lbl">Window<small>Bonus time</small></span></button>
+
+        <button class="er-obj er-shelf locked" data-k="shelf" style="--lc:${L('shelf').col}">
+          <span class="er-art"><span class="row">${'<i></i>'.repeat(6)}</span><span class="row">${'<i></i>'.repeat(5)}<span class="note">📜</span></span><span class="row">${'<i></i>'.repeat(6)}</span>
+            <span class="chain a"></span><span class="chain b"></span><span class="padlock">🔒</span></span>
+          <span class="er-badge">${L('shelf').sym}</span><span class="er-lbl">Bookshelf<small id="erShelfSub">Opens after 3 locks</small></span></button>
+
+        <button class="er-obj er-door" data-k="door">
+          <span class="er-art"><span class="slab"><span class="panel1"></span><span class="panel2"></span><span class="knob"></span>
+            <span class="syms">${doorOrder.map(k => `<i style="color:${L(k).col}">${L(k).sym}</i>`).join('')}</span></span><span class="glow"></span></span>
+          <span class="er-lbl">Exit Door<small>Enter the code</small></span></button>
+      </div>
+      <div class="er-bar">
+        <button class="btn ghost sm" id="erStory">📜 Story</button>
+        <div class="er-code" id="erCode">${ER_LOCKS.map(l => `<div class="er-slot" data-k="${l.k}" style="--lc:${l.col}"><span class="sym">${l.sym}</span><b>?</b></div>`).join('')}</div>
+        <div class="er-prog" id="erProg">0 of 4 pieces found</div>
+      </div>
+      <div class="er-pop" id="erPop" hidden></div>
+    </div>`;
+  const scene = $('#erScene', el), pop = $('#erPop', el);
+
+  // ---- clock
+  const clockEl = () => $('#erClock');
+  const tickT = setInterval(() => {
+    const now = Date.now(), dt = (now - st.last) / 1000; st.last = now;
+    if (!st.running || st.over) return;
+    st.left -= dt;
+    if (st.open && !st.solved[st.open]) st.onLock[st.open] = (st.onLock[st.open] || 0) + dt;
+    const c = clockEl();
+    if (c) {
+      c.textContent = erTime(Math.ceil(Math.max(0, st.left)));
+      c.classList.toggle('low', st.left <= 60);
+      if (st.left <= 10 && st.left > 0 && Math.ceil(st.left) !== st.lastTick) { st.lastTick = Math.ceil(st.left); Sfx.tick(); c.classList.remove('beat'); void c.offsetWidth; c.classList.add('beat'); }
+    }
+    if (st.open && !st.solved[st.open] && (st.onLock[st.open] || 0) >= ER_HINT_AFTER) $('#erHint', pop)?.classList.add('nudge');
+    if (st.left <= 0) timeUp();
+  }, 250);
+
+  // ---- story card (also the intro)
+  function story(first) {
+    st.running = false;
+    pop.hidden = false; pop.className = 'er-pop story';
+    pop.innerHTML = `<div class="er-card er-story">
+      <div class="er-story-ic">${room.ic}</div>
+      <h2>${esc(room.name)}</h2>
+      <p>${esc(room.story)}</p>
+      <ul class="er-how">
+        <li><b>Tap anything with a symbol</b> to open its lock. Three are open now; the bookshelf unlocks after them.</li>
+        <li>Each lock gives one <b>piece of the code</b>. The door shows which symbol goes where.</li>
+        <li>Open the <b>window</b> any time to share and win 2 extra minutes.</li>
+      </ul>
+      <button class="btn xl pink" id="erBegin">${first ? `Start the clock: ${opts.minutes}:00 ▶` : 'Back to the room ▶'}</button></div>`;
+    $('#erBegin', pop).onclick = () => { Sfx.click(); closePop(); st.running = true; st.last = Date.now(); if (first) { scene.classList.add('awake'); Sfx.whoosh(); } };
+  }
+  $('#erStory', el).onclick = () => { if (!st.over) story(false); };
+
+  // ---- objects
+  $$('.er-obj', scene).forEach(b => b.onclick = () => {
+    if (st.over) return;
+    const k = b.dataset.k;
+    if (k === 'shelf' && !shelfOpen()) { Sfx.noLetter(); shake(b); toast('Chained shut! Open the other three locks first.'); return; }
+    if (st.solved[k] && k !== 'window') { Sfx.click(); toast(`Already open: that piece is ${L(k)?.sym || ''} ${piece[k] || ''}`); return; }
+    Sfx.click(); openLock(k, b);
+  });
+  const shelfOpen = () => ['drawer', 'safe', 'lights'].every(k => st.solved[k]);
+  function shake(n) { n.classList.remove('er-shake'); void n.offsetWidth; n.classList.add('er-shake'); }
+
+  function openLock(k, from) {
+    st.open = k;
+    const r = from.getBoundingClientRect(), pr = el.querySelector('.er').getBoundingClientRect();
+    pop.style.setProperty('--ox', `${r.left + r.width / 2 - pr.left}px`);
+    pop.style.setProperty('--oy', `${r.top + r.height / 2 - pr.top}px`);
+    pop.hidden = false; pop.className = 'er-pop zoom';
+    const lock = L(k);
+    const head = (title, sub) => `<div class="er-head"><span class="er-hsym" style="color:${lock ? lock.col : 'var(--yellow)'}">${lock ? lock.sym : (k === 'door' ? '🚪' : '🪟')}</span>
+      <div><h2>${title}</h2><small>${sub}</small></div><div class="spacer"></div>
+      ${k === 'window' || k === 'door' ? '' : `<button class="btn ghost sm er-hintbtn" id="erHint">💡 Hint <span id="erHintN"></span></button>`}
+      <button class="btn ghost sm" id="erBack">✕ Back to room</button></div>`;
+    const builders = { drawer: drawerLock, safe: safeLock, lights: lightsLock, shelf: shelfLock, window: windowCard, door: doorLock };
+    pop.innerHTML = `<div class="er-card er-lock-${k}">${head(...({
+      drawer: ['Desk Drawer', 'A 5-letter word lock. Roll the letters to spell a word about ' + esc(set) + '.'],
+      safe: ['Wall Safe', 'Answer 3 questions to light every dial.'],
+      lights: ['Light Switches', 'Set each switch to MYTH or FACT, then test the lights.'],
+      shelf: ['Bookshelf', 'The note is scrambled! Unscramble each word.'],
+      window: ['The Window', 'Share as a group and win 2 extra minutes.'],
+      door: ['Exit Door', 'Enter the code in the order the door shows.'],
+    }[k]))}<div class="er-body" id="erBody"></div></div>`;
+    $('#erBack', pop).onclick = () => { Sfx.click(); closePop(); };
+    builders[k]($('#erBody', pop));
+    paintHint();
+  }
+  function closePop() { pop.hidden = true; pop.className = 'er-pop'; pop.innerHTML = ''; st.open = null; HostView.set({ game: '🔐 Escape Room', meta: room.name, answer: `Door code: ${code}` }); }
+  function paintHint() {
+    const b = $('#erHint', pop); if (!b) return;
+    const used = st.hints[st.open] || 0;
+    $('#erHintN', pop).textContent = `${3 - used} left`;
+    b.disabled = used >= 3 || st.solved[st.open];
+    b.onclick = () => { if (b.disabled) return; st.hints[st.open] = used + 1; b.classList.remove('nudge'); st.onLock[st.open] = 0; Sfx.reveal(); hintFns[st.open]?.(used + 1); paintHint(); };
+  }
+  const hintFns = {};
+
+  // ---- a lock is solved: piece flies to the code bar
+  function solve(k, done) {
+    if (st.solved[k]) return;
+    st.solved[k] = true;
+    Sfx.correct();
+    const obj = $(`.er-obj[data-k="${k}"]`, scene);
+    obj.classList.add('solved');
+    setTimeout(() => { done?.(); }, 0);
+    setTimeout(() => {
+      if (st.open === k) closePop();
+      flyPiece(k);
+    }, 1500);
+  }
+  function flyPiece(k) {
+    const obj = $(`.er-obj[data-k="${k}"] .er-badge`, scene), slot = $(`.er-slot[data-k="${k}"]`, el), lock = L(k);
+    const a = obj.getBoundingClientRect(), b = slot.getBoundingClientRect();
+    const t = document.createElement('div');
+    t.className = 'er-token'; t.style.setProperty('--lc', lock.col);
+    t.innerHTML = `<span class="sym">${lock.sym}</span><b>${esc(piece[k])}</b>`;
+    t.style.left = a.left + a.width / 2 + 'px'; t.style.top = a.top + a.height / 2 + 'px';
+    document.body.appendChild(t);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      t.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(1)`;
+    }));
+    setTimeout(() => {
+      t.remove(); Sfx.bell();
+      slot.classList.add('got'); $('b', slot).textContent = piece[k];
+      const n = ER_LOCKS.filter(l => st.solved[l.k]).length;
+      $('#erProg', el).textContent = n === 4 ? 'All 4 pieces! Head for the door 🚪' : `${n} of 4 pieces found`;
+      if (k !== 'shelf' && shelfOpen()) unchainShelf();
+      if (n === 4) { $('.er-door', scene).classList.add('ready'); Sfx.fanfare(); }
+    }, 1000);
+  }
+  function unchainShelf() {
+    const sh = $('.er-shelf', scene);
+    if (!sh.classList.contains('locked')) return;
+    sh.classList.remove('locked'); sh.classList.add('unchain');
+    $('#erShelfSub', el).textContent = 'Scrambled note';
+    Sfx.loseTurn?.(); setTimeout(() => Sfx.ding(), 450);
+    toast('🔗 The chains fell off the bookshelf!');
+  }
+
+  // ---------------- 🔤 Desk drawer: 5 letter wheels
+  function drawerLock(body) {
+    // each wheel offers the right letter + 3 others (like a real word padlock)
+    st.wheels ||= [...W].map(ch => { const pool = shuffle([...'ABCDEFGHIJKLMNOPRSTUWY'].filter(x => x !== ch)).slice(0, 3); const opts = shuffle([ch, ...pool]); return { opts, i: Math.floor(Math.random() * 4), fixed: false }; });
+    // make sure the starting position isn't already the answer
+    if (!st.solved.drawer && st.wheels.every((w, j) => w.opts[w.i] === W[j])) st.wheels[0].i = (st.wheels[0].i + 1) % 4;
+    body.innerHTML = `
+      ${wordClue ? `<div class="er-clue">🔎 <b>Clue:</b> ${esc(wordClue)}</div>` : `<div class="er-clue">🔎 <b>Clue:</b> a 5-letter word from <b>${esc(set)}</b>.</div>`}
+      <div class="er-wheels" id="erWheels">${st.wheels.map((w, j) => `
+        <div class="er-wheel ${w.fixed ? 'fixed' : ''}" data-j="${j}">
+          <button class="up" aria-label="Previous letter">▲</button>
+          <div class="win"><span class="l">${w.opts[w.i]}</span></div>
+          <button class="dn" aria-label="Next letter">▼</button></div>`).join('')}</div>
+      <div class="er-msg" id="erMsg">Roll each wheel ▲ ▼ until it spells a word, then try the lock.</div>
+      <button class="btn xl pink" id="erTry">🔓 Try the lock</button>`;
+    const paint = (j, dir) => {
+      const w = st.wheels[j], node = $(`.er-wheel[data-j="${j}"]`, body), l = $('.l', node);
+      l.textContent = w.opts[w.i]; node.classList.toggle('fixed', w.fixed);
+      if (dir) { l.classList.remove('rollU', 'rollD'); void l.offsetWidth; l.classList.add(dir > 0 ? 'rollD' : 'rollU'); }
+    };
+    $$('.er-wheel', body).forEach(n => {
+      const j = +n.dataset.j, w = st.wheels[j];
+      $('.up', n).onclick = () => { if (w.fixed || st.solved.drawer) return; w.i = (w.i + 3) % 4; Sfx.tileTurn(); paint(j, -1); };
+      $('.dn', n).onclick = () => { if (w.fixed || st.solved.drawer) return; w.i = (w.i + 1) % 4; Sfx.tileTurn(); paint(j, 1); };
+    });
+    const msg = $('#erMsg', body);
+    $('#erTry', body).onclick = () => {
+      if (st.solved.drawer) return;
+      const guess = st.wheels.map(w => w.opts[w.i]).join('');
+      if (guess === W) {
+        msg.innerHTML = `<b class="ok">✓ ${W}!</b> The drawer slides open…`;
+        $('#erWheels', body).classList.add('win');
+        solve('drawer');
+      } else {
+        const right = [...guess].filter((c, j) => c === W[j]).length;
+        Sfx.wrong(); shake($('#erWheels', body));
+        msg.innerHTML = `Not quite. <b>${right} of 5</b> letters are in the right spot.`;
+      }
+    };
+    if (st.solved.drawer) { $('#erWheels', body).classList.add('win'); msg.innerHTML = `<b class="ok">✓ ${W}</b>`; }
+    hintFns.drawer = n => {
+      const reveal = n === 1 ? [0] : n === 2 ? [0, 4] : [0, 1, 2, 3, 4];
+      reveal.forEach(j => { const w = st.wheels[j]; w.i = w.opts.indexOf(W[j]); w.fixed = true; paint(j, 1); });
+      msg.innerHTML = n < 3 ? `💡 ${n === 1 ? 'The first letter is locked in.' : 'The first and last letters are locked in.'}` : `💡 The word is <b>${W}</b>. Tap Try the lock!`;
+    };
+  }
+
+  // ---------------- 🔢 Wall safe: 3 trivia questions
+  function safeLock(body) {
+    st.qi ??= 0; st.out ||= {};
+    const q = () => qs[st.qi];
+    const draw = () => {
+      if (st.qi >= qs.length) {
+        body.innerHTML = `<div class="er-dials">${qs.map(() => '<i class="on"></i>').join('')}</div><div class="er-msg"><b class="ok">✓ The safe clicks open!</b></div>`;
+        return;
+      }
+      const cur = q(); cur._opts ||= shuffle([cur.answer, ...cur.wrong.filter(Boolean).slice(0, 3)]);
+      const out = st.out[st.qi] ||= [];
+      body.innerHTML = `
+        <div class="er-dials">${qs.map((_, j) => `<i class="${j < st.qi ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="er-q"><small>Question ${st.qi + 1} of ${qs.length}</small>${esc(cur.question)}</div>
+        <div class="er-ans">${cur._opts.map((o, j) => `<button class="er-a ${out.includes(o) ? 'out' : ''}" data-j="${j}"><span>${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>`;
+      $$('.er-a', body).forEach(b => b.onclick = () => {
+        const o = cur._opts[+b.dataset.j];
+        if (out.includes(o)) return;
+        if (o === cur.answer) {
+          b.classList.add('right'); Sfx.ding();
+          const dial = $$('.er-dials i', body)[st.qi]; dial.classList.add('on', 'pop');
+          $$('.er-safe .lights i', scene)[st.qi]?.classList.add('on');
+          st.qi++;
+          setTimeout(() => { if (st.qi >= qs.length) { solve('safe'); } if (st.open === 'safe') draw(); }, 900);
+        } else { out.push(o); b.classList.add('out'); shake(b); Sfx.wrong(); }
+      });
+    };
+    draw();
+    hintFns.safe = () => {
+      if (st.qi >= qs.length) return;
+      const cur = q(), out = st.out[st.qi] ||= [];
+      const w = cur._opts.find(o => o !== cur.answer && !out.includes(o));
+      if (w) out.push(w); else return;
+      draw(); toast('💡 One wrong answer crossed out');
+    };
+  }
+
+  // ---------------- 💡 Light switches: Myth or Fact
+  function lightsLock(body) {
+    st.sw ||= myths.map(() => null); st.lockedSw ||= [];
+    body.innerHTML = `
+      <div class="er-bulbs" id="erBulbs">${myths.map(() => '<i></i>').join('')}</div>
+      <div class="er-sws">${myths.map((m, j) => `
+        <div class="er-sw ${st.lockedSw.includes(j) ? 'fixed' : ''}" data-j="${j}"><div class="s">${esc(m.s)}${st.lockedSw.includes(j) ? `<small>💡 ${esc(m.why)}</small>` : ''}</div>
+          <div class="tog"><button class="m ${st.sw[j] === false ? 'on' : ''}">🧐 MYTH</button><button class="f ${st.sw[j] === true ? 'on' : ''}">✅ FACT</button></div></div>`).join('')}</div>
+      <div class="er-msg" id="erMsg">${st.solved.lights ? '<b class="ok">✓ Let there be light!</b>' : 'Set all four switches, then test the lights.'}</div>
+      <button class="btn xl pink" id="erTest" ${st.solved.lights ? 'disabled' : ''}>💡 Test the lights</button>`;
+    if (st.solved.lights) $$('#erBulbs i', body).forEach(b => b.classList.add('on'));
+    $$('.er-sw', body).forEach(r => {
+      const j = +r.dataset.j;
+      const set1 = v => { if (st.solved.lights || st.lockedSw.includes(j)) return; st.sw[j] = v; Sfx.tick(); $('.m', r).classList.toggle('on', v === false); $('.f', r).classList.toggle('on', v === true); };
+      $('.m', r).onclick = () => set1(false); $('.f', r).onclick = () => set1(true);
+    });
+    const msg = $('#erMsg', body);
+    $('#erTest', body).onclick = () => {
+      if (st.solved.lights) return;
+      if (st.sw.some(v => v === null)) { msg.textContent = 'Flip every switch to MYTH or FACT first.'; shake(msg); return; }
+      const right = myths.filter((m, j) => st.sw[j] === m.fact).length;
+      const bulbs = $$('#erBulbs i', body); bulbs.forEach(b => b.classList.remove('on'));
+      bulbs.slice(0, right).forEach((b, i) => setTimeout(() => { b.classList.add('on'); Sfx.tone(523 + i * 130, 0.12, 'triangle', 0.12); }, 250 + i * 300));
+      setTimeout(() => {
+        if (right === myths.length) { msg.innerHTML = '<b class="ok">✓ Let there be light!</b>'; scene.classList.add('lit'); solve('lights'); }
+        else { Sfx.wrong(); msg.innerHTML = `<b>${right} of 4</b> lights came on. Some switches are wrong. Which ones?`; }
+      }, 300 + right * 300);
+    };
+    hintFns.lights = () => {
+      const j = myths.findIndex((m, i) => !st.lockedSw.includes(i) && st.sw[i] !== m.fact) >= 0 ? myths.findIndex((m, i) => !st.lockedSw.includes(i) && st.sw[i] !== m.fact) : myths.findIndex((m, i) => !st.lockedSw.includes(i));
+      if (j < 0) return;
+      st.sw[j] = myths[j].fact; st.lockedSw.push(j);
+      lightsLock(body); paintHint();
+      toast(`💡 Switch ${j + 1} is set for you`);
+    };
+  }
+
+  // ---------------- 📜 Bookshelf: scrambled note
+  function shelfLock(body) {
+    st.note ||= P.map(w => {
+      const easy = w.length <= 2 || !/[A-Z]/.test(w);
+      let mix = [...w]; if (!easy) { for (let n = 0; n < 8 && mix.join('') === w; n++) mix = shuffle([...w]); }
+      return { w, tiles: mix.map((c, i) => ({ c, i })), placed: [], done: easy };
+    });
+    body.innerHTML = `
+      <div class="er-cat">${esc(phrase.category || 'Phrase')}</div>
+      <div class="er-note" id="erNote">${st.note.map((n, wi) => `
+        <div class="er-nw ${n.done ? 'done' : ''}" data-w="${wi}">
+          <div class="slots">${[...n.w].map((c, i) => `<span class="sl">${n.done ? c : (n.placed[i] ? n.placed[i].c : '')}</span>`).join('')}</div>
+          ${n.done ? '' : `<div class="tiles">${n.tiles.map((t, ti) => `<button class="tl ${n.placed.includes(t) ? 'used' : ''}" data-t="${ti}">${t.c}</button>`).join('')}</div>`}
+        </div>`).join('')}</div>
+      <div class="er-msg" id="erMsg">${st.solved.shelf ? `<b class="ok">✓ "${esc(P.join(' '))}"</b>` : 'Tap the letters in order to rebuild each word. Tap a placed letter to take it back.'}</div>`;
+    $$('.er-nw', body).forEach(nd => {
+      const n = st.note[+nd.dataset.w];
+      if (n.done) return;
+      $$('.tl', nd).forEach(b => b.onclick = () => {
+        const t = n.tiles[+b.dataset.t]; if (n.placed.includes(t) || n.placed.length >= n.w.length) return;
+        n.placed.push(t); Sfx.tileTurn();
+        if (n.placed.length === n.w.length) {
+          if (n.placed.map(x => x.c).join('') === n.w) { n.done = true; Sfx.bell(); }
+          else { Sfx.wrong(); shelfLock(body); const node = $(`.er-nw[data-w="${nd.dataset.w}"]`, body); shake(node); setTimeout(() => { n.placed = []; if (st.open === 'shelf') shelfLock(body); }, 700); return; }
+        }
+        shelfLock(body);
+        if (st.note.every(x => x.done)) solve('shelf');
+      });
+      $$('.sl', nd).forEach((s, i) => s.onclick = () => { if (i < n.placed.length) { n.placed.splice(i); Sfx.click(); shelfLock(body); } });
+    });
+    if (st.solved.shelf) $('#erNote', body).classList.add('win');
+    hintFns.shelf = () => {
+      const n = st.note.find(x => !x.done); if (!n) return;
+      n.done = true; n.placed = [];
+      shelfLock(body); paintHint();
+      if (st.note.every(x => x.done)) solve('shelf');
+    };
+  }
+
+  // ---------------- 🪟 Window: reflection for bonus time
+  function windowCard(body) {
+    const all = (typeof CHECKIN !== 'undefined' ? CHECKIN : []).flatMap(s => s.q.map(q => ({ q, e: s.e, label: s.label })));
+    const pickQ = () => all.length ? all[Math.floor(Math.random() * all.length)] : { q: 'What is one thing that helped you today?', e: '💬', label: 'Share' };
+    let cur = pickQ();
+    const draw = () => {
+      body.innerHTML = `
+        <div class="er-reflect"><span class="tag">${cur.e} ${esc(cur.label)}</span><div class="q">${esc(cur.q)}</div>
+        <div class="hint">Go around the room or take a few volunteers. Passing is always okay.</div></div>
+        <div class="er-acts">
+          <button class="btn lg ghost" id="erOther">🔄 Another question</button>
+          <button class="btn lg green" id="erShared" ${st.shared ? 'disabled' : ''}>${st.shared ? '✓ Bonus already used' : '✓ We shared! +2 minutes'}</button></div>`;
+      $('#erOther', body).onclick = () => { cur = pickQ(); Sfx.click(); draw(); };
+      $('#erShared', body).onclick = () => {
+        if (st.shared) return; st.shared = true; st.left += 120;
+        Sfx.correct(); $('.er-window', scene).classList.add('solved', 'sunny');
+        const c = clockEl(); if (c) { c.textContent = erTime(Math.ceil(st.left)); c.classList.remove('bonus'); void c.offsetWidth; c.classList.add('bonus'); }
+        toast('☀️ +2 minutes! Thanks for sharing.');
+        setTimeout(() => { if (st.open === 'window') closePop(); }, 900);
+      };
+    };
+    draw();
+  }
+
+  // ---------------- 🚪 Door: keypad
+  function doorLock(body) {
+    let typed = '';
+    const keys = digits ? '1234567890'.split('') : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    body.innerHTML = `
+      <div class="er-doorrow"><span class="er-dl">The door reads</span><div class="er-order">${doorOrder.map(k => `<div class="er-os" style="--lc:${L(k).col}"><span class="sym">${L(k).sym}</span></div>`).join('<span class="arr">→</span>')}</div></div>
+      <div class="er-doorrow"><span class="er-dl">Your pieces</span><div class="er-order mine">${ER_LOCKS.map(l => `<div class="er-os" style="--lc:${l.col}"><span class="sym">${l.sym}</span><b>${st.solved[l.k] ? esc(piece[l.k]) : '?'}</b></div>`).join('')}</div></div>
+      <div class="er-entry" id="erEntry">${doorOrder.map(() => '<span></span>').join('')}</div>
+      <div class="er-keys ${digits ? 'num' : ''}">${keys.map(c => `<button class="k" data-c="${c}">${c}</button>`).join('')}<button class="k wide" data-c="⌫">⌫</button></div>
+      <div class="er-msg" id="erMsg">${ER_LOCKS.every(l => st.solved[l.k]) ? 'You have every piece! Match the symbols and type them in the door\'s order.' : `You still need ${4 - ER_LOCKS.filter(l => st.solved[l.k]).length} more piece(s), but you can try a guess.`}</div>`;
+    const paint = () => $$('#erEntry span', body).forEach((s, i) => { s.textContent = typed[i] || ''; s.classList.toggle('on', !!typed[i]); });
+    const press = c => {
+      if (st.over) return;
+      if (c === '⌫') { typed = typed.slice(0, -1); Sfx.click(); return paint(); }
+      if (typed.length >= code.length) return;
+      typed += c; Sfx.tick(); paint();
+      if (typed.length === code.length) setTimeout(() => {
+        if (typed === code) escape();
+        else { Sfx.buzz(); shake($('#erEntry', body)); $('#erMsg', body).textContent = 'The door buzzes. Not quite! Check the symbols on the door.'; typed = ''; setTimeout(paint, 400); }
+      }, 250);
+    };
+    $$('.k', body).forEach(b => b.onclick = () => press(b.dataset.c));
+    st.doorKey = e => { const c = e.key.toUpperCase(); if (e.key === 'Backspace') press('⌫'); else if (keys.includes(c)) press(c); };
+  }
+
+  // ---------------- 🎉 escaped!
+  function escape() {
+    st.over = true; st.running = false;
+    closePop();
+    const used = st.total + (st.shared ? 120 : 0) - Math.max(0, st.left);
+    const door = $('.er-door', scene); door.classList.add('opening');
+    scene.classList.add('escaped');
+    Sfx.solve(); setTimeout(() => confetti(4500), 700);
+    HostView.set({ game: '🔐 Escape Room', meta: room.name, answer: 'Escaped!' });
+    setTimeout(() => {
+      pop.hidden = false; pop.className = 'er-pop story';
+      pop.innerHTML = `<div class="er-card er-win">
+        <div class="er-win-ic">🚪✨</div>
+        <h2>You escaped!</h2>
+        <p class="er-win-t">in <b>${erTime(Math.round(used))}</b>${st.left > 0 ? ` with <b>${erTime(Math.ceil(st.left))}</b> to spare` : ''}</p>
+        <p>${esc(room.win)}</p>
+        <div class="er-debrief"><b>Talk it over</b><ul><li>What was the easiest lock? The hardest?</li><li>Who helped the group get unstuck?</li><li>What would we do differently next time?</li></ul></div>
+        <div class="er-acts"><button class="btn lg ghost" id="erOther">🗝️ Pick another room</button><button class="btn lg pink" id="erAgain">🔄 Play this room again</button></div></div>`;
+      $('#erOther', pop).onclick = () => App.show('escapeSetup');
+      $('#erAgain', pop).onclick = () => App.show('escapePlay', opts);
+    }, 2600);
+  }
+
+  // ---------------- ⏰ time's up (no losing: add time or see the answers)
+  function timeUp() {
+    if (st.over) return;
+    st.running = false; st.left = 0; Sfx.loseTurn();
+    const c = clockEl(); if (c) c.textContent = '0:00';
+    pop.hidden = false; pop.className = 'er-pop story';
+    pop.innerHTML = `<div class="er-card er-timeup">
+      <div class="er-win-ic">⏰</div><h2>So close!</h2>
+      <p>You found <b>${ER_LOCKS.filter(l => st.solved[l.k]).length} of 4</b> pieces. Want 5 more minutes to finish?</p>
+      <div class="er-acts"><button class="btn lg ghost" id="erShow">👀 Show the answers</button><button class="btn xl pink" id="erMore">+5 minutes ▶</button></div></div>`;
+    $('#erMore', pop).onclick = () => { st.left = 300; st.last = Date.now(); st.running = true; closePop(); Sfx.whoosh(); };
+    $('#erShow', pop).onclick = () => {
+      st.over = true;
+      pop.innerHTML = `<div class="er-card er-answers"><h2>The answers</h2>
+        <ul>
+          <li><b style="color:${L('drawer').col}">${L('drawer').sym}</b> Desk drawer: <b>${W}</b></li>
+          <li><b style="color:${L('safe').col}">${L('safe').sym}</b> Wall safe: ${qs.map((q, i) => `<b>${i + 1}.</b> ${esc(q.answer)}`).join('&nbsp;&nbsp;')}</li>
+          <li><b style="color:${L('lights').col}">${L('lights').sym}</b> Light switches: ${myths.map(m => m.fact ? 'FACT' : 'MYTH').join(', ')}</li>
+          <li><b style="color:${L('shelf').col}">${L('shelf').sym}</b> Bookshelf note: <b>${esc(P.join(' '))}</b></li>
+          <li>🚪 Door code: <b>${esc(code)}</b></li></ul>
+        <p>${esc(room.win)}</p>
+        <div class="er-acts"><button class="btn lg ghost" id="erOther">🗝️ Pick another room</button><button class="btn lg pink" id="erAgain">🔄 Try this room again</button></div></div>`;
+      $('#erOther', pop).onclick = () => App.show('escapeSetup');
+      $('#erAgain', pop).onclick = () => App.show('escapePlay', opts);
+    };
+  }
+
+  const onKey = e => {
+    if (Modal.stack.length || Menu.isOpen() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'Escape' && st.open) { closePop(); return; }
+    if (st.open === 'door' && st.doorKey) st.doorKey(e);
+  };
+  document.addEventListener('keydown', onKey);
+  HostView.set({ game: '🔐 Escape Room', meta: room.name, answer: `Door code: ${code}`, answerLabel: `Word ${W} · Note: ${P.join(' ')}` });
+  story(true);
+  return () => { clearInterval(tickT); document.removeEventListener('keydown', onKey); $$('.er-token').forEach(t => t.remove()); };
+};
