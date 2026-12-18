@@ -1,4 +1,4 @@
-const APP_VERSION = '20261218-1707'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261218-1841'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -42,6 +42,8 @@ const App = {
     $('#fsBtn').onclick = () => this.toggleFullscreen();
     $('#sndBtn').onclick = () => this.setSound(!this.data.settings.sound);
     this.paintSound();
+    this.applyMotion();
+    try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => this.applyMotion()); } catch (e) {}
     if (this.data.settings.snow) Snow.set(true);
     if (this.data.settings.kitty !== false) Kitty.set(true);   // 🐈 CAT
     $('#menuBtn').onclick = () => { if (!(typeof Demo !== 'undefined' && Demo.running)) Menu.open(); };
@@ -237,7 +239,17 @@ const App = {
     f.disabled = !this.navFwd.length || !this.navPage(this.current);
   },
 
+  // ✨ Motion: 'full' or 'calm'. "Automatic" (the default) follows the computer's
+  // "reduce motion" setting. Calm keeps gentle fades but drops bounces, shakes and fast pulses.
+  calm() {
+    const m = this.data.settings.motion || 'auto';
+    if (m === 'auto') { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+    return m === 'calm';
+  },
+  applyMotion() { document.body.classList.toggle('motion-calm', this.calm()); },
+
   show(name, ...args) {
+    const redraw = name === this.current;
     this.navTrack(name, args);
     // GoatCounter: note which screen was opened (just its name, e.g. "hotseatSetup" — nothing typed or played)
     if (name !== this.current && name !== 'home') { try { window.goatcounter?.count?.({ path: 'screen/' + name, title: name, event: true }); } catch (e) {} }
@@ -252,6 +264,10 @@ const App = {
     this.chipClick = null;
     Menu.close();
     HostView.state = { idle: name === 'home' ? 'Pick a game on the big screen.' : 'Nothing to answer right now.' };
+    // ✨ a soft fade as each new screen opens (opacity only, so pop-ups inside the screen stay put)
+    $$('.score-delta').forEach(d => d.remove());
+    el.classList.remove('scr-in');
+    if (!redraw) { void el.offsetWidth; el.classList.add('scr-in'); }
     const r = this.screens[name](el, ...args);
     if (typeof r === 'function') this.cleanup = r;
     const fk = name === 'sayitSetup' || name === 'charadesSetup' ? 'draw' : (name.match(/^(trivia|board|wheel|words|draw)Setup$/) || [])[1]; // Say It uses the Draw It words
@@ -361,11 +377,33 @@ const Scores = {
   add(teamId, pts) {
     const t = this.teams().find(t => t.id === teamId);
     if (!t) return;
+    const from = t.score;
     t.score += pts;
     App.save();
     this.render();
     const chip = $(`.team-chip[data-id="${teamId}"]`);
-    if (chip) { chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); }
+    if (!chip || !pts) return;
+    chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
+    // ✨ the score rolls up (or down) to its new total, and a "+200" floats off the chip
+    const num = $('.tscore', chip), to = t.score;
+    if (num && !App.calm()) {
+      const t0 = performance.now(), dur = Math.min(900, 350 + Math.abs(pts) / 2);
+      (function roll(now) {
+        if (!num.isConnected) return;
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        num.textContent = fmt(Math.round(from + (to - from) * e));
+        if (k < 1) requestAnimationFrame(roll);
+      })(t0);
+    }
+    const d = document.createElement('div');
+    d.className = 'score-delta ' + (pts > 0 ? 'up' : 'down');
+    d.textContent = (pts > 0 ? '+' : '−') + fmt(Math.abs(pts));
+    d.setAttribute('aria-hidden', 'true');
+    const box = (num || chip).getBoundingClientRect();
+    d.style.left = (box.left + box.width / 2) + 'px'; d.style.top = box.top + 'px';
+    d.style.setProperty('--tc', t.color);
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1400);
   },
   resetAll() { this.teams().forEach(t => t.score = 0); App.save(); this.render(); },
   setActive(id) { this.active = id; this.render(); },
@@ -553,9 +591,11 @@ function confetti(ms = 3500) {
   const cv = $('#confetti'), ctx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight;
   const colors = App.classic ? ['#d4af6a', '#e8d29e', '#b8913f', '#f3eee4', '#8fa7c9'] : [...TEAM_COLORS, '#ffffff', '#25d7f0'];
-  const parts = Array.from({ length: 220 }, () => ({
+  const calm = typeof App !== 'undefined' && App.calm && App.calm();
+  if (calm) ms = Math.min(ms, 2600);
+  const parts = Array.from({ length: calm ? 70 : 220 }, () => ({
     x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6,
-    vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+    vx: (Math.random() - 0.5) * (calm ? 1.5 : 4), vy: calm ? 1.2 + Math.random() * 1.6 : 2 + Math.random() * 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
     w: 8 + Math.random() * 8, h: 5 + Math.random() * 6, c: colors[Math.floor(Math.random() * colors.length)],
   }));
   const end = performance.now() + ms;
@@ -607,17 +647,17 @@ App.screens.home = (el) => {
     <div class="hm">
       <header class="hm-head"><h1><span class="w1">Let's</span> <span class="w2">Play</span><span class="w3">!</span></h1>
         <p>Tap a game to set it up</p></header>
-      ${HOME_GROUPS.map(g => `
+      ${HOME_GROUPS.map((g, gi) => `
       <section class="hm-group">
         <div class="hm-label"><span class="ic">${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span></div>
-        <div class="hm-row">${g.games.map(([k, ic, n, d]) => `
-          <button class="hm-card" data-g="${k}"><span class="ic">${ic}</span><b>${n}</b><small>${d}</small></button>`).join('')}
+        <div class="hm-row">${g.games.map(([k, ic, n, d], ci) => `
+          <button class="hm-card" data-g="${k}" style="--i:${gi * 5 + ci}"><span class="ic">${ic}</span><b>${n}</b><small>${d}</small></button>`).join('')}
         </div>
       </section>`).join('')}
       <section class="hm-group hm-acts">
         <div class="hm-label"><span class="ic">🧰</span><span><b>Activities</b><small>Tools for any session</small></span></div>
-        <div class="hm-row">${HOME_ACTS.map(([k, ic, n, d]) => `
-          <button class="hm-act" data-s="${k}"><span class="ic">${ic}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}
+        <div class="hm-row">${HOME_ACTS.map(([k, ic, n, d], ai) => `
+          <button class="hm-act" data-s="${k}" style="--i:${14 + ai}"><span class="ic">${ic}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}
         </div>
       </section>
       <footer class="hm-foot">
@@ -721,6 +761,7 @@ App.screens.settings = (el) => {
       <div class="panel"><h3>🏆 Every game</h3>
         <label class="field"><span>Sound effects</span>${sel('sSound', [[1, 'On'], [0, 'Off']], s.sound ? 1 : 0)}</label>
         <label class="field"><span>🐈 Wandering cat</span>${sel('sKitty', [[1, 'On'], [0, 'Off']], s.kitty !== false ? 1 : 0)}</label>
+        <label class="field"><span>✨ Animations</span>${sel('sMotion', [['auto', 'Automatic'], ['full', 'Full — bounces & celebrations'], ['calm', 'Calm — gentle fades only']], s.motion || 'auto')}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
@@ -734,6 +775,7 @@ App.screens.settings = (el) => {
   on('sBonus', v => s.wheelBonus = v === '1');
   on('sFinal', v => s.finalRound = v === '1');
   on('sSound', v => { s.sound = v === '1'; App.paintSound(); });
+  on('sMotion', v => { s.motion = v; App.applyMotion(); });
   on('sSnow', v => { s.snow = v === '1'; Snow.set(s.snow); });
   on('sKitty', v => { s.kitty = v === '1'; Kitty.set(s.kitty); });   // 🐈 CAT
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
@@ -948,6 +990,7 @@ App.screens.results = (el, gameName, againScreen) => {
   const r = Scores.ranked().map(t => ({ ...t }));
   Scores.resetAll();
   const order = [r[1], r[0], r[2]].filter(Boolean);
+  const rise = { 2: 0, 1: 450, 0: 900 }; // ✨ podium rises 3rd → 2nd → 1st
   const tied = r.filter(t => t.score === r[0].score);
   const hs = innerHeight < 500 ? 0.3 : innerWidth < 760 ? 0.45 : innerHeight < 800 ? 0.6 : 1;
   const heights = { 0: 260 * hs, 1: 190 * hs, 2: 140 * hs };
@@ -956,17 +999,19 @@ App.screens.results = (el, gameName, againScreen) => {
       <h1>${r.length === 1 ? `🎉 Great game, ${esc(r[0].name)}!` : tied.length > 1 ? `🤝 It's a tie!` : `🏆 ${esc(r[0].name)} wins!`}</h1>
       <div style="font-size:24px;color:var(--muted)">${esc(gameName)} — final scores</div>
       <div class="podium">${order.map(t => { const place = r.indexOf(t); return `
-        <div class="p"><div class="nm">${esc(t.name)}</div><div class="sc">${fmt(t.score)} pts</div>
+        <div class="p" style="--d:${rise[place]}ms"><div class="nm">${esc(t.name)}</div><div class="sc">${fmt(t.score)} pts</div>
         <div class="blk" style="--tc:${t.color};height:${heights[place]}px">${place + 1}</div></div>`; }).join('')}</div>
-      <div class="others">${r.slice(3).map((t, i) => `<span>${i + 4}. ${esc(t.name)} — ${fmt(t.score)}</span>`).join('')}</div>
+      <div class="others" style="--d:1500ms">${r.slice(3).map((t, i) => `<span>${i + 4}. ${esc(t.name)} — ${fmt(t.score)}</span>`).join('')}</div>
       <div class="home-actions">
         <button class="btn lg pink" id="again">Play again</button>
         <button class="btn lg cyan" id="home">Home</button>
       </div>
     </div>`;
-  Sfx.fanfare(); confetti();
+  Sfx.fanfare();
+  const cT = setTimeout(() => confetti(), App.calm() || r.length < 2 ? 0 : 1300); // confetti lands with the winner
   $('#again', el).onclick = () => App.show(againScreen);
   $('#home', el).onclick = () => App.show('home');
+  return () => clearTimeout(cT);
 };
 
 // ================= FINAL ROUND (wager) =================
