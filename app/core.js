@@ -1,4 +1,4 @@
-const APP_VERSION = '20261218-1318'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261218-1707'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -85,7 +85,7 @@ const App = {
         if (r.items.length) parts.push(`${r.items.length} ${noun}${r.items.length === 1 ? '' : 's'}`);
       });
       d.packsApplied.push(p.id);
-      added.push({ name: p.name + (p.bank === 'recovery' ? ' (used in the 🌿 Recovery look)' : ''), summary: parts.join(', ') });
+      added.push({ name: p.name, summary: parts.join(', ') });
     });
     return added;
   },
@@ -136,15 +136,15 @@ const App = {
     return n ? { name: 'Your saved material', summary: `${n} item${n === 1 ? '' : 's'} from your built-in collection` } : null;
   },
 
-  // Look: 'classic' (navy & gold), 'playful' (original bright colours) or
-  // 'recovery' (friendly, calm — and switches to the Mental Health & Recovery question set)
-  get look() { const t = this.data?.settings.theme; return t === 'playful' || t === 'recovery' ? t : 'classic'; },
+  // Look: 'classic' (navy & gold) or 'playful' (original bright colours).
+  // (The old 'recovery' look was removed — anyone who had it saved now gets Classic.)
+  get look() { return this.data?.settings.theme === 'playful' ? 'playful' : 'classic'; },
   get classic() { return this.look === 'classic'; },
   applyTheme() {
     const look = this.look;
     document.body.classList.toggle('theme-classic', look === 'classic');
-    document.body.classList.toggle('theme-recovery', look === 'recovery');
-    this.useBank(look === 'recovery' ? 'recovery' : 'standard');
+    document.body.classList.remove('theme-recovery');
+    this.useBank('standard'); // every look uses the same questions
   },
   // Swap the active question set. The other set is kept safely in data.banks.
   useBank(name) {
@@ -165,7 +165,7 @@ const App = {
     this.applyTheme();
     this.save(true);
     if (this.inGame || ['home', 'editor'].includes(this.current) || /Setup$/.test(this.current)) this.show(this.current === 'editor' ? 'editor' : 'home');
-    toast(look === 'recovery' ? '🌿 Recovery look — Mental Health & Recovery questions' : look === 'playful' ? '🎈 Playful look' : '🎩 Classic look');
+    toast(look === 'playful' ? '🎈 Playful look' : '🎩 Classic look');
     return true;
   },
 
@@ -552,7 +552,7 @@ const Sfx = {
 function confetti(ms = 3500) {
   const cv = $('#confetti'), ctx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight;
-  const colors = App.look === 'recovery' ? ['#e8896f', '#4fa3a5', '#f2c46d', '#7fb685', '#ffffff', '#9b8ec4'] : App.classic ? ['#d4af6a', '#e8d29e', '#b8913f', '#f3eee4', '#8fa7c9'] : [...TEAM_COLORS, '#ffffff', '#25d7f0'];
+  const colors = App.classic ? ['#d4af6a', '#e8d29e', '#b8913f', '#f3eee4', '#8fa7c9'] : [...TEAM_COLORS, '#ffffff', '#25d7f0'];
   const parts = Array.from({ length: 220 }, () => ({
     x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6,
     vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
@@ -570,41 +570,68 @@ function confetti(ms = 3500) {
 }
 
 // ================= HOME =================
+// Games are grouped so the host can find the right one fast on the smartboard.
+const HOME_GROUPS = [
+  { ic: '🧠', name: 'Quiz &amp; Trivia', sub: 'Questions and answers', games: [
+    ['trivia', '⚡', 'Trivia Blitz', 'Answer against the clock'],
+    ['board', '🎯', 'Quiz Board', 'Pick a category, win points'],
+    ['hotseat', '🪑', 'Hot Seat', 'Climb the ladder to the top'],
+    ['myth', '🧐', 'Myth or Fact?', 'Call it, then the big reveal'],
+    ['tt', '🤥', 'Two Truths &amp; a Lie', 'Can the group spot the lie?'],
+  ] },
+  { ic: '✏️', name: 'Word Games', sub: 'Letters, clues and memory', games: [
+    ['wheel', '🎡', 'Spin &amp; Solve', 'Spin, guess, solve the puzzle'],
+    ['words', '🔤', 'Word Guess', 'Crack the 5-letter word'],
+    ['cross', '🧩', 'Crossword', 'Solve it together as a group'],
+    ['match', '🃏', 'Match It', 'Flip tiles, find the pairs'],
+  ] },
+  { ic: '🎉', name: 'Party Games', sub: 'Act, draw and talk', games: [
+    ['draw', '🎨', 'Draw It', 'Sketch it, guess it, beat the clock'],
+    ['sayit', '🗣️', 'Say It, Don\'t Say It', 'Describe it without saying it'],
+    ['charades', '🎭', 'Charades', 'Act it out with no talking'],
+    ['wyr', '🤔', 'Would You Rather?', 'Pick a side, then tell us why'],
+  ] },
+];
+const HOME_ACTS = [
+  ['prompts', '✍️', 'Prompt Studio', 'Letter &amp; journal prompts'],
+  ['checkin', '💬', 'Check-In Wheel', 'Spin to open group'],
+  ['gratjar', '🫙', 'Gratitude Jar', 'Pull a slip &amp; share'],
+  ['timer', '⏱️', 'Timer', 'Countdown for any activity'],
+  ['whiteboard', '🧑‍🏫', 'Whiteboard', 'Teach it, save as PDF'],
+];
 App.screens.home = (el) => {
   Scores.setActive(null);
   Scores.resetAll(); // back at Home = fresh scores
+  const teams = App.data.teams;
   el.innerHTML = `
-    <div class="home-hero">
-      <h1><span class="w1">Let's</span> <span class="w2">Play</span><span class="w3">!</span></h1>
-      ${App.look === 'recovery' ? '<div class="edition">🌿 Mental Health &amp; Recovery Edition</div>' : ''}
-    </div>
-    <div class="game-cards">
-      <button class="game-card trivia" data-g="trivia"><div class="emoji">⚡</div><h2>Trivia Blitz</h2><p>Answer against the clock</p></button>
-      <button class="game-card board" data-g="board"><div class="emoji">🎯</div><h2>Quiz Board</h2><p>Pick a category, win the points</p></button>
-      <button class="game-card wheel" data-g="wheel"><div class="emoji">🎡</div><h2>Spin &amp; Solve</h2><p>Spin, guess, solve the puzzle</p></button>
-      <button class="game-card words" data-g="words"><div class="emoji">🔤</div><h2>Word Guess</h2><p>Crack the 5-letter word</p></button>
-      <button class="game-card draw" data-g="draw"><div class="emoji">🎨</div><h2>Draw It</h2><p>Sketch it, guess it, beat the clock</p></button>
-      <button class="game-card cross" data-g="cross"><div class="emoji">🧩</div><h2>Crossword</h2><p>Build one from your words, solve it together</p></button>
-      <button class="game-card sayit" data-g="sayit"><div class="emoji">🗣️</div><h2>Say It, Don't Say It</h2><p>Describe it without saying it</p></button>
-      <button class="game-card match" data-g="match"><div class="emoji">🃏</div><h2>Match It</h2><p>Flip tiles, find the pairs</p></button>
-      <button class="game-card hotseat" data-g="hotseat"><div class="emoji">🪑</div><h2>Hot Seat</h2><p>Climb the ladder to the top prize</p></button>
-      <button class="game-card charades" data-g="charades"><div class="emoji">🎭</div><h2>Charades</h2><p>Act it out — no talking!</p></button>
-      <button class="game-card myth" data-g="myth"><div class="emoji">🧐</div><h2>Myth or Fact?</h2><p>Call it, then see the big reveal</p></button>
-      <button class="game-card wyr" data-g="wyr"><div class="emoji">🤔</div><h2>Would You Rather?</h2><p>Pick a side, then tell us why</p></button>
-      <button class="game-card tt" data-g="tt"><div class="emoji">🤥</div><h2>Two Truths &amp; a Lie</h2><p>Spot the lie, then the big reveal</p></button>
-    </div>
-    <div class="home-acts">
-      <span class="home-acts-label">Activities</span>
-      <button class="act-card prompts" data-s="prompts"><span class="emoji">✍️</span><span><b>Prompt Studio</b><small>Letter &amp; journal prompts</small></span></button>
-      <button class="act-card ckin" data-s="checkin"><span class="emoji">💬</span><span><b>Check-In Wheel</b><small>Spin to open group</small></span></button>
-      <button class="act-card gratjar" data-s="gratjar"><span class="emoji">🫙</span><span><b>Gratitude Jar</b><small>Pull a slip &amp; share</small></span></button>
-      <button class="act-card tmr" data-s="timer"><span class="emoji">⏱</span><span><b>Timer</b><small>Countdown race to the finish</small></span></button>
-      <button class="act-card wbd" data-s="whiteboard"><span class="emoji">🧑‍🏫</span><span><b>Whiteboard</b><small>Teach it · save as PDF</small></span></button>
-    </div>
-    <div class="home-teams">${App.data.teams.map(t => `<span style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}</div>
-    <div class="home-hint">Host: teams, questions, settings and demos are in the <b>☰ Menu</b> (top right)</div>`;
-  $$('.game-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.g + 'Setup'); });
-  $$('.act-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.s); });
+    <div class="hm">
+      <header class="hm-head"><h1><span class="w1">Let's</span> <span class="w2">Play</span><span class="w3">!</span></h1>
+        <p>Tap a game to set it up</p></header>
+      ${HOME_GROUPS.map(g => `
+      <section class="hm-group">
+        <div class="hm-label"><span class="ic">${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span></div>
+        <div class="hm-row">${g.games.map(([k, ic, n, d]) => `
+          <button class="hm-card" data-g="${k}"><span class="ic">${ic}</span><b>${n}</b><small>${d}</small></button>`).join('')}
+        </div>
+      </section>`).join('')}
+      <section class="hm-group hm-acts">
+        <div class="hm-label"><span class="ic">🧰</span><span><b>Activities</b><small>Tools for any session</small></span></div>
+        <div class="hm-row">${HOME_ACTS.map(([k, ic, n, d]) => `
+          <button class="hm-act" data-s="${k}"><span class="ic">${ic}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}
+        </div>
+      </section>
+      <footer class="hm-foot">
+        <button class="hm-teams" id="hmTeams" title="Change teams">
+          <span class="lbl">${teams.length ? 'Playing today' : 'Playing as one group'}</span>
+          ${teams.map(t => `<span class="chip" style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}
+          <span class="edit">✎ Change</span>
+        </button>
+        <span class="hm-hint">Questions, settings &amp; demos: <b>☰ Menu</b></span>
+      </footer>
+    </div>`;
+  $$('.hm-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.g + 'Setup'); });
+  $$('.hm-act', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.s); });
+  $('#hmTeams', el).onclick = () => { Sfx.click(); App.show('teams'); };
 };
 
 function showHelp() {
@@ -614,7 +641,7 @@ function showHelp() {
       <p><b style="color:var(--yellow)">Before you start:</b> open <b>☰ Menu → Teams</b> to set up 1–10 teams — or pick <b>0 · Group</b> to play as one big group with no teams (everyone shouts out answers). Scores reset to 0 when a game ends or you go back Home. To fix a score during a game, use <b>☰ Menu → Fix a score</b>.</p>
       <p><b style="color:var(--pink)">⚡ Trivia Blitz</b> — <b>Take turns</b> (default): the highlighted team picks an answer; tap it on screen (or press <kbd>A</kbd>–<kbd>D</kbd>). Right = they earn the points. Each new question goes to the next team in order. With only one team, the whole group shouts out answers together (a wrong answer is just crossed out, no penalty). After every question the answer stays up for 15 seconds, then the next one appears (click <i>stay here</i> to pause it). Wrong = that answer is crossed out and the next team tries (they lose half the points by default; change it in ☰ Menu → Settings). <b>Everyone answers</b>: all teams answer at once, press <kbd>Space</kbd> to reveal, then click every team that got it right.</p>
       <p><b style="color:var(--cyan)">🎯 Quiz Board</b> — The highlighted team picks a category and value; click the tile and read the clue. Only the team whose pick it is answers, with a 20-second clock (pause it in ☰ Menu). The answer stays hidden on screen — check it on your printed answer key (☰ Menu → 🖨️ Answer key), or click <b>👁 Reveal answer</b> to stop the clock and show it. Click <b>✓ Right</b> to award the points or <b>✗ Wrong</b> to end the clue and show the answer (wrong answers can cost points; you can turn that off). Out of time? <b>🚨 STEAL!</b> — tap whichever team calls out first; they get the same 20 seconds and the same buttons. (No steals with one team or Group — the answer is just shown.) If nobody gets it, click <b>👁 Reveal answer</b>. Need to skip a clue? <b>↩ Back to board</b> leaves it with no points added or taken away; the tile is used and the next team picks. Whoever gets it right (even on a steal) picks next; if nobody does, the next team picks. On a Daily Double, the wagering team plays for its bet; if they miss, the other teams can steal it for the clue's normal value. Click a team's score box to change whose pick it is.</p>
-      <p><b style="color:var(--orange)">🎡 Spin &amp; Solve</b> — The highlighted team clicks <b>SPIN</b>. If it lands on points, they call a consonant. Click that letter on the keyboard, and they earn the points for each time it appears and spin again. Vowels cost ${App.data.settings.vowelCost}. A miss, BANKRUPT or LOSE A TURN passes to the next team. Land on a <b>🎁 MYSTERY</b> wedge and it's worth 1,000 per letter; get a letter right and the team can keep the points or give them up to flip the card: 50/50 for a +2,500 JACKPOT or BANKRUPT. When a team thinks they know it, click <b>Solve it!</b>, have them say it out loud, and type it into the empty squares (keyboard or on-screen letters; ⌫ to fix). <b>Check answer</b> tells you if they got it: right = 500-point bonus, wrong = next team's turn. Points go straight onto the scoreboard at the bottom; BANKRUPT takes away whatever that team earned on the current puzzle. <b>🔓 FREE PLAY</b>: call any letter (vowels free, consonants 500 each) and a miss doesn't cost the turn. <b>🦹 STEAL</b>: take up to 500 points from a team of your choice. (With only one team or Group, Steal and Pay It Forward become <b>🎉 BONUS</b>: +1,000 and spin again, and Lose a Turn becomes a big <b>2,500</b> wedge.) In the 🌿 Recovery look, <b>🤝 PAY IT FORWARD</b> gives 300 to another team and 300 to you, and <b>🙏 GRATITUDE</b> earns 500 for sharing something you're grateful for. Once it's played, that wedge changes to a new wellness prompt — 🌱 Self-Care, 🧰 Coping Skill, 💪 Strength, 💬 Kind Words, then 🌬️ Deep Breath — each worth 500. <b>🚂 EXPRESS</b>: ride it to call consonants for 1,000 each (and buy vowels) without spinning — one miss is BANKRUPT — or play it safe as a single 1,000. <b>✖2 DOUBLE PLAY</b>: your next spin counts double. <b>💰 JACKPOT</b>: +2,500 and spin again. <b>🃏 WILD CARD</b>: a free letter is revealed, then spin again. Stuck? The host can use <b>💡 Hint</b> once per puzzle to reveal a letter. At the end, the leading team plays a <b>🏁 Bonus Round</b>: R S T L N E are free, they pick 3 consonants and a vowel, then have 30 seconds to say the answer for +2,000 (turn it off in Settings).</p>
+      <p><b style="color:var(--orange)">🎡 Spin &amp; Solve</b> — The highlighted team clicks <b>SPIN</b>. If it lands on points, they call a consonant. Click that letter on the keyboard, and they earn the points for each time it appears and spin again. Vowels cost ${App.data.settings.vowelCost}. A miss, BANKRUPT or LOSE A TURN passes to the next team. Land on a <b>🎁 MYSTERY</b> wedge and it's worth 1,000 per letter; get a letter right and the team can keep the points or give them up to flip the card: 50/50 for a +2,500 JACKPOT or BANKRUPT. When a team thinks they know it, click <b>Solve it!</b>, have them say it out loud, and type it into the empty squares (keyboard or on-screen letters; ⌫ to fix). <b>Check answer</b> tells you if they got it: right = 500-point bonus, wrong = next team's turn. Points go straight onto the scoreboard at the bottom; BANKRUPT takes away whatever that team earned on the current puzzle. <b>🔓 FREE PLAY</b>: call any letter (vowels free, consonants 500 each) and a miss doesn't cost the turn. <b>🦹 STEAL</b>: take up to 500 points from a team of your choice. (With only one team or Group, Steal becomes <b>🎉 BONUS</b>: +1,000 and spin again, and Lose a Turn becomes a big <b>2,500</b> wedge.) <b>🚂 EXPRESS</b>: ride it to call consonants for 1,000 each (and buy vowels) without spinning — one miss is BANKRUPT — or play it safe as a single 1,000. <b>✖2 DOUBLE PLAY</b>: your next spin counts double. <b>💰 JACKPOT</b>: +2,500 and spin again. <b>🃏 WILD CARD</b>: a free letter is revealed, then spin again. Stuck? The host can use <b>💡 Hint</b> once per puzzle to reveal a letter. At the end, the leading team plays a <b>🏁 Bonus Round</b>: R S T L N E are free, they pick 3 consonants and a vowel, then have 30 seconds to say the answer for +2,000 (turn it off in Settings).</p>
       <p><b style="color:var(--green)">🔤 Word Guess</b> — everyone plays together, no teams or points. Find the hidden 5-letter word in 6 tries: type the room's guess and press Enter. <b style="color:#3ee08f">Green</b> = right letter, right spot; <b style="color:var(--yellow)">yellow</b> = in the word, wrong spot; gray = not in the word. Then press Next word.</p>
       <p><b style="color:var(--pink)">🎲 Daily Doubles</b> — each Quiz Board hides one or two. It belongs to the team whose pick it was: they bet any amount up to their score (or the board's top value), and only they answer.</p>
       <p><b style="color:#4fd1c5">🧩 Crossword</b> — Pick a puzzle (or make your own: one <b>word | clue</b> per line) and the app builds a crossword from it — a fresh layout every time. The whole room solves it together: click a square (click again to switch Across/Down) or a clue, then type. <b>☰ Options</b> has Check (wrong letters turn red), reveal a letter, a word or everything, hide the clue list for a bigger grid, large text, a new layout and Print. Use <b>− Fit ＋</b> (or the − and + keys) to zoom in for easier reading. Print lets you print the blank puzzle and the answers separately (same layout as on screen). Correct words flash green. <b>⚡ Quick crossword</b> builds one from your one-word trivia answers. <b>📄 Save blank template</b> gives you a text file to fill in (== Title, then word | clue lines); <b>📥 Import from text file</b> builds the crossword from it automatically.</p>
@@ -635,7 +662,7 @@ function showHelp() {
       <p><b>🐈 Wandering cat</b> — every so often a little cat strolls along the bottom of the screen: chasing a butterfly, batting yarn, snacking or napping. He can’t be tapped and fades out whenever he’s in front of a button. Turn him off in Settings → Every game → Wandering cat.</p>
       <p><b>❄️ Falling snow</b> — Settings → Every game → Falling snow puts gentle snow over every screen. It never blocks a tap and doesn’t print.</p>
       <p><b>Getting around:</b> every game has <b>◀ Back</b> and <b>Next ▶</b> (or the <kbd>←</kbd> <kbd>→</kbd> keys) for questions, boards or puzzles, and the <b>☰ Menu</b> has 🏁 End game, 🏠 Quit to Home and ⏸ Pause. In Everyone-answers Trivia, going back to a scored question lets you fix who got it right.</p>
-      <p><b>Look:</b> switch between <b>🎩 Classic</b> (navy &amp; gold), <b>🎈 Playful</b> (the original bright colours) and <b>🌿 Recovery</b> (calm and friendly) in <b>☰ Menu → 🎨 Look</b> or Settings. Recovery also switches every game to the <b>Mental Health &amp; Recovery</b> question set; Classic and Playful use your regular questions.</p>
+      <p><b>Look:</b> switch between <b>🎩 Classic</b> (navy &amp; gold) and <b>🎈 Playful</b> (the original bright colours) in <b>☰ Menu → 🎨 Look</b> or Settings. Both looks use the same questions.</p>
       <p><b>Tips:</b> Press <kbd>F11</kbd> for full screen on a projector. Press <kbd>Esc</kbd> to close a pop-up.</p></div>`,
     actions: [{ label: 'Got it!', cls: 'pink' }],
   });
@@ -695,7 +722,7 @@ App.screens.settings = (el) => {
         <label class="field"><span>Sound effects</span>${sel('sSound', [[1, 'On'], [0, 'Off']], s.sound ? 1 : 0)}</label>
         <label class="field"><span>🐈 Wandering cat</span>${sel('sKitty', [[1, 'On'], [0, 'Off']], s.kitty !== false ? 1 : 0)}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
-        <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look'], ['recovery', '🌿 Recovery — friendly look + mental health & recovery questions']], App.look)}</label>
+        <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
     </div>`;
   const on = (id, fn) => $('#' + id, el).onchange = e => { fn(e.target.value); App.save(); toast('Saved ✓'); };
@@ -712,7 +739,7 @@ App.screens.settings = (el) => {
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
 };
 
-const LOOK_NAMES = { classic: 'Classic', playful: 'Playful', recovery: 'Recovery' };
+const LOOK_NAMES = { classic: 'Classic', playful: 'Playful' };
 // ================= ☰ HOST MENU =================
 const Menu = {
   isOpen() { return !!$('#menuBack'); },
@@ -727,7 +754,7 @@ const Menu = {
       <div class="menu-head"><b>☰ Host menu</b><button class="icon-btn" id="mClose" title="Close (Esc)">✕</button></div>
       <section class="looks"><h4>🎨 Choose a look</h4>
         <div class="look-pick">
-          ${[['classic', '🎩', 'Classic', 'Navy &amp; gold'], ['playful', '🎈', 'Playful', 'Bright &amp; fun'], ['recovery', '🌿', 'Recovery', 'Mental health questions']].map(([k, ic, n, sub]) =>
+          ${[['classic', '🎩', 'Classic', 'Navy &amp; gold'], ['playful', '🎈', 'Playful', 'Bright &amp; fun']].map(([k, ic, n, sub]) =>
             `<button class="lk ${App.look === k ? 'on' : ''}" data-look="${k}"><span class="ic">${ic}</span><b>${n}</b><small>${sub}</small></button>`).join('')}
         </div>
       </section>
