@@ -38,7 +38,7 @@ const ER_LOCKS = [
   { k: 'lights', name: 'Light Switches', what: 'Myth or Fact', sym: '■', col: '#3ee08f' },
   { k: 'shelf', name: 'Bookshelf', what: 'Scrambled note', sym: '★', col: '#ffd23f' },
 ];
-const ER_HINT_AFTER = 180;
+const ER_HINT_AFTER = 180; // seconds on one lock before "Want a hint?" pops up
 // Difficulty: how hard each lock is. Hot Seat levels (lvl 1–5) pick the trivia when a set has them;
 // Hard also uses the set's 400/500 Quiz Board clues as multiple choice.
 const ER_DIFF = [
@@ -47,11 +47,30 @@ const ER_DIFF = [
   { name: 'Hard', ic: '🔴', wheel: 6, qs: 4, lv: [4, 5], myths: 6, hints: 2, sub: 'Tougher questions, 6 switches, decoy letters, 2 hints' },
 ];
 // Escape Run: 3 rooms in a row, each one a step harder
-const ER_STAGES = [
-  { name: 'The Front Room', wall: 'stage-0' },
-  { name: 'The Study', wall: 'stage-1' },
-  { name: 'The Vault', wall: 'stage-2' },
-]; // seconds on one lock before "Want a hint?" pops up
+// Rooms of the house. A single room is the living room; an Escape Run goes living room → kitchen → attic.
+// Each room has its own look, its own names for the lock objects, and a few decorations.
+const ER_HOUSE = {
+  living: { name: 'The Living Room', cls: 'rm-living', plant: '🪴',
+    labels: { drawer: 'Side Table', safe: 'Wall Safe', lights: 'Light Switches', shelf: 'Bookshelf', door: 'Front Door' },
+    props: [['rug', ''], ['couch', '🛋️'], ['frame', '🖼️'], ['clock', '🕰️']] },
+  kitchen: { name: 'The Kitchen', cls: 'rm-kitchen', plant: '🧺',
+    swap: { safe: 'match' }, // the kitchen's oven is a recipe matching lock instead of a trivia safe
+    labels: { drawer: 'Kitchen Drawer', safe: 'Old Oven', lights: 'Light Switches', shelf: 'Pantry Shelf', door: 'Back Door' },
+    props: [['pots', '🍳'], ['fridge', ''], ['table', ''], ['kettle', '☕'], ['fruit', '🍎']] },
+  attic: { name: 'The Attic', cls: 'rm-attic', plant: '🕯️',
+    swap: { lights: 'radio' }, // the attic's old radio replaces the light switches: tune out the myth
+    labels: { drawer: 'Old Dresser', safe: 'Iron Strongbox', lights: 'Old Radio', shelf: 'Dusty Shelf', door: 'Attic Hatch' },
+    props: [['beams', ''], ['web', '🕸️'], ['boxes', '📦'], ['box2', '📦'], ['trunk', '🧳']] },
+};
+const ER_STAGES = ['living', 'kitchen', 'attic'].map(k => ({ k, name: ER_HOUSE[k].name }));
+// Holiday decorations by topic
+const erDeco = set => /christmas|holiday/i.test(set) ? 'xmas' : /new year|year in review/i.test(set) ? 'newyear' : /thanksgiving/i.test(set) ? 'fall' : /halloween/i.test(set) ? 'halloween' : '';
+const ER_DECO = {
+  xmas: [['tree', '🎄'], ['gift1', '🎁'], ['gift2', '🎁'], ['stock1', '🧦'], ['stock2', '🧦'], ['wreath', '']],
+  newyear: [['bal1', '🎈'], ['bal2', '🎈'], ['bal3', '🎈'], ['party', '🎉'], ['hat', '🥳']],
+  fall: [['pump1', '🎃'], ['corn', '🌽'], ['leaf1', '🍁'], ['leaf2', '🍂'], ['pie', '🥧']],
+  halloween: [['pump1', '🎃'], ['pump2', '🎃'], ['bat1', '🦇'], ['bat2', '🦇'], ['ghost', '👻'], ['web2', '🕸️']],
+};
 
 const erNorm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 const erInSet = (k, set) => (App.data[k] || []).filter(x => (x.sets || []).includes(set));
@@ -168,7 +187,7 @@ App.screens.escapeSetup = (el) => {
 // ---------------------------------------------------------------- the room
 App.screens.escapePlay = (el, opts) => {
   const set = opts.set, base = erRoomFor(set), run = opts.run, D = ER_DIFF[opts.diff ?? 1];
-  const stage = run ? ER_STAGES[run.stage] : null, lastRoom = !run || run.stage === ER_STAGES.length - 1;
+  const stage = run ? ER_STAGES[run.stage] : null, house = ER_HOUSE[stage ? stage.k : 'living'], deco = erDeco(set), lastRoom = !run || run.stage === ER_STAGES.length - 1;
   // in a run, rooms 1–2 get their own name and a number code; the story room's code word opens the last door
   const room = run ? { ...base, name: `${stage.name}`, code: lastRoom ? base.code : null, story: run.stage === 0 ? base.story : `Room ${run.stage + 1} of 3: ${stage.name}. ${run.stage === 1 ? 'The next door locked behind you. It gets trickier from here!' : 'The last room. Get through this door and you are free!'}` } : base;
   const used = new Set(run ? run.used : []);
@@ -194,6 +213,29 @@ App.screens.escapePlay = (el, opts) => {
     if (t) return t.question;
     return word.hint && erNorm(word.hint) !== erNorm(set) ? word.hint : '';
   })();
+  // ---- room swaps: the kitchen's recipe match (crossword word + clue pairs) and the attic's radio (spot the myth)
+  const kind = { safe: house.swap?.safe || 'trivia', lights: house.swap?.lights || 'switches' };
+  const pairs = kind.safe !== 'match' ? [] : (() => {
+    const n = [3, 4, 5][opts.diff ?? 1];
+    const cr = (App.data.cross || []).filter(c => c.title === set || (c.sets || []).includes(set)).flatMap(c => c.entries || [])
+      .filter(e => e.word && e.clue && e.clue.length <= 70 && e.word.length <= 16 && erNorm(e.word) !== erNorm(W)).map(e => ({ a: e.clue, b: e.word.toUpperCase() }));
+    const bd = (App.data.board || []).filter(c => c.board === set && c.answer && c.clue && c.clue.length <= 90 && c.answer.length <= 22 && !/^(myth|fact|true|false)$/i.test(c.answer.trim())).map(c => ({ a: c.clue, b: c.answer.trim() }));
+    const tq = erTrivia(set).filter(q => q.question.length <= 90 && q.answer.length <= 22).map(q => ({ a: q.question, b: q.answer }));
+    const out = [], seen = new Set();
+    for (const x of [...shuffle(fresh(cr, x => 'c' + x.b)), ...shuffle(bd), ...shuffle(tq)]) { const k = erNorm(x.b); if (!seen.has(k)) { seen.add(k); out.push(x); } if (out.length >= n) break; }
+    return out;
+  })();
+  const radio = kind.lights !== 'radio' ? [] : (() => {
+    const n = [2, 3, 4][opts.diff ?? 1];
+    const all = (window.GS_ACTIVITIES?.myths || []).filter(m => !/christmas|holiday/i.test(m.cat) || /christmas|holiday/i.test(set));
+    const mine = erMyths(set);
+    const ff = shuffle(fresh(mine.filter(m => m.fact), m => 'm' + m.s)), mm = shuffle(fresh(mine.filter(m => !m.fact), m => 'm' + m.s));
+    const used2 = new Set();
+    const extraF = shuffle(all.filter(m => m.fact && !used2.has(m.s))), extraM = shuffle(all.filter(m => !m.fact && !used2.has(m.s)));
+    const F = [...ff, ...extraF].filter(m => !used2.has(m.s)), M = [...mm, ...extraM].filter(m => !used2.has(m.s));
+    return Array.from({ length: n }, (_, i) => ({ myth: M[i], opts: shuffle([M[i], F[i * 2], F[i * 2 + 1]]) })).filter(r => r.opts.every(Boolean));
+  })();
+  usedNow.push(...pairs.map(x => 'c' + x.b), ...radio.flatMap(r => r.opts.map(m => 'm' + m.s)));
   // ---- the door code: symbols in a random order on the door; each lock gives the piece for its symbol
   const doorOrder = shuffle(ER_LOCKS.map(l => l.k));
   const code = room.code || Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join('');
@@ -205,23 +247,25 @@ App.screens.escapePlay = (el, opts) => {
   App.gameBar({ title: `${room.ic} ${esc(room.name)}${run ? ` <small class="er-runpill">Room ${run.stage + 1}/3</small>` : ''} <small class="er-diffpill d${opts.diff ?? 1}">${D.name}</small>`, extra: `<span class="er-clock" id="erClock">${erTime(st.left)}</span>`, endAction: async () => { if (await confirmBox('Leave the room? The game will end.', 'Leave')) App.show('escapeSetup'); } });
 
   el.innerHTML = `
-    <div class="er ${room.snow ? 'snowy' : ''} ${stage ? stage.wall : ''}">
+    <div class="er ${room.snow || deco === 'xmas' ? 'snowy' : ''} ${house.cls} ${deco ? 'deco-' + deco : ''}">
       <div class="er-scene" id="erScene">
         <div class="er-wall"></div><div class="er-floor"></div>
         <div class="er-lamp" id="erLamp"><i></i><b></b></div>
+        <div class="er-props">${house.props.map(([c, e]) => `<span class="er-prop p-${c}">${e}</span>`).join('')}
+          ${deco ? `<span class="er-garland"></span>${ER_DECO[deco].map(([c, e]) => `<span class="er-prop d-${c}">${e}</span>`).join('')}` : ''}</div>
         <div class="er-dark" id="erDark"></div>
 
         <button class="er-obj er-desk" data-k="drawer" style="--lc:${L('drawer').col}">
-          <span class="er-art"><span class="top"></span><span class="drawer"><i></i></span><span class="leg l"></span><span class="leg r"></span><span class="er-plant">🪴</span></span>
-          <span class="er-badge">${L('drawer').sym}</span><span class="er-lbl">Desk Drawer<small>Word lock</small></span></button>
+          <span class="er-art"><span class="top"></span><span class="drawer"><i></i></span><span class="leg l"></span><span class="leg r"></span><span class="er-plant">${house.plant}</span></span>
+          <span class="er-badge">${L('drawer').sym}</span><span class="er-lbl">${house.labels.drawer}<small>Word lock</small></span></button>
 
-        <button class="er-obj er-safe" data-k="safe" style="--lc:${L('safe').col}">
-          <span class="er-art"><span class="door"><span class="dial"></span><span class="lights">${qs.map(() => '<i></i>').join('')}</span></span></span>
-          <span class="er-badge">${L('safe').sym}</span><span class="er-lbl">Wall Safe<small>Trivia</small></span></button>
+        <button class="er-obj er-safe ${kind.safe === 'match' ? 'is-match' : ''}" data-k="safe" style="--lc:${L('safe').col}">
+          <span class="er-art"><span class="door"><span class="dial"></span><span class="lights">${(kind.safe === 'match' ? pairs : qs).map(() => '<i></i>').join('')}</span></span>${kind.safe === 'match' ? '<span class="er-cards">🗂️</span>' : ''}</span>
+          <span class="er-badge">${L('safe').sym}</span><span class="er-lbl">${house.labels.safe}<small>${kind.safe === 'match' ? 'Match the recipe cards' : 'Trivia'}</small></span></button>
 
-        <button class="er-obj er-switch" data-k="lights" style="--lc:${L('lights').col}">
-          <span class="er-art"><span class="plate"><i></i><i></i><i></i><i></i></span></span>
-          <span class="er-badge">${L('lights').sym}</span><span class="er-lbl">Light Switches<small>Myth or Fact</small></span></button>
+        <button class="er-obj er-switch ${kind.lights === 'radio' ? 'is-radio' : ''}" data-k="lights" style="--lc:${L('lights').col}">
+          <span class="er-art">${kind.lights === 'radio' ? `<span class="radio"><span class="spk"></span><span class="dialr"><i></i></span><span class="leds">${radio.map(() => '<i></i>').join('')}</span></span>` : '<span class="plate"><i></i><i></i><i></i><i></i></span>'}</span>
+          <span class="er-badge">${L('lights').sym}</span><span class="er-lbl">${house.labels.lights}<small>${kind.lights === 'radio' ? 'Tune out the myth' : 'Myth or Fact'}</small></span></button>
 
         <button class="er-obj er-window" data-k="window">
           <span class="er-art"><span class="sky"><span class="sun"></span><span class="flakes"></span></span><span class="bars"></span></span>
@@ -230,12 +274,12 @@ App.screens.escapePlay = (el, opts) => {
         <button class="er-obj er-shelf locked" data-k="shelf" style="--lc:${L('shelf').col}">
           <span class="er-art"><span class="row">${'<i></i>'.repeat(6)}</span><span class="row">${'<i></i>'.repeat(5)}<span class="note">📜</span></span><span class="row">${'<i></i>'.repeat(6)}</span>
             <span class="chain a"></span><span class="chain b"></span><span class="padlock">🔒</span></span>
-          <span class="er-badge">${L('shelf').sym}</span><span class="er-lbl">Bookshelf<small id="erShelfSub">Opens after 3 locks</small></span></button>
+          <span class="er-badge">${L('shelf').sym}</span><span class="er-lbl">${house.labels.shelf}<small id="erShelfSub">Opens after 3 locks</small></span></button>
 
         <button class="er-obj er-door" data-k="door">
           <span class="er-art"><span class="slab"><span class="panel1"></span><span class="panel2"></span><span class="knob"></span>
             <span class="syms">${doorOrder.map(k => `<i style="color:${L(k).col}">${L(k).sym}</i>`).join('')}</span></span><span class="glow"></span></span>
-          <span class="er-lbl">Exit Door<small>Enter the code</small></span></button>
+          <span class="er-lbl">${house.labels.door}<small>Enter the code</small></span></button>
       </div>
       <div class="er-bar">
         <button class="btn ghost sm" id="erStory">📜 Story</button>
@@ -303,23 +347,25 @@ App.screens.escapePlay = (el, opts) => {
       <div><h2>${title}</h2><small>${sub}</small></div><div class="spacer"></div>
       ${k === 'window' || k === 'door' ? '' : `<button class="btn ghost sm er-hintbtn" id="erHint">💡 Hint <span id="erHintN"></span></button>`}
       <button class="btn ghost sm" id="erBack">✕ Back to room</button></div>`;
-    const builders = { drawer: drawerLock, safe: safeLock, lights: lightsLock, shelf: shelfLock, window: windowCard, door: doorLock };
+    const builders = { drawer: drawerLock, safe: kind.safe === 'match' ? matchLock : safeLock, lights: kind.lights === 'radio' ? radioLock : lightsLock, shelf: shelfLock, window: windowCard, door: doorLock };
     pop.innerHTML = `<div class="er-card er-lock-${k}">${head(...({
-      drawer: ['Desk Drawer', 'A 5-letter word lock. Roll the letters to spell a word about ' + esc(set) + '.'],
-      safe: ['Wall Safe', `Answer ${qs.length} questions to light every dial.`],
-      lights: ['Light Switches', 'Set each switch to MYTH or FACT, then test the lights.'],
-      shelf: ['Bookshelf', 'The note is scrambled! Unscramble each word.'],
+      drawer: [house.labels.drawer, 'A 5-letter word lock. Roll the letters to spell a word about ' + esc(set) + '.'],
+      safe: kind.safe === 'match' ? [house.labels.safe, `Match each recipe card to its word to heat the oven. ${pairs.length} pairs.`] : [house.labels.safe, `Answer ${qs.length} questions to light every dial.`],
+      lights: kind.lights === 'radio' ? [house.labels.lights, `Every station plays two facts and one myth. Tune out the myth! ${radio.length} stations.`] : [house.labels.lights, 'Set each switch to MYTH or FACT, then test the lights.'],
+      shelf: [house.labels.shelf, 'The note is scrambled! Unscramble each word.'],
       window: ['The Window', 'Share as a group and win 2 extra minutes.'],
-      door: ['Exit Door', 'Enter the code in the order the door shows.'],
+      door: [house.labels.door, 'Enter the code in the order the door shows.'],
     }[k]))}<div class="er-body" id="erBody"></div></div>`;
     $('#erBack', pop).onclick = () => { Sfx.click(); closePop(); };
     builders[k]($('#erBody', pop));
     paintHint();
     // the host window (☰ Menu → host view) shows this lock's answer
-    const ans = { drawer: W, safe: qs.map((q, i) => `${i + 1}. ${q.answer}`).join('  '), lights: myths.map((m, i) => `${i + 1} ${m.fact ? 'FACT' : 'MYTH'}`).join(' · '), shelf: P.join(' '), door: code }[k];
-    if (ans) HostView.set({ game: '🔐 Escape Room', meta: `${room.name} · ${lock ? lock.name : 'Exit Door'}`, answer: ans, answerLabel: `Door code: ${code}` });
+    const ans = { drawer: W, safe: ansSafe(), lights: ansLights(), shelf: P.join(' '), door: code }[k];
+    if (ans) HostView.set({ game: '🔐 Escape Room', meta: `${room.name} · ${house.labels[k] || 'Window'}`, answer: ans, answerLabel: `Door code: ${code}` });
     setTimeout(() => { if (st.open === k) Cat?.settle(); }, 380);
   }
+  function ansSafe() { return kind.safe === 'match' ? pairs.map(x => x.b).join(' · ') : qs.map((q, i) => `${i + 1}. ${q.answer}`).join('  '); }
+  function ansLights() { return kind.lights === 'radio' ? radio.map((r, i) => `${i + 1}. Myth: ${r.myth.s}`).join('  ') : myths.map((m, i) => `${i + 1} ${m.fact ? 'FACT' : 'MYTH'}`).join(' · '); }
   function closePop() { pop.hidden = true; pop.className = 'er-pop'; pop.innerHTML = ''; st.open = null; setTimeout(() => { if (!st.open && !st.over) Cat?.settle(); }, 0); HostView.set({ game: '🔐 Escape Room', meta: room.name, answer: `Door code: ${code}` }); }
   function paintHint() {
     const b = $('#erHint', pop); if (!b) return;
@@ -456,7 +502,7 @@ App.screens.escapePlay = (el, opts) => {
     sh.classList.remove('locked'); sh.classList.add('unchain');
     $('#erShelfSub', el).textContent = 'Scrambled note';
     Sfx.loseTurn?.(); setTimeout(() => Sfx.ding(), 450);
-    toast('🔗 The chains fell off the bookshelf!');
+    toast(`🔗 The chains fell off the ${house.labels.shelf.toLowerCase()}!`);
   }
 
   // ---------------- 🔤 Desk drawer: 5 letter wheels
@@ -590,6 +636,76 @@ App.screens.escapePlay = (el, opts) => {
       st.sw[j] = myths[j].fact; st.lockedSw.push(j);
       lightsLock(body); paintHint();
       toast(`💡 Switch ${j + 1} is set for you`);
+    };
+  }
+
+  // ---------------- 🗂️ Kitchen oven: match each recipe card (clue) to its word
+  function matchLock(body) {
+    st.mt ||= { done: [], pick: null, L: shuffle(pairs.map((_, i) => i)), R: shuffle(pairs.map((_, i) => i)) };
+    const m = st.mt;
+    const draw = () => {
+      body.innerHTML = `
+        <div class="er-dials">${pairs.map((_, j) => `<i class="${j < m.done.length ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="er-match ${pairs.length > 4 ? 'many' : ''}">
+          <div class="col">${m.L.map(i => `<button class="er-mc card ${m.done.includes(i) ? 'done' : ''} ${m.pick === i ? 'sel' : ''}" data-i="${i}">${m.done.includes(i) ? `<em>${m.done.indexOf(i) + 1}</em>` : '📝'} ${esc(pairs[i].a)}</button>`).join('')}</div>
+          <div class="col">${m.R.map(i => `<button class="er-mc word ${m.done.includes(i) ? 'done' : ''}" data-i="${i}">${m.done.includes(i) ? `<em>${m.done.indexOf(i) + 1}</em>` : ''}${esc(pairs[i].b)}</button>`).join('')}</div>
+        </div>
+        <div class="er-msg" id="erMsg">${st.solved.safe ? '<b class="ok">✓ The oven is hot and the door pops open!</b>' : m.pick === null ? 'Tap a recipe card, then tap the word it matches.' : 'Now tap the word that matches.'}</div>`;
+      $$('.er-mc.card', body).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (st.solved.safe || m.done.includes(i)) return; m.pick = m.pick === i ? null : i; Sfx.tick(); draw(); });
+      $$('.er-mc.word', body).forEach(b => b.onclick = () => {
+        const i = +b.dataset.i; if (st.solved.safe || m.done.includes(i)) return;
+        if (m.pick === null) { const msg = $('#erMsg', body); msg.textContent = 'Pick a recipe card first (left side).'; shake(msg); return; }
+        if (i === m.pick) { matched(i, b); }
+        else { shake(b); shake($(`.er-mc.card[data-i="${m.pick}"]`, body)); miss('safe', b); }
+      });
+    };
+    const matched = (i, b) => {
+      m.done.push(i); m.pick = null; Sfx.ding();
+      $$('.er-safe .lights i', scene)[m.done.length - 1]?.classList.add('on');
+      good('safe', $(`.er-mc.card[data-i="${i}"]`, body) || $('.er-dials', body), m.done.length < pairs.length ? 'Yum! 🐾' : 'Done! 🔓');
+      draw();
+      if (m.done.length >= pairs.length) solve('safe');
+    };
+    draw();
+    hintFns.safe = () => {
+      const i = (m.pick !== null && !m.done.includes(m.pick)) ? m.pick : pairs.findIndex((_, j) => !m.done.includes(j));
+      if (i < 0) return;
+      matched(i); toast('💡 One pair matched for you');
+    };
+  }
+
+  // ---------------- 📻 Attic radio: every station plays 2 facts and 1 myth. Tune out the myth.
+  function radioLock(body) {
+    st.rd ??= 0; st.rdOut ||= {};
+    const draw = () => {
+      if (st.rd >= radio.length) {
+        body.innerHTML = `<div class="er-dials">${radio.map(() => '<i class="on"></i>').join('')}</div><div class="er-msg"><b class="ok">✓ The radio hums and the lights flicker on!</b></div>`;
+        return;
+      }
+      const r = radio[st.rd], out = st.rdOut[st.rd] ||= [];
+      body.innerHTML = `
+        <div class="er-dials">${radio.map((_, j) => `<i class="${j < st.rd ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="er-q er-station"><small>📻 Station ${st.rd + 1} of ${radio.length}</small>Two of these are true. Which one is the <b>MYTH</b>?</div>
+        <div class="er-ans er-radio-ans">${r.opts.map((o, j) => `<button class="er-a ${out.includes(j) ? 'out' : ''}" data-j="${j}"><span>${j + 1}</span>${esc(o.s)}</button>`).join('')}</div>`;
+      $$('.er-a', body).forEach(b => b.onclick = () => {
+        const j = +b.dataset.j, o = r.opts[j];
+        if (out.includes(j)) return;
+        if (o === r.myth) {
+          b.classList.add('right'); b.innerHTML += `<small>${esc(o.why || '')}</small>`; Sfx.ding(); good('lights', b, st.rd + 1 < radio.length ? 'Static gone! 🐾' : 'Clear signal! 📻');
+          $$('.er-dials i', body)[st.rd]?.classList.add('on', 'pop');
+          $$('.er-switch .leds i', scene)[st.rd]?.classList.add('on');
+          st.rd++;
+          setTimeout(() => { if (st.rd >= radio.length) { scene.classList.add('lit'); solve('lights'); } if (st.open === 'lights') draw(); }, 2200);
+        } else { out.push(j); b.classList.add('out', 'truth'); b.innerHTML += '<small>✅ That one is true!</small>'; shake(b); miss('lights', b); }
+      });
+    };
+    draw();
+    hintFns.lights = () => {
+      if (st.rd >= radio.length) return;
+      const r = radio[st.rd], out = st.rdOut[st.rd] ||= [];
+      const j = r.opts.findIndex((o, i) => o !== r.myth && !out.includes(i));
+      if (j < 0) return;
+      out.push(j); draw(); toast('💡 One true statement tuned out');
     };
   }
 
@@ -739,10 +855,10 @@ App.screens.escapePlay = (el, opts) => {
       st.over = true;
       pop.innerHTML = `<div class="er-card er-answers"><h2>The answers</h2>
         <ul>
-          <li><b style="color:${L('drawer').col}">${L('drawer').sym}</b> Desk drawer: <b>${W}</b></li>
-          <li><b style="color:${L('safe').col}">${L('safe').sym}</b> Wall safe: ${qs.map((q, i) => `<b>${i + 1}.</b> ${esc(q.answer)}`).join('&nbsp;&nbsp;')}</li>
-          <li><b style="color:${L('lights').col}">${L('lights').sym}</b> Light switches: ${myths.map(m => m.fact ? 'FACT' : 'MYTH').join(', ')}</li>
-          <li><b style="color:${L('shelf').col}">${L('shelf').sym}</b> Bookshelf note: <b>${esc(P.join(' '))}</b></li>
+          <li><b style="color:${L('drawer').col}">${L('drawer').sym}</b> ${house.labels.drawer}: <b>${W}</b></li>
+          <li><b style="color:${L('safe').col}">${L('safe').sym}</b> ${house.labels.safe}: ${kind.safe === 'match' ? pairs.map(x => `<b>${esc(x.b)}</b> = ${esc(x.a)}`).join('; ') : qs.map((q, i) => `<b>${i + 1}.</b> ${esc(q.answer)}`).join('&nbsp;&nbsp;')}</li>
+          <li><b style="color:${L('lights').col}">${L('lights').sym}</b> ${house.labels.lights}: ${kind.lights === 'radio' ? radio.map((r, i) => `<b>${i + 1}.</b> the myth was "${esc(r.myth.s)}"`).join(' ') : myths.map(m => m.fact ? 'FACT' : 'MYTH').join(', ')}</li>
+          <li><b style="color:${L('shelf').col}">${L('shelf').sym}</b> ${house.labels.shelf} note: <b>${esc(P.join(' '))}</b></li>
           <li>🚪 Door code: <b>${esc(code)}</b></li></ul>
         <p>${esc(room.win)}</p>
         <div class="er-acts"><button class="btn lg ghost" id="erOther">🗝️ Pick another room</button>${run && !lastRoom ? `<button class="btn lg pink" id="erNext">On to room ${run.stage + 2} ▶</button>` : `<button class="btn lg pink" id="erAgain">🔄 Try this room again</button>`}</div></div>`;

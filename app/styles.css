@@ -2921,9 +2921,6 @@ body.motion-calm .er-door .slab { transition-duration: 1s; }
 .er-sub b { color: var(--text); }
 .er-diffpill, .er-runpill { display: inline-block; vertical-align: middle; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin-left: 6px; background: rgba(255,255,255,.14); letter-spacing: .5px; }
 .er-diffpill.d0 { background: #2f9d64; color: #fff; } .er-diffpill.d1 { background: #d9a52b; color: #2a1a00; } .er-diffpill.d2 { background: #c8433f; color: #fff; }
-.er.stage-1 .er-wall { background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 70px), linear-gradient(180deg, #2f5a4e, #1d3b33); }
-.er.stage-2 .er-wall { background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 3px, transparent 3px 60px), repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 3px, transparent 3px 120px), linear-gradient(180deg, #5a5f6a, #34373f); }
-.er.stage-2 .er-floor { background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 3px, transparent 3px 160px), linear-gradient(180deg, #44474f, #2b2d33); border-top-color: #1b1c20; }
 .er-runmap { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; font-size: clamp(15px, 2.4vh, 19px); }
 .er-runmap span { padding: 6px 14px; border-radius: 12px; background: rgba(255,255,255,.07); border: 2px solid transparent; color: var(--muted); }
 .er-runmap span.done { color: var(--text); border-color: var(--green); }
@@ -2960,3 +2957,108 @@ body.motion-calm .er-sw.wrong { animation: none; background: rgba(217,100,74,.4)
 .er-sws.many .er-sw .s { font-size: clamp(15px, 2.4vh, 19px); }
 .er-sws.many .er-sw .tog button { padding: 6px 12px; font-size: 16px; }
 .er-bulbs.many i { width: 28px; height: 36px; }
+
+/* 🔐 Escape Room: rooms of the house + holiday decorations */
+.er-props { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.er-prop { position: absolute; line-height: 1; filter: drop-shadow(0 6px 8px rgba(0,0,0,.4)); }
+/* living room */
+.p-rug { left: 21%; width: 42%; bottom: 1.5%; height: 13%; border-radius: 50%; background: repeating-radial-gradient(ellipse at center, #8a3b4c 0 12px, #a8566a 12px 22px, #6f2c3b 22px 30px); opacity: .85; filter: none; }
+.p-couch { left: 25%; bottom: 4%; font-size: 21cqh; }
+.p-frame { left: 27.5%; top: 4%; font-size: 10cqh; }
+.p-clock { left: 61%; top: 5%; font-size: 9cqh; }
+/* kitchen */
+.er.rm-kitchen .er-wall { background: repeating-linear-gradient(0deg, rgba(120,150,180,.45) 0 2px, transparent 2px 44px), repeating-linear-gradient(90deg, rgba(120,150,180,.45) 0 2px, transparent 2px 44px), linear-gradient(180deg, #dfe9f2, #b9cadb); }
+.er.rm-kitchen .er-floor { background: conic-gradient(#e9e2d0 25%, #46536a 0 50%, #e9e2d0 0 75%, #46536a 0) 0 0 / 64px 64px; border-top-color: #8a97a8; }
+.er.rm-kitchen .er-desk .top { background: #f1efe9; box-shadow: inset 0 -4px 0 #c9c4b8; }
+.er.rm-kitchen .er-desk .leg { background: #9fb3c8; width: 42%; } .er.rm-kitchen .er-desk .leg.r { width: 8%; }
+.er.rm-kitchen .er-desk .drawer { background: #dfe7ef; border-color: #7d8fa3; z-index: 1; }
+.er.rm-kitchen .er-safe .door { background: linear-gradient(180deg, #f4f4f2, #cfd3d8); border-color: #8a9099; border-radius: 14px; }
+.er.rm-kitchen .er-safe .dial { background: radial-gradient(circle, #333 0 20%, #555 22% 60%, #222 62%); }
+.er.rm-kitchen .er-shelf .er-art { background: #c49a6c; border-color: #8a6440; }
+.er.rm-kitchen .er-shelf .row { border-bottom-color: #8a6440; }
+.er.rm-kitchen .er-shelf .row i { border-radius: 10px 10px 4px 4px; max-width: 13%; opacity: .92; box-shadow: inset 0 6px 0 rgba(255,255,255,.35); }
+.er.rm-kitchen .er-door .slab { background: linear-gradient(90deg, #5e7f9a, #6f93b0 50%, #5e7f9a); }
+.p-pots { left: 4%; top: 6%; font-size: 9cqh; }
+.p-fridge { left: 45.6%; bottom: 7%; width: 12cqh; height: 46cqh; border-radius: 10px; background: linear-gradient(90deg, #e9edf1, #ffffff 40%, #d6dde4); border: 2px solid #9aa6b2; }
+.p-fridge::before { content: ''; position: absolute; left: 0; right: 0; top: 34%; height: 2px; background: #9aa6b2; }
+.p-fridge::after { content: ''; position: absolute; right: 12%; top: 12%; width: 6%; height: 16%; border-radius: 4px; background: #9aa6b2; box-shadow: 0 13cqh 0 #9aa6b2; }
+.p-table { left: 25%; bottom: 6%; width: 26cqh; height: 15cqh; border-top: 2cqh solid #b57a45; background: linear-gradient(90deg, transparent 10%, #8a5a35 10% 16%, transparent 16% 84%, #8a5a35 84% 90%, transparent 90%); }
+.p-kettle { left: 26.5%; bottom: 21.5%; font-size: 8cqh; }
+.p-fruit { left: 31%; bottom: 21.5%; font-size: 8cqh; }
+/* attic */
+.er.rm-attic .er-wall { background: repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 3px, transparent 3px 64px), linear-gradient(180deg, #6b5136, #3f2e1d); }
+.er.rm-attic .er-floor { background: repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 3px, transparent 3px 90px), linear-gradient(180deg, #6e6252, #4a4136); border-top-color: #2c261f; }
+.er.rm-attic .er-window .sky { border-radius: 50%; }
+.er.rm-attic .er-window .bars { border-radius: 50%; }
+.er.rm-attic .er-safe .door { background: linear-gradient(145deg, #5b4a3a, #2f261d); border-color: #1d1712; }
+.er.rm-attic .er-switch .plate { background: linear-gradient(180deg, #9aa0a6, #6d7379); }
+.er.rm-attic .er-lamp b { width: 34%; margin: 0 auto; height: 5cqh; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 50% 40%, #fff6c8, #d8c27a); }
+.er.rm-attic .er-door .slab { background: repeating-linear-gradient(0deg, #6b4a2e 0 26px, #5b3d24 26px 29px); }
+.p-beams { inset: 0; background: linear-gradient(135deg, #2a1d12 0 13%, #4a331f 13% 14.5%, transparent 14.6%), linear-gradient(225deg, #2a1d12 0 13%, #4a331f 13% 14.5%, transparent 14.6%); filter: none; }
+.p-web { left: 1%; top: 1%; font-size: 11cqh; opacity: .8; filter: none; }
+.p-boxes { left: 24%; bottom: 5%; font-size: 15cqh; }
+.p-box2 { left: 30.5%; bottom: 5%; font-size: 10cqh; }
+.p-trunk { left: 55%; bottom: 5%; font-size: 13cqh; }
+
+/* holiday garland along the top of the wall */
+.er-garland { position: absolute; left: 0; right: 0; top: 0; height: 9cqh; }
+.er-garland::after { content: ''; position: absolute; inset: 0; animation: erTwinkle 1.6s steps(2) infinite; }
+.deco-xmas .er-garland { background: radial-gradient(ellipse 50px 26px at 50% 0, transparent 70%, #1f6b3a 72% 88%, transparent 90%) 0 0 / 100px 40px repeat-x; }
+.deco-xmas .er-garland::after { background: radial-gradient(circle, #ff4d5e 5px, transparent 6px) 25px 26px / 200px 40px repeat-x, radial-gradient(circle, #ffd23f 5px, transparent 6px) 75px 34px / 200px 40px repeat-x,
+  radial-gradient(circle, #3d9bff 5px, transparent 6px) 125px 26px / 200px 40px repeat-x, radial-gradient(circle, #3ee08f 5px, transparent 6px) 175px 34px / 200px 40px repeat-x; filter: drop-shadow(0 0 6px rgba(255,255,200,.9)); }
+.deco-newyear .er-garland { background: linear-gradient(135deg, #ff3d8b 25%, transparent 25%) 0 0 / 40px 30px repeat-x, linear-gradient(225deg, #ffd23f 25%, transparent 25%) 20px 0 / 40px 30px repeat-x; }
+.deco-fall .er-garland, .deco-halloween .er-garland { background: conic-gradient(from 150deg at 50% 0, var(--f1) 0 60deg, transparent 60deg) 0 0 / 60px 40px repeat-x, conic-gradient(from 150deg at 50% 0, var(--f2) 0 60deg, transparent 60deg) 30px 0 / 60px 40px repeat-x; }
+.deco-fall { --f1: #c0602a; --f2: #d9a52b; } .deco-halloween { --f1: #ff7a1f; --f2: #6a3fb0; }
+@keyframes erTwinkle { 50% { opacity: .35; } }
+/* christmas */
+.d-tree { left: 52.5%; bottom: 4%; font-size: 28cqh; }
+.d-gift1 { left: 51%; bottom: 3%; font-size: 8cqh; } .d-gift2 { left: 61%; bottom: 3%; font-size: 7cqh; }
+.d-stock1 { left: 5%; bottom: 46%; font-size: 7cqh; rotate: -8deg; } .d-stock2 { left: 74%; bottom: 76%; font-size: 6cqh; rotate: 8deg; }
+.d-wreath { right: 6.5%; top: 22%; width: 14cqh; height: 14cqh; border-radius: 50%; border: 2.6cqh dotted #1f8a4a; box-shadow: 0 0 0 1cqh #17633a inset; filter: none; }
+.d-wreath::after { content: '🎀'; position: absolute; left: 50%; bottom: -3cqh; translate: -50% 0; font-size: 6cqh; }
+.er.rm-kitchen .d-tree { left: 53.5%; }
+/* new year */
+.d-bal1 { left: 21%; top: 20%; font-size: 10cqh; animation: erFloat 3s ease-in-out infinite; }
+.d-bal2 { left: 47%; top: 9%; font-size: 9cqh; animation: erFloat 3.6s ease-in-out infinite .5s; filter: hue-rotate(160deg); }
+.d-bal3 { left: 63%; top: 6%; font-size: 8cqh; animation: erFloat 3.2s ease-in-out infinite 1s; filter: hue-rotate(250deg); }
+.d-party { left: 14%; bottom: 46%; font-size: 7cqh; } .d-hat { left: 56%; bottom: 4%; font-size: 9cqh; }
+@keyframes erFloat { 50% { translate: 0 -10px; } }
+/* fall + halloween */
+.d-pump1 { left: 36%; bottom: 3%; font-size: 10cqh; } .d-pump2 { left: 58%; bottom: 3%; font-size: 8cqh; }
+.d-corn { left: 46%; top: 12%; font-size: 8cqh; rotate: 20deg; } .d-pie { left: 13%; bottom: 46%; font-size: 7cqh; }
+.d-leaf1 { left: 20%; top: 14%; font-size: 6cqh; animation: erFloat 4s ease-in-out infinite; } .d-leaf2 { left: 70%; top: 10%; font-size: 6cqh; animation: erFloat 3.4s ease-in-out infinite .7s; }
+.d-bat1 { left: 30%; top: 10%; font-size: 7cqh; animation: erFloat 1.4s ease-in-out infinite; } .d-bat2 { left: 64%; top: 6%; font-size: 6cqh; animation: erFloat 1.2s ease-in-out infinite .3s; }
+.d-ghost { left: 47%; top: 14%; font-size: 9cqh; opacity: .85; animation: erFloat 3s ease-in-out infinite; } .d-web2 { right: 1%; top: 1%; font-size: 10cqh; opacity: .8; }
+body.motion-calm .er-props *, body.motion-calm .er-garland::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .er-props *, .er-garland::after { animation: none !important; } }
+
+/* 🔐 ESCAPE ROOM: a different lock per room (kitchen recipe match, attic radio) */
+.er-safe.is-match .er-cards { position: absolute; left: 50%; top: -22%; translate: -50% 0; font-size: 9cqh; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); z-index: 2; transition: transform .6s; }
+.er-safe.is-match.solved .er-cards { transform: translateY(-20%) rotate(-8deg); }
+.er-safe.is-match .er-art::before { content: '🔥'; background: #3a1d10; }
+.er-match { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+.er-match .col { display: flex; flex-direction: column; gap: 10px; }
+.er-mc { display: flex; align-items: center; gap: 10px; text-align: left; padding: clamp(9px, 1.6vh, 14px) 14px; border-radius: 12px; border: 2px solid var(--line); background: rgba(255,255,255,.08); color: var(--text);
+  font: inherit; font-size: clamp(17px, 2.6vh, 22px); cursor: pointer; min-height: 52px; transition: background .2s, border-color .2s, transform .2s; }
+.er-mc.card { background: #fff8e6; color: #3b2a14; border-color: #e6cf9a; }
+.er-mc.word { justify-content: center; font-weight: 800; letter-spacing: 1px; }
+.er-mc.sel { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255,210,63,.55); transform: translateX(6px); }
+.er-mc.done { background: #1f9d5c; border-color: #8ef0b8; color: #fff; pointer-events: none; }
+.er-mc em { flex: none; font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.25); font-weight: 800; }
+.er-match.many .er-mc { min-height: 44px; padding: 7px 12px; font-size: clamp(15px, 2.3vh, 19px); }
+.er-switch.is-radio { width: 26cqh; height: 22cqh; bottom: 48%; }
+.er-switch .radio { position: absolute; inset: 0; border-radius: 14px 14px 8px 8px; background: linear-gradient(180deg, #8a5a32, #5b3a1f); border: 3px solid #3a2412; display: grid; grid-template-columns: 1.2fr 1fr; padding: 10%; gap: 8%; }
+.er-switch .radio::before { content: ''; position: absolute; left: 50%; top: -26%; width: 3px; height: 28%; background: #444; rotate: 20deg; transform-origin: bottom; }
+.er-switch .radio .spk { border-radius: 8px; background: repeating-linear-gradient(90deg, #d9c49a 0 4px, #9b8156 4px 7px); grid-row: span 2; }
+.er-switch .radio .dialr { border-radius: 50%; background: radial-gradient(circle, #f1e2bd 0 40%, #b99a62 42%); position: relative; aspect-ratio: 1; align-self: center; }
+.er-switch .radio .dialr i { position: absolute; left: 48%; top: 10%; width: 4%; height: 40%; background: #c0392b; transform-origin: bottom; transition: rotate .6s; }
+.er-switch.is-radio:hover .dialr i { rotate: 60deg; }
+.er-switch .radio .leds { display: flex; gap: 10%; justify-content: center; align-items: center; }
+.er-switch .radio .leds i { width: 18%; aspect-ratio: 1; border-radius: 50%; background: #2a1a0c; transition: background .3s, box-shadow .3s; }
+.er-switch .radio .leds i.on { background: #3ee08f; box-shadow: 0 0 8px #3ee08f; }
+.er-switch.is-radio.solved .radio { box-shadow: 0 0 24px rgba(255,210,63,.6); }
+.er-radio-ans { grid-template-columns: 1fr; }
+.er-radio-ans .er-a { flex-wrap: wrap; font-size: clamp(18px, 2.8vh, 24px); }
+.er-radio-ans .er-a small { flex-basis: 100%; padding-left: 46px; font-size: .78em; opacity: .9; }
+.er-radio-ans .er-a.out.truth { text-decoration: none; opacity: .45; }
+.er-station b { color: var(--pink, #ff5fa2); }
