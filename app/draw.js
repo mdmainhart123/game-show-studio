@@ -6,7 +6,7 @@ const DRAW_LABEL = { easy: '🟢 Easy', medium: '🟡 Medium', hard: '🔴 Hard'
 
 App.screens.drawSetup = (el) => {
   const d = App.data;
-  const L = GameFiles.pick('draw');
+  const L = GameFiles.pick('draw').filter(w => !w.sayOnly);
   const count = lv => L.filter(w => lv === 'mix' || w.level === lv).length;
   el.innerHTML = `
     <div class="setup">
@@ -50,7 +50,7 @@ App.screens.drawPlay = (el, opts) => {
   const d = App.data, teamsMode = opts.mode === 'teams';
   const teams = Scores.teams();
   App.inGame = teamsMode; // the scoreboard only shows when teams are playing for points
-  let deck = Played.order(GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level));
+  let deck = Played.order(GameFiles.pick('draw').filter(w => !w.sayOnly).filter(w => opts.level === 'mix' || w.level === opts.level));
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, peekFrom;
   // on-screen whiteboard: strokes are kept (in 0..1 board coordinates) so the drawing survives a Peek or a resize
   let strokes = [], pen = { color: '#111111', size: 1.5, erase: false }, boardRO = null;

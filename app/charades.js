@@ -2,7 +2,7 @@
 // One word per turn (points by level), or a speed round: as many as you can before time runs out.
 App.screens.charadesSetup = (el) => {
   const d = App.data;
-  const L = GameFiles.pick('draw');
+  const L = GameFiles.pick('draw').filter(w => !w.sayOnly);
   const count = lv => L.filter(w => lv === 'mix' || w.level === lv).length;
   el.innerHTML = `
     <div class="setup">
@@ -47,7 +47,7 @@ App.screens.charadesPlay = (el, opts) => {
   const teamsMode = opts.mode === 'teams', speed = opts.style === 'speed';
   const teams = Scores.teams();
   App.inGame = teamsMode;
-  let deck = Played.order(GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level));
+  let deck = Played.order(GameFiles.pick('draw').filter(w => !w.sayOnly).filter(w => opts.level === 'mix' || w.level === opts.level));
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, got = [], earned = 0;
   const totalTurns = teamsMode ? opts.rounds * teams.length : Infinity;
   const team = () => teams[turn % teams.length];

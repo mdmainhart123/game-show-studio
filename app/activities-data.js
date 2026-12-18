@@ -634,6 +634,11 @@ window.GS_ACTIVITIES = {
     { cat: 'Thoughts Aren\'t Facts', s: 'Stress and tiredness can make your mind busier.', fact: true, why: 'Rest and self-care help calm a noisy mind.' },
     { cat: 'Thoughts Aren\'t Facts', s: 'Every thought you have is true.', fact: false, why: 'Thoughts are just mental events. You can notice them without believing all of them.' },
     { cat: 'Thoughts Aren\'t Facts', s: 'You have to figure out why you had a thought before you can let it go.', fact: false, why: 'You can simply notice a thought, let it pass, and return to what you were doing.' },
+    { cat: 'Thoughts Aren\'t Facts', s: 'Avoiding anything that might bring up a thought keeps you safe from it.', fact: false, why: 'Avoidance keeps anxiety alive and makes the thought feel more dangerous than it is.' },
+    { cat: 'Thoughts Aren\'t Facts', s: 'Replaying a thought over and over rarely leads to an answer.', fact: true, why: 'That\'s rumination — it keeps you stuck in the loop instead of helping the thought pass.' },
+    { cat: 'Thoughts Aren\'t Facts', s: 'Being bothered by a thought is a sign it goes against your values.', fact: true, why: 'That\'s what ego-dystonic means — the thought bothers you because it doesn\'t match who you are.' },
+    { cat: 'Thoughts Aren\'t Facts', s: 'Accepting a thought means you agree with it or will act on it.', fact: false, why: 'Acceptance means letting the thought exist without fighting it, believing it or acting on it.' },
+    { cat: 'Thoughts Aren\'t Facts', s: 'Telling someone about an intrusive thought is like confessing to something bad.', fact: false, why: 'Sharing is an act of courage, not a confession. Counselors are trained to tell thoughts from intentions.' },
     // Inner Critic & Self-Kindness
     { cat: 'Inner Critic & Self-Kindness', s: 'Your inner critic is just being honest with you.', fact: false, why: 'The inner critic exaggerates and overgeneralizes. Real honesty is specific and fair — the critic is neither.' },
     { cat: 'Inner Critic & Self-Kindness', s: 'A harsh inner critic means you have high standards.', fact: false, why: 'High standards motivate. A harsh inner voice holds you back — kinder voices help people bounce back faster.' },

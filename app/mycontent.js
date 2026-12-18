@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "matt-2026-12-14-optimist-pessimist",
+ "id": "matt-2026-12-18-it-vocab",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -2553,11 +2553,11 @@ window.GS_MY_CONTENT = {
      "entries": [
       {
        "word": "intrusive",
-       "clue": "Unwanted thoughts that pop up uninvited"
+       "clue": "___ thought: unwanted and automatic, it pops in uninvited"
       },
       {
        "word": "label",
-       "clue": "Step 2: call it 'just a thought'"
+       "clue": "Name it: 'I'm having an intrusive thought'"
       },
       {
        "word": "acknowledge",
@@ -2569,7 +2569,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "suppress",
-       "clue": "Push away — which backfires"
+       "clue": "Try hard to push a thought out of your mind (it backfires)"
       },
       {
        "word": "rebound",
@@ -2577,7 +2577,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "defusion",
-       "clue": "Creating distance from a thought"
+       "clue": "Seeing a thought as a passing mental event, not a fact or command"
       },
       {
        "word": "elephant",
@@ -2593,7 +2593,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "mindfulness",
-       "clue": "Noticing without judging"
+       "clue": "Noticing thoughts come and go like clouds, then gently returning"
       },
       {
        "word": "return",
@@ -2610,8 +2610,33 @@ window.GS_MY_CONTENT = {
       {
        "word": "fact",
        "clue": "A thought is not one of these"
+      },
+      {
+       "word": "egodystonic",
+       "clue": "Going against your values — why the thought bothers you (2 words, no hyphen)"
+      },
+      {
+       "word": "trigger",
+       "clue": "A situation, feeling or reminder that sets off a thought"
+      },
+      {
+       "word": "avoidance",
+       "clue": "Staying away from anything that might bring up the thought"
+      },
+      {
+       "word": "rumination",
+       "clue": "Replaying and analyzing a thought over and over"
+      },
+      {
+       "word": "acceptance",
+       "clue": "Letting a thought exist without fighting, believing or acting on it"
+      },
+      {
+       "word": "support",
+       "clue": "Talking with a counselor or trusted person — courage, not a confession"
       }
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "vqrhfauq0enb",
@@ -12219,6 +12244,46 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "Optimism strengthens coping, help-seeking and the belief that this matters",
      "answer": "Your effort"
+    },
+    {
+     "id": "ivtqrrlia1lh",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 100,
+     "clue": "A situation, feeling or reminder that sets off a thought",
+     "answer": "A trigger"
+    },
+    {
+     "id": "iv6py6lg2hqh",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 200,
+     "clue": "Staying away from anything that might bring up the thought — it keeps anxiety alive",
+     "answer": "Avoidance"
+    },
+    {
+     "id": "ivbgcmgnjynv",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 300,
+     "clue": "Replaying and analyzing a thought over and over without reaching an answer",
+     "answer": "Rumination"
+    },
+    {
+     "id": "ivefxzp4d0pn",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 400,
+     "clue": "Letting a thought exist without fighting it, believing it or acting on it",
+     "answer": "Acceptance"
+    },
+    {
+     "id": "ivd0i74575js",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 500,
+     "clue": "Talking with a counselor or trusted person — an act of courage, not a confession",
+     "answer": "Support"
     }
    ],
    "wheel": [
@@ -17854,6 +17919,46 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Optimist vs. Pessimist"
      ]
+    },
+    {
+     "id": "ivx2j4gr48qh",
+     "category": "Phrase",
+     "phrase": "A THOUGHT IS NOT A PLAN",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivfmyg31z5ik",
+     "category": "Phrase",
+     "phrase": "BEING BOTHERED SHOWS YOUR VALUES",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivwngup3a0iu",
+     "category": "Phrase",
+     "phrase": "STEP OUT OF THE LOOP",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv93jcqnzwjh",
+     "category": "Phrase",
+     "phrase": "SHARING TAKES COURAGE",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivd6ea8gdtc2",
+     "category": "Phrase",
+     "phrase": "NOTICE IT AND NAME IT",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
     }
    ],
    "words": [
@@ -22239,6 +22344,14 @@ window.GS_MY_CONTENT = {
      "hint": "Optimism",
      "sets": [
       "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "ivvwe7g6c331",
+     "word": "LOOPS",
+     "hint": "Intrusive Thoughts",
+     "sets": [
+      "Intrusive Thoughts"
      ]
     }
    ],
@@ -31936,6 +32049,171 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Optimist vs. Pessimist"
      ]
+    },
+    {
+     "id": "ivqci5aaf6ae",
+     "word": "intrusive thought",
+     "level": "hard",
+     "banned": [
+      "unwanted",
+      "thought",
+      "pop",
+      "mind"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivqaboab528p",
+     "word": "ego-dystonic",
+     "level": "hard",
+     "banned": [
+      "values",
+      "against",
+      "ego",
+      "bother"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv508jnqcc0s",
+     "word": "trigger (for a thought)",
+     "level": "hard",
+     "banned": [
+      "sets",
+      "reminder",
+      "stress",
+      "cause"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivdc8j4529d1",
+     "word": "thought suppression",
+     "level": "hard",
+     "banned": [
+      "push",
+      "away",
+      "suppress",
+      "ignore"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivdtx4gw7hi7",
+     "word": "avoidance (of a thought)",
+     "level": "hard",
+     "banned": [
+      "avoid",
+      "away",
+      "stay",
+      "escape"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivdjs9epgup4",
+     "word": "rumination",
+     "level": "hard",
+     "banned": [
+      "replay",
+      "over",
+      "again",
+      "analyze"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv3eujokzqww",
+     "word": "labeling a thought",
+     "level": "hard",
+     "banned": [
+      "label",
+      "name",
+      "notice",
+      "acknowledge"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivepuodofebp",
+     "word": "defusion",
+     "level": "hard",
+     "banned": [
+      "distance",
+      "separate",
+      "fact",
+      "step"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv8rxzfhblb3",
+     "word": "acceptance (of a thought)",
+     "level": "hard",
+     "banned": [
+      "accept",
+      "allow",
+      "fight",
+      "let"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivqe3h5m7h0o",
+     "word": "reaching out for support",
+     "level": "hard",
+     "banned": [
+      "counselor",
+      "therapist",
+      "talk",
+      "help"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv7ynx8fpapd",
+     "word": "practicing mindfulness",
+     "level": "hard",
+     "banned": [
+      "notice",
+      "present",
+      "clouds",
+      "aware"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
     }
    ],
    "trivia": [
@@ -48119,6 +48397,246 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 25
+    },
+    {
+     "id": "iv8jh6axe6dm",
+     "question": "An unwanted, automatic thought that pops into your mind uninvited is called…",
+     "answer": "An intrusive thought",
+     "wrong": [
+      "Rumination",
+      "A trigger",
+      "A plan"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivjy4zladzaq",
+     "question": "A thought that goes against your values and who you are is called…",
+     "answer": "Ego-dystonic",
+     "wrong": [
+      "Defusion",
+      "Avoidance",
+      "Acceptance"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv4zjm556z62",
+     "question": "Why does an ego-dystonic thought feel so upsetting?",
+     "answer": "It doesn't match who you are",
+     "wrong": [
+      "It means you secretly want it",
+      "It's a warning sign of danger",
+      "It proves something is wrong with you"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivkiom6b9ce8",
+     "question": "A situation, feeling or reminder that sets off a thought is called a…",
+     "answer": "Trigger",
+     "wrong": [
+      "Label",
+      "Defusion",
+      "Value"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivfwiyujm256",
+     "question": "Trying hard to push a thought out of your mind is called…",
+     "answer": "Thought suppression",
+     "wrong": [
+      "Acceptance",
+      "Mindfulness",
+      "Defusion"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivpjctfod6vi",
+     "question": "Staying away from anything that might bring up the thought is called…",
+     "answer": "Avoidance",
+     "wrong": [
+      "Acceptance",
+      "Labeling",
+      "Support"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivtqldlspkbh",
+     "question": "What does avoidance do over time?",
+     "answer": "Keeps anxiety alive and makes the thought feel more dangerous",
+     "wrong": [
+      "Makes the thought go away for good",
+      "Teaches your brain the thought is harmless",
+      "Builds confidence"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivdig98imglr",
+     "question": "Replaying and analyzing a thought over and over without reaching an answer is called…",
+     "answer": "Rumination",
+     "wrong": [
+      "Mindfulness",
+      "Labeling",
+      "Acceptance"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivk9jqang7pr",
+     "question": "Which three habits feed the intrusive thought loop?",
+     "answer": "Suppression, avoidance and rumination",
+     "wrong": [
+      "Labeling, defusion and acceptance",
+      "Mindfulness, support and acceptance",
+      "Noticing, naming and returning"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv0ffghs2bs2",
+     "question": "Saying 'I'm having an intrusive thought — it's my brain making noise' is an example of…",
+     "answer": "Acknowledging and labeling",
+     "wrong": [
+      "Rumination",
+      "Suppression",
+      "Avoidance"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv3sffd2x9it",
+     "question": "Seeing a thought as a passing mental event — not a fact or a command — is called…",
+     "answer": "Defusion",
+     "wrong": [
+      "Suppression",
+      "Avoidance",
+      "Rumination"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivtawgl6poez",
+     "question": "Letting a thought exist without fighting it, believing it or acting on it is called…",
+     "answer": "Acceptance",
+     "wrong": [
+      "Avoidance",
+      "Suppression",
+      "Giving up"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivvj8088eyrg",
+     "question": "Noticing thoughts come and go like clouds, then gently returning to what you were doing, is…",
+     "answer": "Mindfulness",
+     "wrong": [
+      "Rumination",
+      "Avoidance",
+      "Daydreaming"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv88busoqxqf",
+     "question": "When an intrusive thought feels constant or too heavy to manage alone, the next step is…",
+     "answer": "Support — talking with a counselor or trusted person",
+     "wrong": [
+      "Trying harder to push it away",
+      "Avoiding everything that reminds you of it",
+      "Keeping it to yourself"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivdgipao4yz3",
+     "question": "Sharing intrusive thoughts with a counselor or trusted person is best described as…",
+     "answer": "An act of courage, not a confession",
+     "wrong": [
+      "Admitting you did something wrong",
+      "A sign of weakness",
+      "Only for emergencies"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivlsmk5puqdl",
+     "question": "Which tools help an intrusive thought pass?",
+     "answer": "Labeling, defusion, acceptance and mindfulness",
+     "wrong": [
+      "Suppression, avoidance and rumination",
+      "Arguing with the thought until it stops",
+      "Staying busy so you never notice it"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
     }
    ]
   },
@@ -50173,11 +50691,11 @@ window.GS_MY_CONTENT = {
      "entries": [
       {
        "word": "intrusive",
-       "clue": "Unwanted thoughts that pop up uninvited"
+       "clue": "___ thought: unwanted and automatic, it pops in uninvited"
       },
       {
        "word": "label",
-       "clue": "Step 2: call it 'just a thought'"
+       "clue": "Name it: 'I'm having an intrusive thought'"
       },
       {
        "word": "acknowledge",
@@ -50189,7 +50707,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "suppress",
-       "clue": "Push away — which backfires"
+       "clue": "Try hard to push a thought out of your mind (it backfires)"
       },
       {
        "word": "rebound",
@@ -50197,7 +50715,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "defusion",
-       "clue": "Creating distance from a thought"
+       "clue": "Seeing a thought as a passing mental event, not a fact or command"
       },
       {
        "word": "elephant",
@@ -50213,7 +50731,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "mindfulness",
-       "clue": "Noticing without judging"
+       "clue": "Noticing thoughts come and go like clouds, then gently returning"
       },
       {
        "word": "return",
@@ -50230,8 +50748,33 @@ window.GS_MY_CONTENT = {
       {
        "word": "fact",
        "clue": "A thought is not one of these"
+      },
+      {
+       "word": "egodystonic",
+       "clue": "Going against your values — why the thought bothers you (2 words, no hyphen)"
+      },
+      {
+       "word": "trigger",
+       "clue": "A situation, feeling or reminder that sets off a thought"
+      },
+      {
+       "word": "avoidance",
+       "clue": "Staying away from anything that might bring up the thought"
+      },
+      {
+       "word": "rumination",
+       "clue": "Replaying and analyzing a thought over and over"
+      },
+      {
+       "word": "acceptance",
+       "clue": "Letting a thought exist without fighting, believing or acting on it"
+      },
+      {
+       "word": "support",
+       "clue": "Talking with a counselor or trusted person — courage, not a confession"
       }
-     ]
+     ],
+     "rev": 2
     },
     {
      "id": "vqrhfauq0enb",
@@ -59239,6 +59782,46 @@ window.GS_MY_CONTENT = {
      "value": 500,
      "clue": "Optimism strengthens coping, help-seeking and the belief that this matters",
      "answer": "Your effort"
+    },
+    {
+     "id": "ivtqrrlia1lh",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 100,
+     "clue": "A situation, feeling or reminder that sets off a thought",
+     "answer": "A trigger"
+    },
+    {
+     "id": "iv6py6lg2hqh",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 200,
+     "clue": "Staying away from anything that might bring up the thought — it keeps anxiety alive",
+     "answer": "Avoidance"
+    },
+    {
+     "id": "ivbgcmgnjynv",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 300,
+     "clue": "Replaying and analyzing a thought over and over without reaching an answer",
+     "answer": "Rumination"
+    },
+    {
+     "id": "ivefxzp4d0pn",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 400,
+     "clue": "Letting a thought exist without fighting it, believing it or acting on it",
+     "answer": "Acceptance"
+    },
+    {
+     "id": "ivd0i74575js",
+     "board": "Intrusive Thoughts",
+     "category": "Key Terms",
+     "value": 500,
+     "clue": "Talking with a counselor or trusted person — an act of courage, not a confession",
+     "answer": "Support"
     }
    ],
    "wheel": [
@@ -64409,6 +64992,46 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Optimist vs. Pessimist"
      ]
+    },
+    {
+     "id": "ivx2j4gr48qh",
+     "category": "Phrase",
+     "phrase": "A THOUGHT IS NOT A PLAN",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivfmyg31z5ik",
+     "category": "Phrase",
+     "phrase": "BEING BOTHERED SHOWS YOUR VALUES",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivwngup3a0iu",
+     "category": "Phrase",
+     "phrase": "STEP OUT OF THE LOOP",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv93jcqnzwjh",
+     "category": "Phrase",
+     "phrase": "SHARING TAKES COURAGE",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivd6ea8gdtc2",
+     "category": "Phrase",
+     "phrase": "NOTICE IT AND NAME IT",
+     "sets": [
+      "Intrusive Thoughts"
+     ]
     }
    ],
    "words": [
@@ -68536,6 +69159,14 @@ window.GS_MY_CONTENT = {
      "hint": "Optimism",
      "sets": [
       "Optimist vs. Pessimist"
+     ]
+    },
+    {
+     "id": "ivvwe7g6c331",
+     "word": "LOOPS",
+     "hint": "Intrusive Thoughts",
+     "sets": [
+      "Intrusive Thoughts"
      ]
     }
    ],
@@ -77761,6 +78392,171 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Optimist vs. Pessimist"
      ]
+    },
+    {
+     "id": "ivqci5aaf6ae",
+     "word": "intrusive thought",
+     "level": "hard",
+     "banned": [
+      "unwanted",
+      "thought",
+      "pop",
+      "mind"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivqaboab528p",
+     "word": "ego-dystonic",
+     "level": "hard",
+     "banned": [
+      "values",
+      "against",
+      "ego",
+      "bother"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv508jnqcc0s",
+     "word": "trigger (for a thought)",
+     "level": "hard",
+     "banned": [
+      "sets",
+      "reminder",
+      "stress",
+      "cause"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivdc8j4529d1",
+     "word": "thought suppression",
+     "level": "hard",
+     "banned": [
+      "push",
+      "away",
+      "suppress",
+      "ignore"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivdtx4gw7hi7",
+     "word": "avoidance (of a thought)",
+     "level": "hard",
+     "banned": [
+      "avoid",
+      "away",
+      "stay",
+      "escape"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivdjs9epgup4",
+     "word": "rumination",
+     "level": "hard",
+     "banned": [
+      "replay",
+      "over",
+      "again",
+      "analyze"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv3eujokzqww",
+     "word": "labeling a thought",
+     "level": "hard",
+     "banned": [
+      "label",
+      "name",
+      "notice",
+      "acknowledge"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivepuodofebp",
+     "word": "defusion",
+     "level": "hard",
+     "banned": [
+      "distance",
+      "separate",
+      "fact",
+      "step"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv8rxzfhblb3",
+     "word": "acceptance (of a thought)",
+     "level": "hard",
+     "banned": [
+      "accept",
+      "allow",
+      "fight",
+      "let"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "ivqe3h5m7h0o",
+     "word": "reaching out for support",
+     "level": "hard",
+     "banned": [
+      "counselor",
+      "therapist",
+      "talk",
+      "help"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
+    },
+    {
+     "id": "iv7ynx8fpapd",
+     "word": "practicing mindfulness",
+     "level": "hard",
+     "banned": [
+      "notice",
+      "present",
+      "clouds",
+      "aware"
+     ],
+     "sets": [
+      "Intrusive Thoughts"
+     ],
+     "sayOnly": true
     }
    ],
    "trivia": [
@@ -93044,6 +93840,246 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 25
+    },
+    {
+     "id": "iv8jh6axe6dm",
+     "question": "An unwanted, automatic thought that pops into your mind uninvited is called…",
+     "answer": "An intrusive thought",
+     "wrong": [
+      "Rumination",
+      "A trigger",
+      "A plan"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivjy4zladzaq",
+     "question": "A thought that goes against your values and who you are is called…",
+     "answer": "Ego-dystonic",
+     "wrong": [
+      "Defusion",
+      "Avoidance",
+      "Acceptance"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv4zjm556z62",
+     "question": "Why does an ego-dystonic thought feel so upsetting?",
+     "answer": "It doesn't match who you are",
+     "wrong": [
+      "It means you secretly want it",
+      "It's a warning sign of danger",
+      "It proves something is wrong with you"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivkiom6b9ce8",
+     "question": "A situation, feeling or reminder that sets off a thought is called a…",
+     "answer": "Trigger",
+     "wrong": [
+      "Label",
+      "Defusion",
+      "Value"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivfwiyujm256",
+     "question": "Trying hard to push a thought out of your mind is called…",
+     "answer": "Thought suppression",
+     "wrong": [
+      "Acceptance",
+      "Mindfulness",
+      "Defusion"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivpjctfod6vi",
+     "question": "Staying away from anything that might bring up the thought is called…",
+     "answer": "Avoidance",
+     "wrong": [
+      "Acceptance",
+      "Labeling",
+      "Support"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivtqldlspkbh",
+     "question": "What does avoidance do over time?",
+     "answer": "Keeps anxiety alive and makes the thought feel more dangerous",
+     "wrong": [
+      "Makes the thought go away for good",
+      "Teaches your brain the thought is harmless",
+      "Builds confidence"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivdig98imglr",
+     "question": "Replaying and analyzing a thought over and over without reaching an answer is called…",
+     "answer": "Rumination",
+     "wrong": [
+      "Mindfulness",
+      "Labeling",
+      "Acceptance"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivk9jqang7pr",
+     "question": "Which three habits feed the intrusive thought loop?",
+     "answer": "Suppression, avoidance and rumination",
+     "wrong": [
+      "Labeling, defusion and acceptance",
+      "Mindfulness, support and acceptance",
+      "Noticing, naming and returning"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv0ffghs2bs2",
+     "question": "Saying 'I'm having an intrusive thought — it's my brain making noise' is an example of…",
+     "answer": "Acknowledging and labeling",
+     "wrong": [
+      "Rumination",
+      "Suppression",
+      "Avoidance"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv3sffd2x9it",
+     "question": "Seeing a thought as a passing mental event — not a fact or a command — is called…",
+     "answer": "Defusion",
+     "wrong": [
+      "Suppression",
+      "Avoidance",
+      "Rumination"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivtawgl6poez",
+     "question": "Letting a thought exist without fighting it, believing it or acting on it is called…",
+     "answer": "Acceptance",
+     "wrong": [
+      "Avoidance",
+      "Suppression",
+      "Giving up"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivvj8088eyrg",
+     "question": "Noticing thoughts come and go like clouds, then gently returning to what you were doing, is…",
+     "answer": "Mindfulness",
+     "wrong": [
+      "Rumination",
+      "Avoidance",
+      "Daydreaming"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "iv88busoqxqf",
+     "question": "When an intrusive thought feels constant or too heavy to manage alone, the next step is…",
+     "answer": "Support — talking with a counselor or trusted person",
+     "wrong": [
+      "Trying harder to push it away",
+      "Avoiding everything that reminds you of it",
+      "Keeping it to yourself"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivdgipao4yz3",
+     "question": "Sharing intrusive thoughts with a counselor or trusted person is best described as…",
+     "answer": "An act of courage, not a confession",
+     "wrong": [
+      "Admitting you did something wrong",
+      "A sign of weakness",
+      "Only for emergencies"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
+    },
+    {
+     "id": "ivlsmk5puqdl",
+     "question": "Which tools help an intrusive thought pass?",
+     "answer": "Labeling, defusion, acceptance and mindfulness",
+     "wrong": [
+      "Suppression, avoidance and rumination",
+      "Arguing with the thought until it stops",
+      "Staying busy so you never notice it"
+     ],
+     "category": "Intrusive Thoughts",
+     "time": 20,
+     "sets": [
+      "Intrusive Thoughts"
+     ]
     }
    ]
   }
@@ -99275,6 +100311,72 @@ window.GS_MY_CONTENT = {
    "morning",
    "dawn",
    "rise"
+  ],
+  "intrusive thought": [
+   "unwanted",
+   "thought",
+   "pop",
+   "mind"
+  ],
+  "ego-dystonic": [
+   "values",
+   "against",
+   "ego",
+   "bother"
+  ],
+  "trigger (for a thought)": [
+   "sets",
+   "reminder",
+   "stress",
+   "cause"
+  ],
+  "thought suppression": [
+   "push",
+   "away",
+   "suppress",
+   "ignore"
+  ],
+  "avoidance (of a thought)": [
+   "avoid",
+   "away",
+   "stay",
+   "escape"
+  ],
+  "rumination": [
+   "replay",
+   "over",
+   "again",
+   "analyze"
+  ],
+  "labeling a thought": [
+   "label",
+   "name",
+   "notice",
+   "acknowledge"
+  ],
+  "defusion": [
+   "distance",
+   "separate",
+   "fact",
+   "step"
+  ],
+  "acceptance (of a thought)": [
+   "accept",
+   "allow",
+   "fight",
+   "let"
+  ],
+  "reaching out for support": [
+   "counselor",
+   "therapist",
+   "talk",
+   "help"
+  ],
+  "practicing mindfulness": [
+   "notice",
+   "present",
+   "clouds",
+   "aware"
   ]
  }
 };
