@@ -3062,3 +3062,153 @@ body.motion-calm .er-props *, body.motion-calm .er-garland::after { animation: n
 .er-radio-ans .er-a small { flex-basis: 100%; padding-left: 46px; font-size: .78em; opacity: .9; }
 .er-radio-ans .er-a.out.truth { text-decoration: none; opacity: .45; }
 .er-station b { color: var(--pink, #ff5fa2); }
+
+/* ===================== 📱 PHONES & TABLETS (Dec 2026) =====================
+   The smartboard (~1586×721) look is unchanged; these rules only kick in on
+   smaller or taller screens. */
+
+/* Escape Room: the room keeps its wide shape (at least 2.6 : 1) so nothing overlaps.
+   Too tall? it sits in the middle. Too narrow (phone held upright)? it scrolls sideways. */
+.er-pan { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; container-type: size;
+  border-radius: 18px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.er-pan > .er-scene { flex: none; height: min(100cqh, max(100cqw / 2.6, 380px, 50cqh)); width: max(100cqw, min(100cqh, max(100cqw / 2.6, 380px, 50cqh)) * 2.6); }
+.er-swipe { position: absolute; left: 50%; top: 12px; translate: -50% 0; z-index: 12; pointer-events: none; white-space: nowrap;
+  background: rgba(0,0,0,.72); color: #fff; font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; animation: erSwipe 6s ease-in-out forwards; }
+@keyframes erSwipe { 0%, 8% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (max-width: 760px) {
+  /* game bar clock + the code strip under the room */
+  .er-clock { font-size: 20px; min-width: 0; padding: 2px 8px; border-radius: 9px; }
+  .er { margin: -8px -10px; gap: 6px; }
+  .er-bar { gap: 6px; padding: 0 4px; flex-wrap: wrap; justify-content: center; }
+  .er-bar #erStory { padding: 6px 10px; }
+  .er-code { gap: 6px; margin: 0; }
+  .er-slot { min-width: 0; padding: 4px 8px; gap: 4px; border-radius: 10px; }
+  .er-slot .sym { font-size: 18px; } .er-slot b { font-size: 22px; min-width: 16px; }
+  .er-prog { display: none; }
+  .er-card { padding: 14px 14px; border-radius: 16px; }
+  /* setup screen */
+  .er-rooms { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .er-room { padding: 10px 6px; }
+  .er-room b { font-size: 16px; text-align: center; }
+  .er-go { flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+  .er-go .field { min-width: 0; flex: 1 1 140px; }
+  .er-go .btn.xl { flex: 1 1 100%; font-size: 24px; }
+  .er-opts { width: 100%; gap: 8px; }
+  .er-seg { flex-wrap: wrap; width: 100%; }
+  .er-seg-l { flex: 1 1 100%; text-align: center; padding: 4px; border-bottom: 1px solid var(--line); }
+  .er-seg button { flex: 1 1 0; padding: 8px 6px; font-size: 15px; }
+  .er-seg button:first-of-type { border-left: 0; }
+  .er-setup h1 { font-size: 34px; }
+  .er-tag { font-size: 16px; text-align: center; }
+}
+@media (max-height: 500px) {
+  .er-clock { font-size: 20px; min-width: 0; padding: 1px 10px; }
+  .er { margin: -6px -10px; gap: 4px; }
+  .er-slot { padding: 2px 10px; } .er-slot .sym { font-size: 18px; } .er-slot b { font-size: 22px; }
+  .er-card { padding: 10px 18px; gap: 6px; }
+  .er-swipe { display: none; }
+}
+
+/* Home: Activities names wrap instead of getting cut off ("Prompt …") */
+@media (max-width: 560px) {
+  .hm-act { padding: 8px 10px; gap: 8px; align-items: center; }
+  .hm-act .ic { font-size: 26px; }
+  .hm-act b { white-space: normal; font-size: 15px; line-height: 1.15; }
+  .hm-act small { white-space: normal; font-size: 12px; line-height: 1.2; }
+  .hm-head h1 { font-size: 44px; }
+}
+
+/* Timer: the big numbers fit across a phone */
+@media (max-width: 760px) {
+  .tm-num { font-size: min(clamp(70px, 22vh, 220px), 16vw); }
+  .tm-colon { font-size: 10vw; }
+  .tm-clock { padding: 8px 10px; gap: 2px; border-radius: 20px; }
+  .tm-unit small { font-size: 11px; letter-spacing: 1px; }
+}
+
+/* Check-In Wheel: start at the top on tall phones so the wheel isn't cut off */
+@media (max-width: 560px) { .ci { align-content: start; } .ci-wheelbox { width: min(44vh, 78vw); } }
+
+/* Would You Rather: stacked choices grow to fit their words (no overlap with Next) */
+@media (max-width: 760px) and (min-height: 501px) {
+  .wyr-duel { height: auto; }
+  .wyr-opt { min-height: 100px; }
+  .wyr-ask { font-size: 28px; margin-bottom: 0; }
+  .wyr-txt, .wyr-txt.long, .wyr-txt.xlong { font-size: clamp(20px, 6vw, 28px); max-width: none; }
+}
+
+/* Prompt Studio: a little smaller so long prompts fit on a phone */
+@media (max-width: 560px) { .ps-text { font-size: clamp(20px, 6vw, 26px); } }
+
+/* Escape Room lock cards on a phone held upright */
+@media (max-width: 560px) {
+  .er-pop { padding: 6px; align-items: flex-start; }
+  .er-head { flex-wrap: wrap; gap: 6px 10px; }
+  .er-head > div:not(.spacer) { flex: 1 1 calc(100% - 50px); min-width: 0; }
+  .er-head h2 { font-size: 22px; }
+  .er-head small { font-size: 14px; display: block; line-height: 1.3; }
+  .er-hsym { font-size: 30px; }
+  .er-head .spacer { display: none; }
+  .er-head > .btn { flex: 1 1 0; justify-content: center; }
+  .er-hintbtn.nudge::before { left: 0; translate: 0 0; }
+  .er-clue { font-size: 16px; padding: 6px 10px; }
+  .er-wheels { gap: 5px; }
+  .er-wheel button { width: min(16vw, 64px); height: 40px; font-size: 18px; }
+  .er-wheel .win { width: min(16vw, 64px); height: 72px; font-size: 40px; border-width: 3px; }
+  .er-q { font-size: 20px; }
+  .er-ans { grid-template-columns: 1fr; gap: 8px; }
+  .er-a { font-size: 17px; padding: 10px 12px; }
+  .er-bulbs { gap: 14px; flex-wrap: wrap; }
+  .er-sw { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 10px; }
+  .er-sw .s { font-size: 16px; }
+  .er-sw .tog { align-self: center; }
+  .er-sw .tog button { padding: 8px 18px; }
+  .er-note { gap: 10px 16px; padding: 10px; }
+  .er-nw .sl, .er-nw .tl { width: 30px; }
+  .er-nw .sl { height: 38px; font-size: 22px; } .er-nw .tl { height: 32px; font-size: 18px; }
+  .er-nw .slots, .er-nw .tiles { flex-wrap: wrap; justify-content: center; }
+  .er-reflect { padding: 12px; } .er-reflect .q { font-size: 22px; }
+  .er-doorrow { flex-direction: column; gap: 4px; }
+  .er-dl { width: auto; text-align: center; font-size: 14px; }
+  .er-doorrow .er-order { min-width: 0; justify-content: center; }
+  .er-order { gap: 5px; flex-wrap: wrap; }
+  .er-order .arr { font-size: 16px; }
+  .er-os { padding: 4px 8px; gap: 4px; } .er-order .er-os { min-width: 0; }
+  .er-os .sym { font-size: 20px; } .er-os b { font-size: 22px; }
+  .er-entry { gap: 8px; } .er-entry span { width: 52px; height: 60px; font-size: 36px; }
+  .er-keys { grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .er-keys.num { grid-template-columns: repeat(5, 1fr); }
+  .er-keys .k { height: 42px; font-size: 19px; }
+  .er-match { grid-template-columns: 1fr; gap: 10px; }
+  .er-story h2, .er-win h2, .er-timeup h2, .er-answers h2 { font-size: 28px; }
+  .er-story p, .er-win p, .er-timeup p, .er-answers p { font-size: 17px; }
+  .er-kit { scale: .7; transform-origin: 0 100%; }
+}
+
+/* Escape Room lock cards on a phone held sideways: tighter so more fits without scrolling */
+@media (max-height: 500px) {
+  .er-pop { padding: 4px; }
+  .er-head h2 { font-size: 20px; } .er-head small { font-size: 13px; } .er-hsym { font-size: 26px; }
+  .er-head .btn { padding: 4px 10px; font-size: 14px; }
+  .er-clue, .er-msg { font-size: 15px; padding: 4px 10px; }
+  .er-wheel button { height: 28px; font-size: 15px; width: 64px; }
+  .er-wheel .win { height: 54px; width: 64px; font-size: 34px; }
+  .er-q { font-size: 18px; } .er-a { font-size: 15px; padding: 6px 10px; }
+  .er-dials i { width: 26px; height: 26px; border-width: 3px; }
+  .er-bulbs i { width: 24px; height: 32px; }
+  .er-sw { padding: 4px 10px; } .er-sw .s { font-size: 15px; } .er-sw .tog button { padding: 5px 10px; font-size: 14px; }
+  .er-os { padding: 2px 10px; } .er-os .sym { font-size: 20px; } .er-os b { font-size: 22px; }
+  .er-entry span { width: 46px; height: 52px; font-size: 32px; }
+  .er-keys .k { height: 34px; font-size: 17px; }
+  .er-story-ic, .er-win-ic { font-size: 36px; }
+  .er-story h2, .er-win h2, .er-timeup h2, .er-answers h2 { font-size: 26px; }
+  .er-story p, .er-win p, .er-timeup p, .er-answers p, .er-how { font-size: 15px; }
+  .er-reflect .q { font-size: 20px; margin: 6px 0; }
+}
+
+/* Tablets upright (iPad etc.): the brand name stays on one line; it hides when a game's title is in the bar */
+@media (max-width: 1100px) and (min-width: 561px) {
+  .brand { white-space: nowrap; }
+  .topbar:has(.gb-title) .brand > span { display: none; }
+}

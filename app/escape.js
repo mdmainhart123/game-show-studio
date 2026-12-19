@@ -248,7 +248,7 @@ App.screens.escapePlay = (el, opts) => {
 
   el.innerHTML = `
     <div class="er ${room.snow || deco === 'xmas' ? 'snowy' : ''} ${house.cls} ${deco ? 'deco-' + deco : ''}">
-      <div class="er-scene" id="erScene">
+      <div class="er-pan" id="erPan"><div class="er-scene" id="erScene">
         <div class="er-wall"></div><div class="er-floor"></div>
         <div class="er-lamp" id="erLamp"><i></i><b></b></div>
         <div class="er-props">${house.props.map(([c, e]) => `<span class="er-prop p-${c}">${e}</span>`).join('')}
@@ -280,7 +280,8 @@ App.screens.escapePlay = (el, opts) => {
           <span class="er-art"><span class="slab"><span class="panel1"></span><span class="panel2"></span><span class="knob"></span>
             <span class="syms">${doorOrder.map(k => `<i style="color:${L(k).col}">${L(k).sym}</i>`).join('')}</span></span><span class="glow"></span></span>
           <span class="er-lbl">${house.labels.door}<small>Enter the code</small></span></button>
-      </div>
+      </div></div>
+      <div class="er-swipe" id="erSwipe" hidden>👆 Swipe sideways to see the whole room</div>
       <div class="er-bar">
         <button class="btn ghost sm" id="erStory">📜 Story</button>
         <div class="er-code" id="erCode">${ER_LOCKS.map(l => `<div class="er-slot" data-k="${l.k}" style="--lc:${l.col}"><span class="sym">${l.sym}</span><b>?</b></div>`).join('')}</div>
@@ -289,6 +290,10 @@ App.screens.escapePlay = (el, opts) => {
       <div class="er-pop" id="erPop" hidden></div>
     </div>`;
   const scene = $('#erScene', el), pop = $('#erPop', el);
+  // 📱 small screens: the room keeps its shape and scrolls sideways instead of squashing
+  const pan = $('#erPan', el), swipe = $('#erSwipe', el);
+  requestAnimationFrame(() => { if (pan.scrollWidth > pan.clientWidth + 8) swipe.hidden = false; });
+  pan.addEventListener('scroll', () => { swipe.hidden = true; }, { once: true, passive: true });
 
   // ---- clock
   const clockEl = () => $('#erClock');
