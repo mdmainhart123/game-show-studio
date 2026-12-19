@@ -135,7 +135,10 @@ const Kitty = {
         const r = n.getBoundingClientRect(); if (!r.width) return;
         const pts = [[r.left + r.width * .5, r.top + r.height * .5], [r.left + 6, r.top + r.height * .5], [r.right - 6, r.top + r.height * .5], [r.left + r.width * .5, r.top + 6], [r.left + r.width * .5, r.bottom - 4]];
         const busy = pts.some(([px, py]) => px >= 0 && py >= 0 && px < innerWidth && py < innerHeight && document.elementsFromPoint(px, py).some(e => !e.closest('#kittyLayer') && e.closest(SEL)));
-        n.classList.toggle('k-faded', busy);
+        // steady, no flicker: fade at once, but only come back once he's been clear for ~0.8s
+        // (on a phone the cards sit close together, so he'd otherwise blink at every gap)
+        if (busy) { n._clear = 0; n.classList.add('k-faded'); }
+        else if (n.classList.contains('k-faded') && ++n._clear >= 4) n.classList.remove('k-faded');
       });
     }, 200);
   },

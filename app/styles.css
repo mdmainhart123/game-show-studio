@@ -2397,6 +2397,10 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 .k-z { font: 900 18px/1 system-ui, sans-serif; color: #cfe3ff; text-shadow: 0 1px 3px rgba(0,0,0,.6); bottom: clamp(34px, 6vh, 52px); animation: kFloat 2.6s ease-out forwards; }
 @keyframes kFloat { 0% { opacity: 0; transform: translateY(0) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.2); } }
 #kittyLayer .k-faded { opacity: .12 !important; }
+/* iPhone Safari: keep the cat on its own layer so the coat filter + walk bounce don't flicker as it repaints */
+.kitty, .kitty .k-body, .k-prop { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.kitty .k-body { display: inline-block; will-change: transform; }
+.kitty { transition: opacity .5s ease; }
 @media print { #kittyLayer { display: none !important; } }
 /* ===== 🐈 CAT END ===== */
 
