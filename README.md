@@ -1,5 +1,7 @@
 # Game Show Studio
 
+> **New here? Read [GUIDE.md](GUIDE.md) first.** It has the content rules, design decisions, group-play rules and publishing steps. The live site is GitHub Pages (https://mdmainhart123.github.io/game-show-studio/); the Electron and Netlify notes below are from the older version.
+
 A Windows desktop game-show app for groups, run on one projected host screen.
 
 - **Trivia Blitz**: multiple choice with a timer, speed bonus, and host-awarded points

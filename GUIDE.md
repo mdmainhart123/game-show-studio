@@ -1,0 +1,142 @@
+# Game Show Studio: Handoff Guide
+
+*For anyone (person or AI, including Muse) who joins Matt in building this app. Last updated December 20, 2026.*
+
+The code shows **what** the studio does. This guide holds the **why**: Matt's vision, the rules that live outside the code, decisions already made, and what his group has liked or ruled out. Read it before changing anything, and keep it up to date when a decision changes.
+
+---
+
+## 1. What this is and who it's for
+
+Game Show Studio is a browser game-show app (static HTML/CSS/JS, no server, no install). Matt runs it on a **classroom smartboard** with **adult recovery and mental-health groups**. It is also a portfolio piece he shares while job hunting, so polish matters.
+
+- **Repo:** `mdmainhart123/game-show-studio`. All app files are in `app/`.
+- **Live site:** https://mdmainhart123.github.io/game-show-studio/ (GitHub Pages, deploys on every push to `main`).
+- The root `README.md`, `main.js`, `preload.js` and `build/` come from the older Windows/Electron version. The README's Netlify section is out of date: **GitHub Pages is the live site now.**
+
+### What success looks like for Matt
+- Readable from the back of the room, with no scrolling at smartboard size.
+- Easy to run while facilitating: few taps, clear "whose turn" cues, nothing that blocks a tap.
+- Hopeful, shame-free, and fun. The group should leave feeling good.
+- Everyone gets a voice, including quieter members (see Silent Vote and Quiet Voice in Hot Seat).
+
+## 2. Design intent
+
+- **Screen target:** smartboard at about **1586×721**. This is the main target. Everything must fit without scrolling.
+- **Two looks, same content:** **Classic** (navy and gold, Matt's favorite) and **Playful** (bright purple). Both use the same question bank. Never make content that only appears in one look.
+- **Phones and tablets matter too.** Matt checks on his iPhone (portrait, Safari). See section 7.
+- **Home screen** (Dec 2026 redesign): games in labeled rows: Quiz & Trivia, Word Games, Party Games (includes Escape Room), then an Activities row. Footer has team chips (tap to change teams) and the Menu hint. Code: `HOME_GROUPS` / `HOME_ACTS` in `core.js`, and the `🏠 HOME` block in `styles.css`.
+
+## 3. Content rules (always)
+
+- Recovery content is welcome in **every** game and both looks. Keep it **hopeful and shame-free**.
+- **Never** reference drinking, alcohol, drugs or substances, smoking, suicide or self-harm. **No "war stories."** General recovery words (trigger, craving, relapse) are okay in principle, but the Dec 20 cleanup removed relapse-focused items, so lean positive.
+- Avoid diet or calorie emphasis. **Flag sensitive topics to Matt** instead of quietly deciding.
+- No copyrighted logos, music, lyrics or named characters to draw (Draw It uses generic subjects; the Hot Seat "Google It" lifeline uses 🔍, not a logo).
+- Trivia: don't let the correct answer always be the longest option.
+- Word Guess words are exactly **5 letters**.
+
+## 4. Lesson packages (ZIP or PDFs from Matt)
+
+Build each package into **every game as one named set**. Use the quiz/Kahoot, handout, lesson plan, crossword and word-search files. **Skip** video reflection sheets, group notes and facilitator guides.
+
+| Game | What to add |
+|---|---|
+| Trivia Blitz + Hot Seat | ~20–25 questions; add `lvl` 1–5 (and `ord`) so Hot Seat climbs |
+| Quiz Board | 5 categories × 5 clues (100–500); up to 6 categories allowed |
+| Spin & Solve | ~12 phrases (categories: Phrase, Thing, Place, Event) |
+| Word Guess | ~12 five-letter words + hint |
+| Draw It / Say It / Charades | ~15 words with 4 banned words each (`sayOnly: true` for vocab-only cards) |
+| Crossword (+ Match It) | ~15–20 word/clue pairs |
+| Myth or Fact | 10+ statements, balanced myths and facts, each with a "why" |
+| Prompt Studio | journal + letter prompts; **5 new journal prompts with a follow-up ask** |
+| Gratitude Jar | **5 slips** in the "I'm grateful for…, because…" format |
+
+- **Vocabulary sheets:** build terms into the set **in teaching order**. Matt teaches terms in order, building to a "full circle" summary.
+- **Where content goes:** new built-in content goes in `app/mycontent.js` under `banks.standard` (the old recovery bank was deleted on Dec 20). Activity content (`letters`, `journal`, `myths`, `gratitude`, `wyr`, `twoTruths`) is in `app/activities-data.js`.
+- **Merging:** change `GS_MY_CONTENT.id` whenever you change `mycontent.js`, or browsers won't re-merge. An item with the **same id and a higher `rev`** replaces the old one. Items also match by key (question text, word, phrase), so reword a question if it collides.
+- **Folders:** October and November sets are archived in folders (`archive` in `mycontent.js`). **December 2026 sets stay unfoldered.**
+- Escape Room picks up sets automatically; sets with Trivia `lvl` values give it a better Hard mode.
+
+## 5. Decisions already made (and why)
+
+Please don't undo these without asking Matt.
+
+- **Recovery ("Mental Health") look removed** (Dec 18). Matt wanted one content set shown in two looks. A saved "recovery" setting now opens as Classic.
+- **Spin & Solve Pay It Forward / Gratitude wedges** were Recovery-only, so they disappeared with it (code still in `wheel.js`). Matt said: **don't add them back for now; maybe revisit later.**
+- **Wandering cat** (`kitty.js`, on by default in Settings → Every game). It's **off on phones** (`Kitty.phone()`: max-width 760 or max-height 500) because iPhone Safari kept dropping its coat-color filter and it flickered, even after a fade fix. Touch screens (iPad) get a plain orange coat with no CSS filters. The Escape Room helper cat still shows on phones.
+- **"REVERT CAT"** is Matt's undo word: remove the wandering cat. Revert commit `f34b229` ("CAT: wandering cat companion…"), or remove `app/kitty.js`, the `🐈 CAT START … CAT END` block in `styles.css`, the `kitty.js` script tag, and the `// 🐈 CAT` lines in `core.js`. Later commits (phone fixes, Escape Room helper cat using `Kitty.coat()`) touch the cat too, so check those. **Keep the GoatCounter CSP fix** (`adbd9aa`).
+- **Visitor stats:** GoatCounter (cookie-free), Menu → For the host. The page CSP must allow `gc.zgo.at` and the goatcounter domain.
+- **No-repeat question cycles** (`App.cycles`, Dec 20): questions don't repeat until a pool runs out; demos never use up questions; Settings has a reset.
+
+## 6. Group play
+
+The full table of how every game plays with teams versus as one group is in the **Teams and Group play rules** doc (ask Matt for access). The key points:
+
+- **☰ Menu → 👥 Teams:** 0 = "Group" (one shared score), 1 team (group with a custom name), or 2–10 teams taking turns.
+- Some games are always whole-group and pointless by design: Word Guess, Crossword, Escape Room, Two Truths & a Lie, Would You Rather?, and all Activities. Keep it that way.
+- **Hot Seat lifelines:**
+  - Team in the hot seat: 50:50, 👥 Ask the Group, 📞 Phone a Peer, 🔍 Google It.
+  - Whole group: 50:50, 🔍 Google It, 🔄 Switch the Question, 🤫 Silent Vote, 🎤 Quiet Voice. (Ask the Group / Phone a Peer don't fit a room that's already answering together.)
+  - **Matt is still testing the three group lifelines with his group** to see which they like best. Don't remove any until he reports back.
+- **Escape Room:** whole group, co-op, hints are free, wrong answers cost nothing, Easy/Medium/Hard, single room or a 3-room Escape Run (Living Room → Kitchen → Attic, each with its own look and one new lock). Holiday sets get decorations. A helper cat opens locks on right answers and encourages on misses. Plan: https://claude.ai/artifact/Tqtfro8tQCDBBn3atjBY8z
+
+### Animation ground rules
+- Short (under ~0.5s typically), **never block a tap**, no flashing more than 3 times a second, wrong answers get **soft cues, not shakes**.
+- Every animation must respect **Calm mode** (Settings → Every game → ✨ Animations: Automatic / Full / Calm). Use `App.calm()` in JS and `body.motion-calm` in CSS. Calm = fades only.
+- Motion CSS lives in the `✨ MOTION` block at the end of `styles.css`. Animation plan: https://claude.ai/artifact/PoxEFgKWp1aTX2tJSYUutA
+
+## 7. Phones and tablets
+
+- Check new screens at **1586×721** (smartboard), **~390×660** (phone upright) and **~750×340** (phone sideways).
+- The Dec 2026 phone fixes are in the `📱 PHONES & TABLETS` block at the end of `styles.css`; older rules are spread through it (max-width 760/560, max-height 500).
+- Escape Room keeps at least a 2.6:1 shape (`.er-pan`) and scrolls sideways on narrow screens, with a "swipe sideways" hint. The smartboard layout is unaffected.
+- **Smartboard first:** a phone fix must never change the smartboard layout.
+
+## 8. How Matt likes to work
+
+- Warm, casual, collaborative. He iterates: build, show, adjust.
+- **He likes a short written plan or summary before coding.** Plans also get saved to his Google Drive "Game Show Studio – Project Plans" folder (reference material for his job hunt), named `YYYY-MM-DD – <Plan name>`.
+- Explain things in plain language; he isn't a developer by trade.
+- When you suggest options, recommend one.
+
+## 9. Publishing (GitHub Pages only)
+
+1. Test in a browser at 1586×721 in **both looks** (and phone sizes for layout changes).
+2. Bump the version: set `APP_VERSION` in `app/core.js` (line 1) and **every** `?v=` in `app/index.html` to the current UTC time, format `YYYYMMDD-HHMM`.
+3. If `mycontent.js` changed, give `GS_MY_CONTENT` a new `id`.
+4. Commit and **push straight to `main`**. Matt's standing rule: no need to ask first; he tests live and discusses changes afterward.
+5. Confirm the "Publish to GitHub Pages" workflow run for that commit finished with **success**.
+
+**Avoid pull requests and pushed side branches:** Netlify builds a preview for every PR, which spends Matt's limited credits. **Never publish to Netlify unless Matt explicitly asks.**
+
+**Working alongside Claude:** both of us push to `main`. Pull before you start, keep commits focused, and describe changes clearly in the commit message so the other can follow.
+
+## 10. Feedback history
+
+What Matt and his group have liked, asked for, or ruled out:
+
+| Date | Feedback | Outcome |
+|---|---|---|
+| Dec 2 | Remove any substance or smoking references | Cleaned from all built-in content |
+| Dec 3 | Would You Rather should be simple: pick a side, no votes | A required typed "why" box was tried, then replaced by an "…and why?" pop-up after a pick |
+| Dec 9 | Word Guess should be 5-letter words only; Draw It needs a thinner pen | Done; Extra-thin pen is the default |
+| Dec 18 | Clean up the home screen; delete the Mental Health look | Grouped home rows; Recovery look removed |
+| Dec 18 | Pay It Forward / Gratitude wedges | Leave out for now, maybe later |
+| Dec 18 | "Animations are the next step in improving this studio" | Batches 1 and 2 built; more ideas welcome |
+| Dec 18 | Hot Seat group play: drop Ask the Group / Phone a Peer | Group lifelines added (being tested) |
+| Dec 18 | Escape Room questions too easy | Easy/Medium/Hard + harder locks first, then the 3-room run |
+| Dec 18 | Escape Run rooms looked the same | Each room looks like a different room of a house, holiday decorations, a new lock per room |
+| Dec 18 | Matt's idea: a cat that helps in the Escape Room | Built; Matt: "LOVE IT" |
+| Dec 18–20 | App didn't look good on his phone; the cat flickered on iPhone | Phone layouts fixed; cat off on phones |
+| Dec 20 | Cleanup: relapse-focused items removed, topic names normalized, no-repeat cycles, Animation batch 2 | Live |
+
+Matt generally loves: playful touches (the cat, the goat for visitor stats, sound and sparkles), co-op play, and holiday theming. He pushes back on: anything that looks broken or cramped, repeated or too-easy questions, and extra steps for the facilitator.
+
+## 11. Code map (quick)
+
+- `index.html`: loads every script with `?v=`; has the CSP meta tag and GoatCounter.
+- `core.js`: `App` (screens, settings, menus, help), home screen, sound (`Sfx`), teams/scoreboard, `App.cycles`, `App.calm()`, `APP_VERSION`.
+- `mycontent.js`: Matt's built-in content (`GS_MY_CONTENT`). `data.js`: starter content. `activities-data.js`: activity content.
+- One file per game or activity: `trivia.js`, `board.js`, `wheel.js`, `hotseat.js`, `escape.js`, `match.js`, `wyr.js`, `twotruths.js`, `checkin.js`, `gratjar.js`, `kitty.js`, `snow.js`, and so on.
+- `styles.css`: theme variables (`body.theme-classic`, Playful is the default), with labeled blocks near the end (CAT, HOME, ESCAPE ROOM, MOTION, PHONES & TABLETS).
