@@ -18,6 +18,7 @@ function sayBanned(w) {
 App.screens.sayitSetup = (el) => {
   const d = App.data;
   const L = GameFiles.pick('draw');
+  const sayOnlyN = L.filter(w => w.sayOnly).length;
   const count = lv => L.filter(w => lv === 'mix' || w.level === lv).length;
   el.innerHTML = `
     <div class="setup">
@@ -39,7 +40,7 @@ App.screens.sayitSetup = (el) => {
           <label class="field" id="sRoundsF"><span>Turns for each team</span><select class="input" id="sRounds">
             ${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === 2 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         </div>
-        <div class="hint">Uses your Draw It word lists — the same Question sets work here. The clue-giver taps <b>👀 Peek</b> to see each word while everyone else looks away. Add extra "don't say" words to any word in 📝 Questions → 🎨 Draw It.</div>
+        <div class="hint">Uses your Draw It word lists — the same Question sets work here. The clue-giver taps <b>👀 Peek</b> to see each word while everyone else looks away. Add extra "don't say" words to any word in 📝 Questions → 🎨 Draw It.${sayOnlyN ? ` Say It plays every word on the list, including the ${sayOnlyN} describe-only words that Draw It and Charades skip — that's why its counts are a little higher.` : ''}</div>
       </div>
       <button class="btn xl pink" id="go">Start! ▶</button>`
       : `<div class="panel empty">No words yet.<br><br><button class="btn yellow" id="add">📝 Add some words</button></div>`}
@@ -59,7 +60,9 @@ App.screens.sayitPlay = (el, opts) => {
   const teamsMode = opts.mode === 'teams';
   const teams = Scores.teams();
   App.inGame = teamsMode;
-  let deck = Played.order(GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level));
+  const sayPool = GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level);
+  const cycleKey = (GameFiles.chosen('draw') || 'everything') + '|' + opts.level;
+  let deck = Cycles.order('sayit', cycleKey, sayPool); // 🔁 unplayed words (across sessions) first
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, got = [];
   const totalTurns = teamsMode ? opts.rounds * teams.length : Infinity;
   const team = () => teams[turn % teams.length];
@@ -96,8 +99,9 @@ App.screens.sayitPlay = (el, opts) => {
   }
   function nextWord() {
     wi++;
-    if (wi >= deck.length) { deck = shuffle(deck); wi = 0; }
+    if (wi >= deck.length) { deck = Cycles.order('sayit', cycleKey, sayPool); wi = 0; } // pool exhausted: a fresh cycle begins
     word = deck[wi];
+    Cycles.commit('sayit', cycleKey, word, sayPool); // 🔁 dealt for this cycle
     HostView.set({ game: "🗣️ Say It, Don't Say It", meta: teamsMode ? `${team().name} is guessing` : '', answer: word.word, answerLabel: `Don't say: ${sayBanned(word).join(', ')}` });
   }
 

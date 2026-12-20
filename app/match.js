@@ -51,7 +51,7 @@ App.screens.matchPlay = (el, opts) => {
   App.inGame = teamsMode;
   const p = (App.data.cross || []).find(x => x.id === opts.puzzle);
   if (!p) { App.show('matchSetup'); return; }
-  const pairs = shuffle(p.entries).slice(0, opts.pairs);
+  const pairs = Cycles.draw('matchit', p.id, p.entries, opts.pairs); // 🔁 no-repeat cycle per puzzle topic
   const tiles = shuffle(pairs.flatMap((e, i) => [{ pair: i, kind: 'word', text: e.word }, { pair: i, kind: 'clue', text: e.clue }]));
   const cols = tiles.length <= 12 ? 4 : tiles.length <= 16 ? 4 : tiles.length <= 20 ? 5 : 6;
   let turn = 0, first = null, lock = false, found = 0, tries = 0, flipT, clockT, left = opts.time || 0, paused = false, over = false;
@@ -68,8 +68,8 @@ App.screens.matchPlay = (el, opts) => {
       <div class="mt-top"><span class="pill">${esc(p.title)}</span><span class="dr-count" id="mCount"></span><div class="spacer"></div><div class="dr-msg mt-msg" id="mMsg"></div>${opts.time ? RingClock.html('mClock', opts.time, 'sm') : ''}</div>
       <div class="mt-grid" style="--cols:${cols}">${tiles.map((t, i) => `
         <button class="mt-tile" data-i="${i}" aria-label="Tile ${i + 1}">
-          <span class="mt-back">${i + 1}</span>
-          <span class="mt-face ${t.kind}"><small>${t.kind === 'word' ? 'WORD' : 'CLUE'}</small><span class="mt-text">${esc(t.text)}</span></span>
+          <span class="mt-inner"><span class="mt-back">${i + 1}</span>
+          <span class="mt-face ${t.kind}"><small>${t.kind === 'word' ? 'WORD' : 'CLUE'}</small><span class="mt-text">${esc(t.text)}</span></span></span>
         </button>`).join('')}</div>
       <div class="wh-actions dr-actions" id="mActs"></div>
     </div>`;
@@ -104,7 +104,7 @@ App.screens.matchPlay = (el, opts) => {
     }, 1800);
   }
   function nextTurn() {
-    if (teamsMode) { turn++; setTurnUI(); msg(`<b>${esc(team().name)}</b>, flip two tiles!`); } else msg('Flip two tiles!');
+    if (teamsMode) { turn++; setTurnUI(); if (teams.length > 1) App.turnBanner(team()); msg(`<b>${esc(team().name)}</b>, flip two tiles!`); } else msg('Flip two tiles!');
     startClock();
   }
   function flip(i) {

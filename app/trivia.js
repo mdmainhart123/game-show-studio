@@ -120,9 +120,10 @@ App.screens.triviaSetup = (el) => {
   };
   $('#go', el).onclick = () => {
     const cat = $('#cat', el).value;
-    const pool = Played.order(L.filter(q => !cat || (q.category || 'General') === cat));
     Scores.resetAll(); // every new game starts at 0
-    const chosen = pool.slice(0, +$('#num', el).value);
+    // 🔁 no-repeat cycle: deal from this category's remaining questions (across sessions)
+    const chosen = Cycles.draw('trivia', (GameFiles.chosen('trivia') || 'everything') + '|' + (cat || 'all categories'),
+      L.filter(q => !cat || (q.category || 'General') === cat), +$('#num', el).value);
     App.playedTrivia = new Set(chosen.map(q => q.id)); // the Final Round picks a question not used here
     App.show(d.settings.triviaMode === 'all' ? 'triviaPlay' : 'triviaTurns', chosen);
   };
@@ -200,6 +201,7 @@ App.screens.triviaPlay = (el, questions) => {
       Sfx.reveal();
     }
     $('#answers', el).classList.add('revealed');
+    $$('.ans', el).forEach(b => App[b.classList.contains('right') ? 'glow' : 'settle'](b)); // ✨ Batch 2 glow / settle
     const teams = Scores.teams();
     const last = idx + 1 >= questions.length;
     if (solo) {
@@ -323,7 +325,7 @@ App.screens.triviaTurns = (el, questions) => {
   function markOut(o) {
     const b = $(`.ans[data-i="${o.i}"]`, el);
     if (!b) return;
-    b.classList.add('out');
+    b.classList.add('out'); App.settle(b); // ✨ Batch 2 gentle settle, no shake
     const t = teams.find(x => x.id === o.team);
     $('.who', b).textContent = t ? '✗ ' + t.name : '✗';
   }
@@ -392,6 +394,7 @@ App.screens.triviaTurns = (el, questions) => {
       finish(`${bad(lostTxt(t.name))} · ${left <= 1 ? 'only one answer left' : 'every team has tried'}`);
       return;
     }
+    App.turnBanner(team()); // ✨ Batch 2 hand-off banner
     startTurn(`${bad(lostTxt(t.name))} · ${esc(team().name)}'s turn`);
   }
 
@@ -403,6 +406,7 @@ App.screens.triviaTurns = (el, questions) => {
     rec.log.push(`⏰ ${t.name} ran out of time`);
     if (!solo) turn++;
     if (solo || rec.tried.size >= teams.length) { finish(`${bad(`⏰ Time's up, ${esc(t.name)}`)} · every team has tried`); return; }
+    App.turnBanner(team()); // ✨ Batch 2 hand-off banner
     startTurn(`${bad(`⏰ Time's up, ${esc(t.name)}`)} · ${esc(team().name)}'s turn`);
   }
 
@@ -412,6 +416,7 @@ App.screens.triviaTurns = (el, questions) => {
     phase = 'done';
     rec.done = true;
     $('#answers', el).classList.add('revealed');
+    App.glow($(`.ans[data-i="${rec.order.indexOf(questions[idx].answer)}"]`, el)); // ✨ Batch 2 glow
     $('#timer', el).style.visibility = 'hidden';
     if (!revisit) Sfx.reveal();
     Scores.setActive(null);

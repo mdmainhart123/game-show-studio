@@ -9,8 +9,8 @@ const ttCats = () => [...new Set(ttBank().map(r => r.cat))];
 function ttRounds(cat, n) {
   if (cat === 'easy') return ttEasyRounds(n);
   const pool = ttBank().filter(r => cat === 'mix' || r.cat === cat);
-  const order = Played.order ? Played.order(pool) : shuffle(pool);
-  return order.slice(0, n).map(r => ({ cat: r.cat, items: shuffle([{ s: r.t[0], lie: false }, { s: r.t[1], lie: false }, { s: r.lie, lie: true, why: r.why }]) }));
+  // 🔁 no-repeat cycle per topic (rounds have no ids — tracked by their text)
+  return Cycles.draw('twotruths', cat, pool, n).map(r => ({ cat: r.cat, items: shuffle([{ s: r.t[0], lie: false }, { s: r.t[1], lie: false }, { s: r.lie, lie: true, why: r.why }]) }));
 }
 function ttEasyRounds(n) {
   const M = window.GS_ACTIVITIES.myths || [];

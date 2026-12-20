@@ -349,6 +349,8 @@ App.screens.crossPlay = (el, puzzle) => {
     const ok = grid.every((row, r) => row.every((cell, c) => !cell || fill[r][c] === cell.ch));
     if (ok && !done) {
       done = true; clearInterval(tick);
+      // ✨ Batch 2 letter wave: a gentle ripple across every letter of the solved puzzle
+      $$('.cwc[data-r]', el).forEach((c, i) => { c.style.animationDelay = (i * 32) + 'ms'; c.classList.add('wave'); });
       Sfx.solve(); confetti(3500);
       $('#cwCur', el).innerHTML = `<span class="cw-win">🎉 Solved in ${$('#cwTime', el).textContent}!</span> <button class="btn sm pink" id="cwAgain">🔀 Play again (new layout)</button>`;
       $('#cwAgain', el).onclick = newLayout;

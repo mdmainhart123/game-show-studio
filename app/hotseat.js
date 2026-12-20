@@ -23,11 +23,12 @@ function hsQuestions(src, count) {
   const T = App.data.trivia, inSet = n => q => (q.sets || []).includes(n);
   if (src.startsWith('ladder:')) {
     const t = src.slice(7);
-    const pools = HS_LEVELS.map(l => shuffle(T.filter(inSet(`${t} ${l}`)))).filter(p => p.length);
+    // 🔁 each level set is its own cycle pool; the ladder order (Easy → Hard) is kept
+    const pools = HS_LEVELS.map(l => ({ level: l, pool: T.filter(inSet(`${t} ${l}`)) })).filter(x => x.pool.length);
     const per = pools.map((_, i) => Math.floor(count / pools.length) + (i >= pools.length - count % pools.length ? 1 : 0));
     const picked = []; const used = new Set();
-    pools.forEach((p, i) => { p.filter(q => !used.has(q.id)).slice(0, per[i]).forEach(q => { picked.push(q); used.add(q.id); }); });
-    if (picked.length < count) shuffle(pools.flat()).forEach(q => { if (picked.length < count && !used.has(q.id)) { picked.push(q); used.add(q.id); } });
+    pools.forEach((rp, i) => { Cycles.draw('hotseat', src + '|' + rp.level, rp.pool, per[i]).forEach(q => { picked.push(q); used.add(q.id); }); });
+    if (picked.length < count) Cycles.draw('hotseat', src + '|filler', pools.flatMap(rp => rp.pool).filter(q => !used.has(q.id)), count - picked.length).forEach(q => { picked.push(q); used.add(q.id); });
     return picked.length >= count ? picked : null;
   }
   const pool = src.startsWith('set:') ? T.filter(inSet(src.slice(4))) : T;
@@ -36,16 +37,17 @@ function hsQuestions(src, count) {
   if (src.startsWith('set:') && pool.filter(q => q.lvl).length >= Math.min(count, 9)) {
     // spread the ladder evenly across however many levels the set uses (3 for easy/medium/hard, up to 5)
     const levels = [...new Set(pool.map(q => q.lvl || 2))].sort((a, b) => a - b);
-    const tiers = levels.map(l => Played.order(pool.filter(q => (q.lvl || 2) === l)));
+    const tiers = levels.map(l => pool.filter(q => (q.lvl || 2) === l));
     const base = Math.floor(count / levels.length), extra = count % levels.length, mid = Math.floor(levels.length / 2);
     const per = levels.map((_, i) => base + (extra && Math.abs(i - mid) < (extra + 1) / 2 ? 1 : 0));
     for (let i = 0, k = per.reduce((a, b) => a + b, 0); k < count; i++, k++) per[(mid + i) % levels.length]++;
     const picked = [], used = new Set();
-    tiers.forEach((t, i) => t.slice(0, per[i]).forEach(q => { picked.push(q); used.add(q.id); }));
-    if (picked.length < count) Played.order(pool.filter(q => !used.has(q.id))).forEach(q => { if (picked.length < count) { picked.push(q); used.add(q.id); } });
+    // 🔁 cycle chooses WHICH questions per level; the sort below still orders the climb
+    tiers.forEach((t, i) => Cycles.draw('hotseat', src + '|lvl' + levels[i], t, per[i]).forEach(q => { picked.push(q); used.add(q.id); }));
+    if (picked.length < count) Cycles.draw('hotseat', src, pool.filter(q => !used.has(q.id)), count - picked.length).forEach(q => { picked.push(q); used.add(q.id); });
     return picked.sort((a, b) => ((a.lvl || 2) - (b.lvl || 2)) || ((a.ord || 0) - (b.ord || 0)));
   }
-  return Played.order(pool).slice(0, count);
+  return Cycles.draw('hotseat', src, pool, count);
 }
 
 App.screens.hotseatSetup = (el, opts = {}) => {
@@ -217,7 +219,7 @@ App.screens.hotseatPlay = (el, opts) => {
     phase = 'reveal';
     const ci = answers.indexOf(q.answer);
     $$('.hs-ans', el).forEach(b => b.disabled = true);
-    $(`.hs-ans[data-i="${ci}"]`, el).classList.add('right');
+    $(`.hs-ans[data-i="${ci}"]`, el).classList.add('right'); App.glow($(`.hs-ans[data-i="${ci}"]`, el)); // ✨ Batch 2 glow
     if (!timedOut && pick === ci) {
       Played.mark(q);
       qi++; paintLadder(); Sfx.correct();
@@ -227,7 +229,7 @@ App.screens.hotseatPlay = (el, opts) => {
       if (isSafe) confetti(1200);
       acts(`<button class="btn lg pink" id="hNext">Next question for ${fmt(ladder[qi])} ▶</button>`, { hNext: ask });
     } else {
-      if (pick !== null) $(`.hs-ans[data-i="${pick}"]`, el).classList.add('wrong');
+      if (pick !== null) { $(`.hs-ans[data-i="${pick}"]`, el).classList.add('wrong'); App.settle($(`.hs-ans[data-i="${pick}"]`, el)); } // ✨ Batch 2 gentle settle
       Played.mark(q); Sfx.wrong();
       gameOver(timedOut ? 'time' : 'wrong');
     }

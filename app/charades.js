@@ -3,6 +3,7 @@
 App.screens.charadesSetup = (el) => {
   const d = App.data;
   const L = GameFiles.pick('draw').filter(w => !w.sayOnly);
+  const sayOnlyN = GameFiles.pick('draw').filter(w => w.sayOnly).length;
   const count = lv => L.filter(w => lv === 'mix' || w.level === lv).length;
   el.innerHTML = `
     <div class="setup">
@@ -27,7 +28,7 @@ App.screens.charadesSetup = (el) => {
         </div>
         <label class="field" id="cRoundsF"><span>Turns for each team</span><select class="input" id="cRounds">
           ${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-        <div class="hint">Uses your Draw It word lists — the same Question sets work here. The actor taps <b>👀 Peek</b> to see the word while everyone else looks away.</div>
+        <div class="hint">Uses your Draw It word lists — the same Question sets work here. The actor taps <b>👀 Peek</b> to see the word while everyone else looks away.${sayOnlyN ? ` The ${sayOnlyN} describe-only words are skipped here — they play in 🗣️ Say It instead.` : ''}</div>
       </div>
       <button class="btn xl pink" id="go">Start! ▶</button>`
       : `<div class="panel empty">No words yet.<br><br><button class="btn yellow" id="add">📝 Add some words</button></div>`}
@@ -47,7 +48,9 @@ App.screens.charadesPlay = (el, opts) => {
   const teamsMode = opts.mode === 'teams', speed = opts.style === 'speed';
   const teams = Scores.teams();
   App.inGame = teamsMode;
-  let deck = Played.order(GameFiles.pick('draw').filter(w => !w.sayOnly).filter(w => opts.level === 'mix' || w.level === opts.level));
+  const charPool = GameFiles.pick('draw').filter(w => !w.sayOnly).filter(w => opts.level === 'mix' || w.level === opts.level);
+  const cycleKey = (GameFiles.chosen('draw') || 'everything') + '|' + opts.level;
+  let deck = Cycles.order('charades', cycleKey, charPool); // 🔁 unplayed words (across sessions) first
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, got = [], earned = 0;
   const totalTurns = teamsMode ? opts.rounds * teams.length : Infinity;
   const team = () => teams[turn % teams.length];
@@ -85,8 +88,9 @@ App.screens.charadesPlay = (el, opts) => {
   }
   function nextWord() {
     wi++;
-    if (wi >= deck.length) { deck = shuffle(deck); wi = 0; }
+    if (wi >= deck.length) { deck = Cycles.order('charades', cycleKey, charPool); wi = 0; } // pool exhausted: a fresh cycle begins
     word = deck[wi];
+    Cycles.commit('charades', cycleKey, word, charPool); // 🔁 dealt for this cycle
     HostView.set({ game: '🎭 Charades', meta: teamsMode ? `${team().name} is guessing` : '', answer: word.word });
   }
 

@@ -44,9 +44,10 @@ App.screens.mythSetup = (el) => {
     $$('.gf-item', menu).forEach(b => b.onclick = () => { menu.hidden = true; mfPrint(b.dataset.p, list(), pickCat()); });
   $('#go', el).onclick = () => {
     s.mfCat = pickCat(); s.mfN = +$('#mfN', el).value; App.save();
-    const all = shuffle(list()), n = s.mfN || all.length;
+    const pool = list(), n = s.mfN || pool.length;
     Scores.resetAll();
-    App.show('mythPlay', { items: all.slice(0, n), mode: $('#mfMode', el).value });
+    // 🔁 no-repeat cycle per topic (statements have no ids — the cycle tracks them by text)
+    App.show('mythPlay', { items: Cycles.draw('mythfact', pickCat(), pool, n), mode: $('#mfMode', el).value });
   };
   return () => document.removeEventListener('click', close);
 };
@@ -114,7 +115,7 @@ App.screens.mythPlay = (el, opts) => {
     const last = i >= items.length;
     acts(`<button class="btn lg pink" id="mfNext">${last ? (teamsMode ? 'Final scores 🏁' : 'See how we did 🎉') : `Next${teamsMode && teams.length > 1 ? `: ${esc(teams[(turn + 1) % teams.length].name)}` : ''} ▶`} <kbd>Space</kbd></button>`, { mfNext: next });
   }
-  function next() { if (phase !== 'reveal') return; turn++; ask(); }
+  function next() { if (phase !== 'reveal') return; turn++; if (teamsMode && teams.length > 1) App.turnBanner(team()); ask(); } // ✨ Batch 2 hand-off banner
   function finish() {
     phase = 'over';
     if (teamsMode) { App.endGame('Myth or Fact?', 'mythSetup'); return; }

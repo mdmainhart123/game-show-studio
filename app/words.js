@@ -44,7 +44,10 @@ App.screens.wordsSetup = (el) => {
     const seen = new Set();
     const ok = GameFiles.pick('words').filter(w => { const x = String(w.word || '').toUpperCase(); return /^[A-Z]{5}$/.test(x) && !seen.has(x) && seen.add(x); });
     if (!ok.length) return toast('No 5-letter words in this list yet.');
-    App.show('wordsPlay', shuffle(ok.map(w => ({ ...w, word: String(w.word).toUpperCase() }))), { hints: $('#hints', el).value === '1' });
+    // 🔁 no-repeat cycle: words not yet played (across sessions) come first
+    const cycleKey = GameFiles.chosen('words') || 'everything';
+    const mapped = ok.map(w => ({ ...w, word: String(w.word).toUpperCase() }));
+    App.show('wordsPlay', Cycles.order('wordguess', cycleKey, mapped), { hints: $('#hints', el).value === '1', cycleKey });
   };
 };
 
@@ -79,9 +82,10 @@ App.screens.wordsPlay = (el, words, opts = {}) => {
 
   function goWord(i) {
     if (i < 0) return;
-    if (i >= words.length) { words = shuffle(words); i = 0; } // loop forever through the list
+    if (i >= words.length) { words = Cycles.order('wordguess', opts.cycleKey || 'everything', words); i = 0; } // pool exhausted: a fresh cycle begins
     wIdx = i;
     target = words[i].word; hint = words[i].hint;
+    Cycles.commit('wordguess', opts.cycleKey || 'everything', words[i], words); // 🔁 this word is dealt for this cycle
     HostView.set({ game: '🔤 Word Guess', meta: `Word ${i + 1}${hint ? ` · Hint: ${hint}` : ''}`, answer: target, answerLabel: 'Word' });
     guesses = []; cur = Array(WG_LEN).fill(''); pos = 0; keys = {}; phase = 'guess';
     App.setNavEnabled(wIdx > 0, true);

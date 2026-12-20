@@ -3,7 +3,7 @@
 App.screens.gratjar = (el) => {
   const S = window.GS_ACTIVITIES.gratitude;
   const COLORS = ['#ffd23f', '#ff8fab', '#7bdff2', '#b2f7a5', '#cdb4ff', '#ffb38a'];
-  let deck = shuffle(S.slice()), di = 0, slip = null, shared = 0, phase = 'idle';   // shared = slips finished today
+  let deck = Cycles.order('gratitude', 'all', S), di = 0, slip = null, shared = 0, phase = 'idle';   // 🔁 unshared slips (across sessions) first · shared = slips finished today
   // the jar starts about half full of folded slips, so the cat has a pile to pick from
   const PILE_ROWS = 6, PER_ROW = 5;
   const pile = Array.from({ length: PILE_ROWS * PER_ROW }, (_, k) => ({ c: COLORS[(k * 7 + 3) % COLORS.length], r: Math.round(Math.random() * 40 - 20), dx: Math.round(Math.random() * 8 - 4) }));
@@ -87,8 +87,9 @@ App.screens.gratjar = (el) => {
     catFetch(showSlip);
   }
   function showSlip() {
-    if (di >= deck.length) { deck = shuffle(S.slice()); di = 0; }
+    if (di >= deck.length) { deck = Cycles.order('gratitude', 'all', S); di = 0; } // pool exhausted: a fresh cycle begins
     slip = deck[di++]; phase = 'slip'; Sfx.click();
+    Cycles.commit('gratitude', 'all', slip, S); // 🔁 dealt for this cycle
     const sl = $('#gjSlip', el);
     sl.className = 'gj-slip open'; void sl.offsetWidth;
     sl.innerHTML = `<div class="gj-paper" style="--c:${COLORS[shared % COLORS.length]}"><small>I’m grateful for…</small><div>${esc(slip)}</div></div>`;

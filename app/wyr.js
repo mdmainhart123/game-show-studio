@@ -31,8 +31,8 @@ App.screens.wyrSetup = (el) => {
   $('#go', el).onclick = () => {
     s.wyrCat = $('#wyrCat', el).value; s.wyrN = +$('#wyrN', el).value; App.save();
     const pool = Q.filter(q => s.wyrCat === 'mix' || q.cat === s.wyrCat);
-    const all = Played.order ? Played.order(pool) : shuffle(pool);
-    App.show('wyrPlay', { items: all.slice(0, s.wyrN || all.length) });
+    // 🔁 no-repeat cycle per category (across sessions)
+    App.show('wyrPlay', { items: Cycles.draw('wyr', s.wyrCat, pool, s.wyrN || pool.length) });
   };
 };
 

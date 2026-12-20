@@ -7,6 +7,7 @@ const DRAW_LABEL = { easy: '🟢 Easy', medium: '🟡 Medium', hard: '🔴 Hard'
 App.screens.drawSetup = (el) => {
   const d = App.data;
   const L = GameFiles.pick('draw').filter(w => !w.sayOnly);
+  const sayOnlyN = GameFiles.pick('draw').filter(w => w.sayOnly).length;
   const count = lv => L.filter(w => lv === 'mix' || w.level === lv).length;
   el.innerHTML = `
     <div class="setup">
@@ -28,6 +29,7 @@ App.screens.drawSetup = (el) => {
             ${[5, 8, 10, 15, 20].map(n => `<option value="${n}" ${n === 10 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         </div>
         <div class="hint">Tip: the artist taps <b>👀 Peek</b> to see the word on the big screen while everyone else looks away.</div>
+        ${sayOnlyN ? `<div class="hint">🗣️ ${sayOnlyN} words in your lists are describe-only — they play in Say It, Don't Say It instead of being drawn, so the counts here are a little lower than the full list in 📝 Questions.</div>` : ''}
       </div>
       <button class="btn xl pink" id="go">Start! ▶</button>
       <div><button class="link-btn" id="demo">🎬 Watch a demo first</button></div>`
@@ -50,7 +52,9 @@ App.screens.drawPlay = (el, opts) => {
   const d = App.data, teamsMode = opts.mode === 'teams';
   const teams = Scores.teams();
   App.inGame = teamsMode; // the scoreboard only shows when teams are playing for points
-  let deck = Played.order(GameFiles.pick('draw').filter(w => !w.sayOnly).filter(w => opts.level === 'mix' || w.level === opts.level));
+  const drawPool = GameFiles.pick('draw').filter(w => !w.sayOnly).filter(w => opts.level === 'mix' || w.level === opts.level);
+  const cycleKey = (GameFiles.chosen('draw') || 'everything') + '|' + opts.level;
+  let deck = Cycles.order('draw', cycleKey, drawPool); // 🔁 unplayed words (across sessions) first
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, peekFrom;
   // on-screen whiteboard: strokes are kept (in 0..1 board coordinates) so the drawing survives a Peek or a resize
   let strokes = [], pen = { color: '#111111', size: 1.5, erase: false }, boardRO = null;
@@ -98,8 +102,9 @@ App.screens.drawPlay = (el, opts) => {
   }
   function nextWord() {
     wi++;
-    if (wi >= deck.length) { deck = shuffle(deck); wi = 0; } // ran out: reshuffle and keep going
+    if (wi >= deck.length) { deck = Cycles.order('draw', cycleKey, drawPool); wi = 0; } // pool exhausted: a fresh cycle begins
     word = deck[wi];
+    Cycles.commit('draw', cycleKey, word, drawPool); // 🔁 dealt for this cycle
     $('#dLevel', el).textContent = `${DRAW_LABEL[word.level] || DRAW_LABEL.easy}${teamsMode ? ` · ${DRAW_POINTS[word.level] || 100} pts` : ''}`;
     HostView.set({ game: '🎨 Draw It', meta: `${DRAW_LABEL[word.level] || ''}${teamsMode ? ` · ${team().name} is drawing` : ''}`, answer: word.word, answerLabel: 'Word to draw' });
   }

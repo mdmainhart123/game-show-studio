@@ -25,10 +25,10 @@ const ER_ROOMS = [
 ];
 // Myth or Fact uses slightly different topic names than the question sets.
 const ER_MYTH_CAT = {
-  'Intrusive Thoughts': "Thoughts Aren't Facts", 'Winter SAD': 'Winter Wellness', 'New Year, New Intentions': 'New Year Intentions',
-  'Inner Critics': 'Inner Critic & Self-Kindness', 'Holiday Cash': 'Holiday Money', 'Stressful Holiday Moments': 'Holiday Coping',
-  'Peer Pressure & Recovery': 'Peer Pressure', 'AI Utilization for Good': 'AI for Good', 'The Science of Leisure': 'Science of Leisure',
-  'Early Warning System': 'Early Warning Signs', 'Nutritional Values': 'Food & Nutrition', 'Loneliness': 'Staying Connected',
+  'Intrusive Thoughts': "Thoughts Aren't Facts", 'Winter SAD': 'Winter Wellness', 'New Year, New Intentions': 'New Year, New Intentions',
+  'Inner Critics': 'Inner Critic & Self-Kindness', 'Holiday Cash': 'Holiday Cash', 'Stressful Holiday Moments': 'Holiday Coping',
+  'Peer Pressure & Recovery': 'Peer Pressure & Recovery', 'AI Utilization for Good': 'AI Utilization for Good', 'The Science of Leisure': 'The Science of Leisure',
+  'Early Warning System': 'Early Warning System', 'Nutritional Values': 'Food & Nutrition', 'Loneliness': 'Staying Connected',
   'Toxic Relationships': 'Healthy Relationships',
 };
 // the four locks that give a code piece, each with its own symbol + colour

@@ -168,10 +168,11 @@ App.screens.wheelSetup = (el) => {
   $('#demo', el).onclick = () => Demo.start('wheel');
   $('#go', el).onclick = () => {
     const cat = $('#cat', el).value;
-    const pool = shuffle(L.filter(p => !cat || p.category === cat));
     Scores.resetAll(); // every new game starts at 0
     App.playedTrivia = new Set();
-    App.show('wheelPlay', pool.slice(0, +$('#num', el).value));
+    // 🔁 no-repeat cycle per category (across sessions)
+    App.show('wheelPlay', Cycles.draw('wheel', (GameFiles.chosen('wheel') || 'everything') + '|' + (cat || 'all categories'),
+      L.filter(p => !cat || p.category === cat), +$('#num', el).value));
   };
 };
 
@@ -848,7 +849,7 @@ App.screens.wheelBonus = (el, usedIds = []) => {
   const GIVEN = 'RSTLNE', CONS = 'BCDFGHJKLMNPQRSTVWXYZ';
   const all = GameFiles.pick('wheel').length ? GameFiles.pick('wheel') : d.wheel;
   const pool = all.filter(p => !usedIds.includes(p.id));
-  const puzzle = shuffle(pool.length ? pool : all)[0];
+  const puzzle = Cycles.draw('wheel-bonus', 'all', pool.length ? pool : all, 1)[0];
   HostView.set({ game: '🏁 Bonus Round', meta: puzzle.category, answer: puzzle.phrase, answerLabel: 'Puzzle' });
   const grid = puzzleGrid(puzzle.phrase);
   const shown = new Set(), picks = [];

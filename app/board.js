@@ -52,6 +52,7 @@ App.screens.boardPlay = (el, name) => {
   App.inGame = true;
   App.curBoard = name; // for ☰ Menu → Answer key
   let clueTimer = null; // the open clue's clock (for ☰ Menu → Pause)
+  let flipId = null; // ✨ Batch 2: the last-opened tile, so it can flip into its used state
   const cats = boardLayout(name);
   const rows = Math.max(...cats.map(c => c.clues.length));
   App.boardUsed ||= {};
@@ -103,7 +104,7 @@ App.screens.boardPlay = (el, name) => {
       ${Array.from({ length: rows }, (_, r) => cats.map(c => {
         const clue = c.clues[r];
         if (!clue) return `<div class="tile none"></div>`;
-        return `<button class="tile ${used.has(clue.id) ? 'used' : ''}" data-id="${clue.id}">${fmt(clue.value)}</button>`;
+        return `<button class="tile ${used.has(clue.id) ? 'used' : ''} ${clue.id === flipId ? 'just-used' : ''}" data-id="${clue.id}">${fmt(clue.value)}</button>`;
       }).join('')).join('')}
     </div>`;
     $$('.tile[data-id]', el).forEach(b => b.onclick = () => openClue(b.dataset.id));
@@ -111,6 +112,8 @@ App.screens.boardPlay = (el, name) => {
   }
 
   function openClue(id) {
+    flipId = id; // ✨ Batch 2 tile flip (the clue panel flips in; the tile flips to used on return)
+    $(`.tile[data-id="${id}"]`, el)?.classList.add('flipping');
     const clue = App.data.board.find(c => c.id === id);
     HostView.set({ game: `🎯 ${name}`, meta: `${clue.category} · ${fmt(clue.value)}${dd.has(id) ? ' · 🎲 Daily Double' : ''}`, prompt: clue.clue, answer: clue.answer });
     used.add(id);
@@ -127,6 +130,7 @@ App.screens.boardPlay = (el, name) => {
       closeHooks.forEach(f => f()); clueTimer = null;
       view.remove(); drawBoard(); navNormal();
       setTurn(winner ? teams.findIndex(t => t.id === winner) : App.boardTurn + 1);
+      if (teams.length > 1) App.turnBanner(picker()); // ✨ Batch 2 hand-off banner: who's picking next
       document.removeEventListener('keydown', onKey);
       if (used.size >= totalClues) setTimeout(boardDone, 400);
     }

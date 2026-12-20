@@ -1,4 +1,4 @@
-const APP_VERSION = '20261220-1803'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261220-2053'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -248,6 +248,24 @@ const App = {
   },
   applyMotion() { document.body.classList.toggle('motion-calm', this.calm()); },
 
+  // ✨ Batch 2 shared moments: a warm glow for a correct answer, a gentle settle
+  // for a wrong one, and a banner when the turn passes to the next team.
+  // Calm mode turns all of these into short fades via body.motion-calm in styles.css.
+  glow(el) { if (el) el.classList.add('gs-glow'); },
+  settle(el) { if (el) el.classList.add('gs-settle'); },
+  turnBanner(team) {
+    if (!team || (typeof Demo !== 'undefined' && Demo.running)) return;
+    const name = typeof team === 'string' ? team : team.name;
+    if (!name) return;
+    $$('.turn-banner').forEach(b => b.remove());
+    const b = document.createElement('div');
+    b.className = 'turn-banner';
+    if (typeof team === 'object' && team.color) b.style.setProperty('--tc', team.color);
+    b.textContent = `🌟 You're up, ${name}!`;
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1800);
+  },
+
   show(name, ...args) {
     const redraw = name === this.current;
     this.navTrack(name, args);
@@ -346,6 +364,118 @@ const Played = {
   // unplayed first (shuffled), then played ones (shuffled)
   order(items) { return [...shuffle(items.filter(x => !x.played)), ...shuffle(items.filter(x => x.played))]; },
 };
+
+// ================= QUESTION CYCLES (no-repeat dealing) =================
+// Each game + topic pool is dealt without repeats ACROSS sessions: items a game
+// has dealt stay "used" (persisted in localStorage, separate from the question
+// data itself) until that pool is exhausted, then a fresh shuffled cycle begins.
+// Storage: one versioned key, { "<game>::<poolKey>": { u: [usedIds], d: [deckIds] } }.
+// Items are tracked by their stable id when they have one, else by a deterministic
+// hash of their text fields — ids left over from deleted/edited content are
+// reconciled away on every use, and newly added items join the remaining pool.
+// Demos never touch the cycles (they shouldn't burn a class's fresh questions).
+// ==== CYCLES BEGIN ====
+const Cycles = {
+  KEY: 'gs_cycles_v1',
+  _demo() { return typeof Demo !== 'undefined' && Demo.running; },
+  _hash(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); },
+  id(item) {
+    if (item && typeof item === 'object') {
+      if (item.id) return 'i:' + item.id;
+      const parts = [item.question, item.clue, item.phrase, item.word, item.s, item.title, item.a, item.b].filter(x => x != null && x !== '');
+      return 'h:' + this._hash(JSON.stringify(parts.length ? parts : item));
+    }
+    return 'h:' + this._hash(String(item ?? ''));
+  },
+  _key(game, poolKey) { return game + '::' + (poolKey == null || poolKey === '' ? 'all' : String(poolKey)); },
+  _load() {
+    try { const s = JSON.parse(localStorage.getItem(this.KEY) || 'null'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch (e) { return {}; }
+  },
+  _save(all) { try { localStorage.setItem(this.KEY, JSON.stringify(all)); } catch (e) {} },
+  // dedupe a pool by cycle id (first copy wins) → { ids, byId }
+  _pool(pool) {
+    const byId = new Map(), ids = [];
+    (pool || []).forEach(it => { const id = this.id(it); if (!byId.has(id)) { byId.set(id, it); ids.push(id); } });
+    return { ids, byId };
+  },
+  _entry(all, key, ids) {
+    const e = all[key] && typeof all[key] === 'object' ? all[key] : { u: [] };
+    const inPool = new Set(ids);
+    e.u = [...new Set((Array.isArray(e.u) ? e.u : []).filter(id => inPool.has(id)))];
+    if (Array.isArray(e.d)) e.d = [...new Set(e.d.filter(id => inPool.has(id) && !e.u.includes(id)))];
+    all[key] = e;
+    return e;
+  },
+  // Deal n items from a pool with no repeats until the pool is exhausted.
+  // If the remaining deck runs out mid-draw, the rest comes from a fresh cycle
+  // (never repeating an item already in this draw). A draw that covers the
+  // whole pool just returns it shuffled and leaves the cycle fresh.
+  draw(game, poolKey, pool, n) {
+    const { ids, byId } = this._pool(pool);
+    if (!ids.length || !(n > 0)) return [];
+    if (this._demo()) return shuffle(ids).slice(0, Math.min(n, ids.length)).map(id => byId.get(id));
+    const key = this._key(game, poolKey), all = this._load();
+    if (ids.length <= n) { delete all[key]; this._save(all); return shuffle(ids).map(id => byId.get(id)); }
+    const e = this._entry(all, key, ids);
+    if (!Array.isArray(e.d)) e.d = shuffle(ids.filter(id => !e.u.includes(id)));
+    // items added since the deck was built join the remaining pool
+    const known = new Set([...e.u, ...e.d]);
+    const fresh = ids.filter(id => !known.has(id));
+    if (fresh.length) e.d.push(...shuffle(fresh));
+    if (!e.d.length) { e.u = []; e.d = shuffle(ids); } // pool was exhausted: new cycle
+    const out = [];
+    while (out.length < n) {
+      if (!e.d.length) {
+        const taken = new Set(out.map(it => this.id(it)));
+        e.u = [...taken];
+        e.d = shuffle(ids.filter(id => !taken.has(id)));
+        if (!e.d.length) break;
+      }
+      const id = e.d.shift();
+      e.u.push(id);
+      out.push(byId.get(id));
+    }
+    this._save(all);
+    return out;
+  },
+  // Order a pool for deck-style games (Draw It, Say It…): unused items first
+  // (shuffled), then used ones (shuffled). Marks nothing — pair with commit()
+  // as each item is actually dealt.
+  order(game, poolKey, pool) {
+    const { ids, byId } = this._pool(pool);
+    if (this._demo()) return shuffle(ids).map(id => byId.get(id));
+    const all = this._load(), e = all[this._key(game, poolKey)] ? this._entry(all, this._key(game, poolKey), ids) : { u: [] };
+    const used = new Set(e.u);
+    return [...shuffle(ids.filter(id => !used.has(id))), ...shuffle(ids.filter(id => used.has(id)))].map(id => byId.get(id));
+  },
+  // Mark one dealt item as used. When that completes the pool, the cycle
+  // resets so the next order/draw starts fresh.
+  commit(game, poolKey, item, pool) {
+    if (this._demo() || item == null) return;
+    const key = this._key(game, poolKey), all = this._load();
+    const e = pool ? this._entry(all, key, this._pool(pool).ids) : (all[key] && typeof all[key] === 'object' ? all[key] : (all[key] = { u: [] }));
+    if (!Array.isArray(e.u)) e.u = [];
+    const id = this.id(item);
+    if (!e.u.includes(id)) e.u.push(id);
+    if (pool) {
+      const { ids } = this._pool(pool);
+      if (ids.length && ids.every(x => e.u.includes(x))) { delete all[key]; this._save(all); return; }
+    }
+    this._save(all);
+  },
+  remaining(game, poolKey, pool) {
+    const { ids } = this._pool(pool);
+    const all = this._load(), e = all[this._key(game, poolKey)];
+    if (!e || !Array.isArray(e.u)) return ids.length;
+    const inPool = new Set(ids);
+    return ids.length - e.u.filter(id => inPool.has(id)).length;
+  },
+  reset(game, poolKey) { const all = this._load(); delete all[this._key(game, poolKey)]; this._save(all); },
+  resetAll() { try { localStorage.removeItem(this.KEY); } catch (e) {} },
+  count() { return Object.keys(this._load()).length; },
+};
+App.cycles = Cycles; // for a future Question Manager / Settings UI
+// ==== CYCLES END ====
 
 // ================= SCOREBOARD =================
 // 🖥️ Host window (switched off in the menu for now — host.html still works if reopened later): the main window tells it what's on screen (question + answer, whose turn, scores).
@@ -767,6 +897,10 @@ App.screens.settings = (el) => {
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
+      <div class="panel"><h3>🔁 Question cycles</h3>
+        <p class="hint" style="margin:0 0 10px">Games deal each topic's questions <b>without repeats</b> — across games and across days — and only start a topic over once you've seen them all. Starting a cycle over makes every topic fresh again.</p>
+        <button class="btn ghost" id="sCycles">↺ Reset all question cycles</button>
+      </div>
     </div>`;
   const on = (id, fn) => $('#' + id, el).onchange = e => { fn(e.target.value); App.save(); toast('Saved ✓'); };
   on('sPts', v => s.triviaPoints = +v);
@@ -781,6 +915,7 @@ App.screens.settings = (el) => {
   on('sSnow', v => { s.snow = v === '1'; Snow.set(s.snow); });
   on('sKitty', v => { s.kitty = v === '1'; Kitty.set(s.kitty); });   // 🐈 CAT
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
+  $('#sCycles', el).onclick = async () => { if (await confirmBox('Start every topic\'s question cycle over? Games will deal from the full pools again, so questions you\'ve seen recently can come back right away.', 'Reset cycles')) { Cycles.resetAll(); toast('Question cycles reset ✓'); } };
 };
 
 const LOOK_NAMES = { classic: 'Classic', playful: 'Playful' };
