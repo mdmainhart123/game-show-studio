@@ -2,7 +2,7 @@
 
 *For anyone (person or AI, including Muse) who joins Matt in building this app. Last updated December 20, 2026.*
 
-The code shows **what** the studio does. This guide holds the **why**: Matt's vision, the rules that live outside the code, decisions already made, and what his group has liked or ruled out. Read it before changing anything, and keep it up to date when a decision changes.
+The code shows **what** the studio does. This guide holds the **why**: Matt's vision, the rules that live outside the code, decisions already made, and what his group has liked or ruled out. Read it before changing anything, and keep it up to date when a decision changes. **Standing rule: whoever ships a change updates this guide in the same push (or a docs-only follow-up commit right after), so the guide never drifts from the app again.**
 
 ---
 
@@ -30,7 +30,7 @@ Game Show Studio is a browser game-show app (static HTML/CSS/JS, no server, no i
 ## 3. Content rules (always)
 
 - Recovery content is welcome in **every** game and both looks. Keep it **hopeful and shame-free**.
-- **Never** reference drinking, alcohol, drugs or substances, smoking, suicide or self-harm. **No "war stories."** General recovery words (trigger, craving, relapse) are okay in principle, but the Dec 20 cleanup removed relapse-focused items, so lean positive.
+- **Never** reference drinking, alcohol, drugs or substances, smoking, suicide or self-harm. **No "war stories."** **No relapse words, ever** (Matt's rule, Dec 20): the word "relapse" and relapse-focused content are banned outright — keep everything positive, with no rebuttals. The Dec 20 cleanup removed every relapse item from the shipped content. ("Trigger" and "craving" legitimately appear in shipped content and are fine.)
 - Avoid diet or calorie emphasis. **Flag sensitive topics to Matt** instead of quietly deciding.
 - No copyrighted logos, music, lyrics or named characters to draw (Draw It uses generic subjects; the Hot Seat "Google It" lifeline uses 🔍, not a logo).
 - Trivia: don't let the correct answer always be the longest option.
@@ -68,6 +68,12 @@ Please don't undo these without asking Matt.
 - **"REVERT CAT"** is Matt's undo word: remove the wandering cat. Revert commit `f34b229` ("CAT: wandering cat companion…"), or remove `app/kitty.js`, the `🐈 CAT START … CAT END` block in `styles.css`, the `kitty.js` script tag, and the `// 🐈 CAT` lines in `core.js`. Later commits (phone fixes, Escape Room helper cat using `Kitty.coat()`) touch the cat too, so check those. **Keep the GoatCounter CSP fix** (`adbd9aa`).
 - **Visitor stats:** GoatCounter (cookie-free), Menu → For the host. The page CSP must allow `gc.zgo.at` and the goatcounter domain.
 - **No-repeat question cycles** (`App.cycles`, Dec 20): questions don't repeat until a pool runs out; demos never use up questions; Settings has a reset.
+- **Trivia score chips are clickable in Take turns mode** (Dec 20): tapping a team's score box hands them the turn — mid-question it restarts with a fresh clock and shows the hand-off banner; between questions it sets who goes next. Clicks never change scores, and Everyone-answers mode is unaffected.
+- **Daily Double steal rule** (Dec 20): the other teams can steal only when the wagering team's clock runs out. A ✗ Wrong ends the clue with no steal. (The How to Play text was corrected to match.)
+- **"You're up" hand-off banner** (Dec 20): exists in exactly four places — Trivia (Take turns), Quiz Board, Match It, and Myth or Fact?. Don't assume other games have it.
+- **Animation Batch 2** (Dec 20): shared correct-answer glow (gold wash), gentle wrong-answer settle (no shake), Quiz Board tile flips, Match It 3D card flips, Crossword letter wave. WebKit note: Match It's 3D flips need `-webkit-transform-style: preserve-3d`, and the card faces swap via `visibility` mid-flip — plain `preserve-3d` flattens in Safari and mirrors the faces.
+- **Dormant content gets deleted, not saved** (Matt's rule, Dec 20): "kill whatever is dormant." Dormant banks are deleted outright, never merged or rescued — the old recovery bank (~4,400 items) was deleted on Dec 20.
+- **Content state after the Dec 20 cleanup:** content id `muse-2026-12-20-cleanup1`; counts: Trivia 1,278 · Quiz Board 1,255 · Spin & Solve 686 · Word Guess 468 · Draw It 961.
 
 ## 6. Group play
 
@@ -108,9 +114,15 @@ The full table of how every game plays with teams versus as one group is in the 
 4. Commit and **push straight to `main`**. Matt's standing rule: no need to ask first; he tests live and discusses changes afterward.
 5. Confirm the "Publish to GitHub Pages" workflow run for that commit finished with **success**.
 
-**Avoid pull requests and pushed side branches:** Netlify builds a preview for every PR, which spends Matt's limited credits. **Never publish to Netlify unless Matt explicitly asks.**
+Docs-only changes (like edits to this guide) do **not** need a version bump — the app files didn't change.
+
+**Current live version:** `20261220-2134` (Dec 20, 2026).
+
+**Avoid pull requests and pushed side branches**, and **Netlify is off the table entirely**: it burns Matt's credits on every push and PR preview and gets expensive. GitHub Pages is the only publish target. **Never publish to Netlify unless Matt explicitly asks.**
 
 **Working alongside Claude:** both of us push to `main`. Pull before you start, keep commits focused, and describe changes clearly in the commit message so the other can follow.
+
+**Working alongside Muse:** Muse pushes through the Meta Muse AI GitHub App via the GitHub connector — writes require that app installed on the repo; reads work on OAuth alone.
 
 ## 10. Feedback history
 
@@ -129,7 +141,10 @@ What Matt and his group have liked, asked for, or ruled out:
 | Dec 18 | Escape Run rooms looked the same | Each room looks like a different room of a house, holiday decorations, a new lock per room |
 | Dec 18 | Matt's idea: a cat that helps in the Escape Room | Built; Matt: "LOVE IT" |
 | Dec 18–20 | App didn't look good on his phone; the cat flickered on iPhone | Phone layouts fixed; cat off on phones |
-| Dec 20 | Cleanup: relapse-focused items removed, topic names normalized, no-repeat cycles, Animation batch 2 | Live |
+| Dec 20 | Cleanup: all relapse items removed and the word banned, topic names normalized, no-repeat cycles, Animation batch 2 | Live |
+| Dec 20 | Trivia score chips should hand over the turn, like Quiz Board; Daily Double help text overstated steals | Chips clickable in Take turns mode; help text corrected (steal only on time-out) |
+| Dec 20 | Match It card backs mirrored on iPhone Safari; correct-answer glow too subtle | WebKit 3D fix + visibility face swap; unmistakable gold-wash glow |
+| Dec 20 | Teams & Group Play rules doc checked against the code | Verified; corrected to v2 (score-box clicks, Daily Double steal, banner scope) |
 
 Matt generally loves: playful touches (the cat, the goat for visitor stats, sound and sparkles), co-op play, and holiday theming. He pushes back on: anything that looks broken or cramped, repeated or too-easy questions, and extra steps for the facilitator.
 
@@ -140,3 +155,21 @@ Matt generally loves: playful touches (the cat, the goat for visitor stats, soun
 - `mycontent.js`: Matt's built-in content (`GS_MY_CONTENT`). `data.js`: starter content. `activities-data.js`: activity content.
 - One file per game or activity: `trivia.js`, `board.js`, `wheel.js`, `hotseat.js`, `escape.js`, `match.js`, `wyr.js`, `twotruths.js`, `checkin.js`, `gratjar.js`, `kitty.js`, `snow.js`, and so on.
 - `styles.css`: theme variables (`body.theme-classic`, Playful is the default), with labeled blocks near the end (CAT, HOME, ESCAPE ROOM, MOTION, PHONES & TABLETS).
+
+## 12. Open items (Dec 20, 2026)
+
+Known gaps, recorded so the next person sees them:
+
+- **Hot Seat default source:** on a fresh profile, Hot Seat setup can land on Halloween — the fallback is `sources[1]`, and the Halloween ladders come first in the file. Matt's regular browser has a saved choice, so this only bites fresh profiles.
+- **Mehrabian Quiz Board clue:** the Effective Communication board (500) still says "Most of the emotional meaning in a conversation comes from everything except this" / "The words" — the old overgeneralized wording. Its Trivia twin was reworded on Dec 20 to the mismatched-words-and-feelings framing; the board clue hasn't been aligned yet.
+- **Animation Batch 3 is unbuilt:** Trivia speed-bonus badge, Hot Seat 50:50 slide-away, Spin & Solve solved-puzzle light sweep, Would You Rather split bar (the `.wyr-fill` CSS exists but is never instantiated).
+- **Two Truths & a Lie** still plays a buzzer on a wrong pick and doesn't have the Batch 2 glow/settle treatment the other games got.
+- **Quiz Board used tiles** show no ✓ — the value just goes transparent.
+- **Escape Room drift from its plan:** the Winter Cabin door code is the word GLOW (the plan said a 4-digit code), and `erSets()` room minimums are looser than the plan's thresholds, so rooms can be built from thin sets.
+- **Demos exist for only 6 of 19 activities** (Trivia, Quiz Board, Spin & Solve, Word Guess, Draw It, Crossword). Hot Seat and Escape Room demos would help a substitute host most.
+- **"Inner Critics" naming:** three variants in the wild — "Inner Critics" (Trivia/Board/Crossword), "Inner Critic & Self-Kindness" (Myth or Fact?), "Inner Critic" (Two Truths). Curriculum call pending with Matt; nothing breaks.
+- **Check-In Wheel help text** names two buttons wrong ("Different question" / "Pass it on & spin"; the actual buttons are "New question" / "Spin again").
+- **Dead code:** `useBank` in `core.js` is inert since the recovery bank was deleted — a leftover trap for future editors.
+- **Home-screen makeover is pending:** Matt rejected crowded redesign mockups; any makeover starts from the existing Classic home (his ~90% view) and polishes it. Don't rebuild from scratch.
+- **Content generation:** a durable spec + templates + automated validation are being built with Muse so generation stops depending on chat memory; §4 above is the starting spec.
+- **Testing gap:** true 1586×721 smartboard size and a genuinely fresh profile have never been testable from Muse's browser — Matt's in-room check is the final confirmation.
