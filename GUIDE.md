@@ -73,7 +73,7 @@ Please don't undo these without asking Matt.
 - **"You're up" hand-off banner** (Dec 20): exists in exactly four places — Trivia (Take turns), Quiz Board, Match It, and Myth or Fact?. Don't assume other games have it.
 - **Animation Batch 2** (Dec 20): shared correct-answer glow (gold wash), gentle wrong-answer settle (no shake), Quiz Board tile flips, Match It 3D card flips, Crossword letter wave. WebKit note: Match It's 3D flips need `-webkit-transform-style: preserve-3d`, and the card faces swap via `visibility` mid-flip — plain `preserve-3d` flattens in Safari and mirrors the faces.
 - **Dormant content gets deleted, not saved** (Matt's rule, Dec 20): "kill whatever is dormant." Dormant banks are deleted outright, never merged or rescued — the old recovery bank (~4,400 items) was deleted on Dec 20.
-- **Content state after the Dec 20 cleanup:** content id `muse-2026-12-20-cleanup1`; counts: Trivia 1,278 · Quiz Board 1,255 · Spin & Solve 686 · Word Guess 468 · Draw It 961.
+- **Content state after the Dec 20 cleanup:** content id `muse-2026-12-20-cleanup2`; counts: Trivia 1,278 · Quiz Board 1,255 · Spin & Solve 686 · Word Guess 468 · Draw It 961.
 
 ## 6. Group play
 
@@ -116,7 +116,7 @@ The full table of how every game plays with teams versus as one group is in the 
 
 Docs-only changes (like edits to this guide) do **not** need a version bump — the app files didn't change.
 
-**Current live version:** `20261220-2134` (Dec 20, 2026).
+**Current live version:** `20261220-2151` (Dec 20, 2026).
 
 **Avoid pull requests and pushed side branches**, and **Netlify is off the table entirely**: it burns Matt's credits on every push and PR preview and gets expensive. GitHub Pages is the only publish target. **Never publish to Netlify unless Matt explicitly asks.**
 
@@ -145,6 +145,7 @@ What Matt and his group have liked, asked for, or ruled out:
 | Dec 20 | Trivia score chips should hand over the turn, like Quiz Board; Daily Double help text overstated steals | Chips clickable in Take turns mode; help text corrected (steal only on time-out) |
 | Dec 20 | Match It card backs mirrored on iPhone Safari; correct-answer glow too subtle | WebKit 3D fix + visibility face swap; unmistakable gold-wash glow |
 | Dec 20 | Teams & Group Play rules doc checked against the code | Verified; corrected to v2 (score-box clicks, Daily Double steal, banner scope) |
+| Dec 20 | Full fact-check of every question (3,905 items): 2 confirmed wrong | Mehrabian board clue reworded to match its Trivia twin; Big Ben crossword clue corrected (the bell, not the tower) — both fixed same day; 6 disputed and 3 ambiguous items left for Matt's call |
 
 Matt generally loves: playful touches (the cat, the goat for visitor stats, sound and sparkles), co-op play, and holiday theming. He pushes back on: anything that looks broken or cramped, repeated or too-easy questions, and extra steps for the facilitator.
 
@@ -161,7 +162,6 @@ Matt generally loves: playful touches (the cat, the goat for visitor stats, soun
 Known gaps, recorded so the next person sees them:
 
 - **Hot Seat default source:** on a fresh profile, Hot Seat setup can land on Halloween — the fallback is `sources[1]`, and the Halloween ladders come first in the file. Matt's regular browser has a saved choice, so this only bites fresh profiles.
-- **Mehrabian Quiz Board clue:** the Effective Communication board (500) still says "Most of the emotional meaning in a conversation comes from everything except this" / "The words" — the old overgeneralized wording. Its Trivia twin was reworded on Dec 20 to the mismatched-words-and-feelings framing; the board clue hasn't been aligned yet.
 - **Animation Batch 3 is unbuilt:** Trivia speed-bonus badge, Hot Seat 50:50 slide-away, Spin & Solve solved-puzzle light sweep, Would You Rather split bar (the `.wyr-fill` CSS exists but is never instantiated).
 - **Two Truths & a Lie** still plays a buzzer on a wrong pick and doesn't have the Batch 2 glow/settle treatment the other games got.
 - **Quiz Board used tiles** show no ✓ — the value just goes transparent.

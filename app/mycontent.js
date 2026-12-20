@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-20-cleanup1",
+ "id": "muse-2026-12-20-cleanup2",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -186,7 +186,7 @@ window.GS_MY_CONTENT = {
       },
       {
        "word": "big ben",
-       "clue": "Famous clock tower in London"
+       "clue": "The famous bell in London's Elizabeth Tower"
       },
       {
        "word": "parthenon",
@@ -5681,7 +5681,7 @@ window.GS_MY_CONTENT = {
      "board": "Effective Communication",
      "category": "Communication Basics",
      "value": 500,
-     "clue": "Most of the emotional meaning in a conversation comes from everything except this",
+     "clue": "When someone's words and feelings don't match, listeners mostly go by tone and body language — not this",
      "answer": "The words"
     },
     {
