@@ -388,7 +388,7 @@ App.screens.escapePlay = (el, opts) => {
     if (App.data.settings.kitty === false || typeof Kitty === 'undefined') return null;
     const root = el.querySelector('.er'), calm = () => !!(App.calm && App.calm());
     if (Kitty.facesRight === null) Kitty.facesRight = Kitty.detectFacing();
-    const coat = Kitty.COATS[Math.floor(Math.random() * Kitty.COATS.length)];
+    const coat = Kitty.coat ? Kitty.coat() : Kitty.COATS[0];
     const c = document.createElement('div');
     c.className = 'er-kit'; c.setAttribute('aria-hidden', 'true');
     c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body" style="filter:${coat.f}">🐈</span></div>`;

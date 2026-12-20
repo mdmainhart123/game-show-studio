@@ -1,4 +1,4 @@
-const APP_VERSION = '20261219-2127'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261220-1803'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -701,7 +701,7 @@ function showHelp() {
       <p><b>🫙 Gratitude Jar</b> — press Pull a slip and the jar cat fetches one for you (two meows on the way down!). Finish the sentence out loud, then press ✅ Done. The number on the jar counts how many you've shared. No scores, just good feelings. 🖨 Print slips to cut out and a jar label.</p>
       <p><b style="color:var(--yellow)">🏆 Final Round</b> — after the Quiz Board, there's one last question. Teams secretly bet points (anyone under 1,000 can still bet up to 1,000), you type the bets in, then reveal and mark each team right or wrong. Turn it off in ☰ Menu → Settings.</p>
       <p><b>💬 Check-In Wheel</b> (Activities) — a warm way to open group. Tap <b>Spin</b> (or <kbd>Space</kbd>) and the wheel lands on a slice like A Win, Energy, Mood Weather or Grateful, with a check-in question for whoever’s turn it is. <b>🔀 Different question</b> swaps it; <b>👉 Pass it on & spin</b> goes to the next person. “Pass” is always okay.</p>
-      <p><b>🐈 Wandering cat</b> — every so often a little cat strolls along the bottom of the screen: chasing a butterfly, batting yarn, snacking or napping. He can’t be tapped and fades out whenever he’s in front of a button. Turn him off in Settings → Every game → Wandering cat.</p>
+      <p><b>🐈 Wandering cat</b> — every so often a little cat strolls along the bottom of the screen (big screens only, not on phones): chasing a butterfly, batting yarn, snacking or napping. He can’t be tapped and fades out whenever he’s in front of a button. Turn him off in Settings → Every game → Wandering cat.</p>
       <p><b>❄️ Falling snow</b> — Settings → Every game → Falling snow puts gentle snow over every screen. It never blocks a tap and doesn’t print.</p>
       <p><b>Getting around:</b> every game has <b>◀ Back</b> and <b>Next ▶</b> (or the <kbd>←</kbd> <kbd>→</kbd> keys) for questions, boards or puzzles, and the <b>☰ Menu</b> has 🏁 End game, 🏠 Quit to Home and ⏸ Pause. In Everyone-answers Trivia, going back to a scored question lets you fix who got it right.</p>
       <p><b>Look:</b> switch between <b>🎩 Classic</b> (navy &amp; gold) and <b>🎈 Playful</b> (the original bright colours) in <b>☰ Menu → 🎨 Look</b> or Settings. Both looks use the same questions.</p>

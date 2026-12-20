@@ -13,6 +13,11 @@ const Kitty = {
     { name: 'ginger', f: 'saturate(1.6) hue-rotate(-8deg)' },
   ],
   set(on) { on ? this.start() : this.stop(); },
+  // phones (small screens) get no wandering cat; the smartboard and computers keep him
+  phone() { return matchMedia('(max-width: 760px), (max-height: 500px)').matches; },
+  // touch screens (iPhone/iPad Safari) can drop a CSS colour filter on an emoji for a frame,
+  // which looks like flicker, so touch screens always get the plain orange tabby
+  coat() { return matchMedia('(pointer: coarse)').matches ? this.COATS[0] : this.COATS[Math.floor(Math.random() * this.COATS.length)]; },
   // which way does this device's 🐈 emoji face? (the head side has more ink in the top third)
   facesRight: null,
   detectFacing() {
@@ -45,9 +50,10 @@ const Kitty = {
   async visit(force) {
     if (!this.layer || this.busy) return;
     if (document.hidden) return this.schedule(5000);
+    if (this.phone()) return this.schedule(10000);   // 📱 no wandering cat on phones (iPhone Safari made him flicker)
     this.busy = true; const id = ++this.run;
     const L = this.layer, W = innerWidth;
-    const coat = this.COATS[Math.floor(Math.random() * this.COATS.length)];
+    const coat = this.coat();
     const cat = document.createElement('div'); cat.className = 'kitty';
     cat.innerHTML = `<span class="k-body" style="filter:${coat.f}">🐈</span>`;
     L.appendChild(cat);
