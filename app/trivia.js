@@ -285,6 +285,7 @@ App.screens.triviaTurns = (el, questions) => {
   const bad = s => `<span class="msg-bad">${s}</span>`;
   const records = [];
   let idx = -1, turn = 0, phase, timeLeft, total, timerId, paused, rec, advanceT, countT, stopRead = () => {};
+  let pendingTurn = null; // host chip-click between questions: who starts the next question
   const R = 50, C = 2 * Math.PI * R;
   document.body.classList.add('kq-on');
   const team = () => teams[turn % teams.length];
@@ -299,6 +300,24 @@ App.screens.triviaTurns = (el, questions) => {
     endTitle: 'Trivia Blitz', endScreen: 'triviaSetup',
     title: '⚡ Trivia Blitz', backTitle: 'Previous question', nextTitle: 'Next question',
   });
+  // host can click a team on the scoreboard to hand them the turn (same idea as Quiz Board's pick)
+  App.chipClick = id => {
+    const ti = teams.findIndex(t => t.id === id);
+    if (ti < 0 || solo) return; // playing as one group: nobody to hand the turn to
+    if (phase === 'q') { // mid-question: the clicked team answers now, with a fresh clock
+      if (ti === turn % teams.length) return;
+      turn = ti; Sfx.click();
+      App.turnBanner(team());
+      startTurn(`🎯 ${esc(team().name)}'s turn`);
+    } else if (phase === 'done') { // answer revealed: the clicked team starts the next question
+      pendingTurn = ti; Sfx.click();
+      const t = teams[ti], pill = $('#turnPill', el);
+      if (pill) { pill.style.setProperty('--tc', t.color); pill.textContent = `Next up: ${t.name}`; }
+      Scores.setActive(t.id);
+    } else if (phase === 'reading') { // question being read: the clicked team will answer it
+      turn = ti; Sfx.click(); setTurnUI();
+    } else { pendingTurn = ti; Sfx.click(); } // intro screen: applies when the first question opens
+  };
 
   function stopTimers() { clearInterval(timerId); clearTimeout(advanceT); clearInterval(countT); stopRead && stopRead(); }
 
@@ -313,7 +332,7 @@ App.screens.triviaTurns = (el, questions) => {
     Played.mark(q);
     HostView.set({ game: '⚡ Trivia Blitz', meta: `${q.category || 'General'} · Question ${idx + 1} of ${questions.length}`, prompt: q.question, answer: q.answer });
     rec = records[idx] ||= { order: shuffle([q.answer, ...q.wrong]), out: [], tried: new Set(), log: [], done: false };
-    if (!rec.done) turn = starter(idx);
+    if (!rec.done) { turn = pendingTurn !== null ? pendingTurn : starter(idx); pendingTurn = null; }
     el.innerHTML = quizLayout({ q, idx, count: questions.length, order: rec.order, turns: true, R, C });
     $$('.ans', el).forEach(b => b.onclick = () => pick(+b.dataset.i));
     rec.out.forEach(markOut);
