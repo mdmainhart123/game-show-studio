@@ -114,6 +114,8 @@ The full table of how every game plays with teams versus as one group is in the 
 4. Commit and **push straight to `main`**. Matt's standing rule: no need to ask first; he tests live and discusses changes afterward.
 5. Confirm the "Publish to GitHub Pages" workflow run for that commit finished with **success**.
 
+**Sandbox first (Dec 20, 2026):** new work is built and tested in the sandbox repo **`mdmainhart123/game-show-studio-sandbox`** (staging site: https://mdmainhart123.github.io/game-show-studio-sandbox/) and promoted to this live repo **only at Matt's go**. The sandbox is a twin of this repo with its own Pages site and its own browser storage, so testing there never touches live data. See `SANDBOX.md` in that repo for the full workflow.
+
 Docs-only changes (like edits to this guide) do **not** need a version bump — the app files didn't change.
 
 **Current live version:** `20261220-2151` (Dec 20, 2026).
