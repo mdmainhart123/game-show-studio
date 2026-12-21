@@ -76,6 +76,7 @@ Please don't undo these without asking Matt.
 - **Content state after the Dec 20 cleanup:** content id `muse-2026-12-20-cleanup2`; counts: Trivia 1,278 · Quiz Board 1,255 · Spin & Solve 686 · Word Guess 468 · Draw It 961.
 - **New Year series content (Dec 21, 2026):** a fresh §4 batch was merged into the four series sets — **Winter SAD**, **Hope and the Future**, **Year in Review**, and **New Year, New Intentions** (the existing set's name; Matt's series name is "New Year and New Intentions"). Per topic: +24 Trivia (with `lvl`/`ord`, ord continuing after the existing 22, so Hot Seat climbs), +12 Spin & Solve, +12 Word Guess, +15 Draw It, 11 Myth or Fact?, 6 Two Truths rounds, 8 Would You Rather?, Prompt Studio journal package (5 prompts with follow-up asks) + letters-to-self package (5), and 5 Gratitude Jar slips. Because each topic's Quiz Board already had its 5 categories and each Crossword title was taken, the new board clues (25) live on a second board **"<Topic> — Round Two"** and the new crossword (18 pairs) carries the same "— Round Two" title — the same pattern as "Christmas — More Merry". Content id `muse-2026-12-21-newyear1`.
 - **Check-In Wheel questions (Dec 21, 2026):** a new "🎆 New Year" slice (6 reflective questions) plus one new question each in A Win, Grateful, Goal, Coping and Looking Ahead (11 new check-ins total), alongside the existing ones. (The wheel's *draw mechanics* are unchanged here — a no-repeat cycle for check-ins is being tested in the sandbox.)
+- **Fun topic packages promoted from the sandbox (Dec 21, 2026):** the Christmas additions, **Nostalgia Trip** and **Game Night** packages (396 items, built in the sandbox Dec 20) are now live, including the **"Christmas — More Merry"** board split (the new Christmas clues and the 18-pair crossword carry that name; the original Christmas board keeps its 5 categories). Content only — the sandbox's Classic polish, pen-lag fix and A–Z pickers were NOT promoted (UI/gameplay, still sandbox-only). Content id `muse-2026-12-21-funpromo1`.
 
 ## 6. Group play
 
@@ -122,7 +123,7 @@ The full table of how every game plays with teams versus as one group is in the 
 
 Docs-only changes (like edits to this guide) do **not** need a version bump — the app files didn't change.
 
-**Current live version:** `20261221-1824` (Dec 21, 2026).
+**Current live version:** `20261221-1840` (Dec 21, 2026).
 
 **Avoid pull requests and pushed side branches**, and **Netlify is off the table entirely**: it burns Matt's credits on every push and PR preview and gets expensive. GitHub Pages is the only publish target. **Never publish to Netlify unless Matt explicitly asks.**
 
