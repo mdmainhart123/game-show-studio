@@ -41,6 +41,7 @@ input, select, textarea { font-family: inherit; user-select: text; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 26px; letter-spacing: .5px; cursor: pointer; }
 .brand .logo { width: 42px; height: 42px; }
 .brand span b { color: var(--yellow); }
+.brand .beta-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); border: 1.5px solid var(--yellow); border-radius: 999px; padding: 3px 7px 2px 9px; line-height: 1; white-space: nowrap; }
 .topbar .spacer { flex: 1; }
 .nav-btns { display: flex; gap: 8px; margin-left: 6px; }
 .nav-btn { font-size: 18px; }
