@@ -74,6 +74,8 @@ Please don't undo these without asking Matt.
 - **Animation Batch 2** (Dec 20): shared correct-answer glow (gold wash), gentle wrong-answer settle (no shake), Quiz Board tile flips, Match It 3D card flips, Crossword letter wave. WebKit note: Match It's 3D flips need `-webkit-transform-style: preserve-3d`, and the card faces swap via `visibility` mid-flip — plain `preserve-3d` flattens in Safari and mirrors the faces.
 - **Dormant content gets deleted, not saved** (Matt's rule, Dec 20): "kill whatever is dormant." Dormant banks are deleted outright, never merged or rescued — the old recovery bank (~4,400 items) was deleted on Dec 20.
 - **Content state after the Dec 20 cleanup:** content id `muse-2026-12-20-cleanup2`; counts: Trivia 1,278 · Quiz Board 1,255 · Spin & Solve 686 · Word Guess 468 · Draw It 961.
+- **New Year series content (Dec 21, 2026):** a fresh §4 batch was merged into the four series sets — **Winter SAD**, **Hope and the Future**, **Year in Review**, and **New Year, New Intentions** (the existing set's name; Matt's series name is "New Year and New Intentions"). Per topic: +24 Trivia (with `lvl`/`ord`, ord continuing after the existing 22, so Hot Seat climbs), +12 Spin & Solve, +12 Word Guess, +15 Draw It, 11 Myth or Fact?, 6 Two Truths rounds, 8 Would You Rather?, Prompt Studio journal package (5 prompts with follow-up asks) + letters-to-self package (5), and 5 Gratitude Jar slips. Because each topic's Quiz Board already had its 5 categories and each Crossword title was taken, the new board clues (25) live on a second board **"<Topic> — Round Two"** and the new crossword (18 pairs) carries the same "— Round Two" title — the same pattern as "Christmas — More Merry". Content id `muse-2026-12-21-newyear1`.
+- **Check-In Wheel questions (Dec 21, 2026):** a new "🎆 New Year" slice (6 reflective questions) plus one new question each in A Win, Grateful, Goal, Coping and Looking Ahead (11 new check-ins total), alongside the existing ones. (The wheel's *draw mechanics* are unchanged here — a no-repeat cycle for check-ins is being tested in the sandbox.)
 
 ## 6. Group play
 
@@ -116,9 +118,11 @@ The full table of how every game plays with teams versus as one group is in the 
 
 **Sandbox first (Dec 20, 2026):** new work is built and tested in the sandbox repo **`mdmainhart123/game-show-studio-sandbox`** (staging site: https://mdmainhart123.github.io/game-show-studio-sandbox/) and promoted to this live repo **only at Matt's go**. The sandbox is a twin of this repo with its own Pages site and its own browser storage, so testing there never touches live data. See `SANDBOX.md` in that repo for the full workflow.
 
+**What goes straight to live vs. sandbox first (Matt, Dec 21, 2026):** content changes and additions — new topics, questions, prompts, check-ins — may go **straight to live** (Matt uses the live site with the group first; the sandbox is a feedback/iteration copy, not a holding pen). **UI/UX changes and gameplay-mechanic changes stay in the sandbox** until Matt approves them.
+
 Docs-only changes (like edits to this guide) do **not** need a version bump — the app files didn't change.
 
-**Current live version:** `20261220-2151` (Dec 20, 2026).
+**Current live version:** `20261221-1824` (Dec 21, 2026).
 
 **Avoid pull requests and pushed side branches**, and **Netlify is off the table entirely**: it burns Matt's credits on every push and PR preview and gets expensive. GitHub Pages is the only publish target. **Never publish to Netlify unless Matt explicitly asks.**
 
@@ -148,6 +152,7 @@ What Matt and his group have liked, asked for, or ruled out:
 | Dec 20 | Match It card backs mirrored on iPhone Safari; correct-answer glow too subtle | WebKit 3D fix + visibility face swap; unmistakable gold-wash glow |
 | Dec 20 | Teams & Group Play rules doc checked against the code | Verified; corrected to v2 (score-box clicks, Daily Double steal, banner scope) |
 | Dec 20 | Full fact-check of every question (3,905 items): 2 confirmed wrong | Mehrabian board clue reworded to match its Trivia twin; Big Ben crossword clue corrected (the bell, not the tower) — both fixed same day; 6 disputed and 3 ambiguous items left for Matt's call |
+| Dec 21 | New Year series (Winter SAD, Hope and the Future, New Year and New Intentions, Year in Review) needed fresh Studio content for the Dec 28–Jan 1 run, plus new check-ins | Fresh §4 batch merged into all four sets (second boards/crosswords titled "— Round Two"), Prompt Studio packages added, 🎆 New Year check-in slice + 5 extra check-ins; content went straight to live per Matt's new rule (content live, UI/gameplay sandbox-first) |
 
 Matt generally loves: playful touches (the cat, the goat for visitor stats, sound and sparkles), co-op play, and holiday theming. He pushes back on: anything that looks broken or cramped, repeated or too-easy questions, and extra steps for the facilitator.
 

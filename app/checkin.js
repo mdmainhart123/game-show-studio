@@ -4,7 +4,8 @@
 const CHECKIN = [
   { k: 'win', e: '🏆', label: 'A Win', c: '#f5b83d', q: [
     'What is one win from this week — big or small?', 'What is something you’re proud of lately?',
-    'What went better than you expected this week?', 'What is a small victory from today?' ] },
+    'What went better than you expected this week?', 'What is a small victory from today?',
+    'What is a win from this year that still makes you smile?' ] },
   { k: 'energy', e: '🔋', label: 'Energy', c: '#4cc38a', q: [
     'Rate your energy from 1 to 10. What’s behind that number?', 'What gave you energy this week?',
     'What drained your battery this week, and what helps recharge it?', 'What time of day do you feel your best?' ] },
@@ -13,13 +14,16 @@ const CHECKIN = [
     'Sunny, cloudy or stormy — how’s your inside weather today?', 'What would turn today’s clouds into sunshine?' ] },
   { k: 'grateful', e: '🙏', label: 'Grateful', c: '#e8708f', q: [
     'What is one thing you’re grateful for today?', 'Who is someone you’re thankful for this week, and why?',
-    'What is a simple thing that made you smile lately?', 'What is something you have now that you once hoped for?' ] },
+    'What is a simple thing that made you smile lately?', 'What is something you have now that you once hoped for?',
+    'What is something from this year you’re still grateful for?' ] },
   { k: 'goal', e: '🎯', label: 'Goal', c: '#9b7bea', q: [
     'What is one small goal for this week?', 'What is one thing you want to get done before we meet again?',
-    'What step are you taking toward something that matters to you?', 'What would make this week a good week?' ] },
+    'What step are you taking toward something that matters to you?', 'What would make this week a good week?',
+    'What is one intention you’d like to set for the new year?' ] },
   { k: 'coping', e: '💪', label: 'Coping', c: '#2fb5b0', q: [
     'What is something that helped you cope this week?', 'When things got tough, what did you do that helped?',
-    'What is a go-to skill that keeps you steady?', 'Who or what do you lean on when you need support?' ] },
+    'What is a go-to skill that keeps you steady?', 'Who or what do you lean on when you need support?',
+    'What helped you through the hardest part of this year?' ] },
   { k: 'connect', e: '🤝', label: 'Connection', c: '#ff8a5c', q: [
     'Who made your week a little better?', 'When did you feel connected to someone this week?',
     'Who is someone you’d like to reach out to soon?', 'What is a kind thing someone did for you lately?' ] },
@@ -31,7 +35,12 @@ const CHECKIN = [
     'What helps you unwind after a long day?', 'What is one kind thing you can do for yourself today?' ] },
   { k: 'ahead', e: '🔮', label: 'Looking Ahead', c: '#7c8cf0', q: [
     'What is something you’re looking forward to?', 'What are you hoping for this month?',
-    'What is something new you’d like to try?', 'Where do you hope to be a year from now?' ] },
+    'What is something new you’d like to try?', 'Where do you hope to be a year from now?',
+    'Where do you hope to be by this time next year?' ] },
+  { k: 'newyear', e: '🎆', label: 'New Year', c: '#f2c14e', q: [
+    'What is one thing from this year that you’re proud of?', 'What is one hope you’re carrying into January?',
+    'What is one thing you’d like to leave behind in the old year?', 'What is one small thing you’re looking forward to in the new year?',
+    'What is one kind thing you could do for yourself this January?', 'What is one lesson from this year you want to carry with you?' ] },
 ];
 
 App.screens.checkin = (el) => {
