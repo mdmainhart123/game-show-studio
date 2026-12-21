@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-21-funpromo1",
+ "id": "muse-2026-12-21-factfix1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -4299,8 +4299,8 @@ window.GS_MY_CONTENT = {
      "board": "Halloween Intermediate",
      "category": "Vampire Lore",
      "value": 400,
-     "clue": "The word for a vampires human servant in folklore",
-     "answer": "Renfield",
+     "clue": "The folklore term for a vampire's human servant",
+     "answer": "Familiar",
     },
     {
      "id": "z4jb7porg3gx",
@@ -4387,8 +4387,8 @@ window.GS_MY_CONTENT = {
      "board": "Halloween Intermediate",
      "category": "Around the World",
      "value": 500,
-     "clue": "The West African Vodou tradition that gave us the word zombie",
-     "answer": "Nzambi",
+     "clue": "The Kimbundu word for a ghost or spirit, one root of the word 'zombie'",
+     "answer": "Nzumbi",
     },
     {
      "id": "7ejlndvq7eva",
@@ -7211,7 +7211,7 @@ window.GS_MY_CONTENT = {
      "board": "Thanksgiving Hard",
      "category": "Thanksgiving History",
      "value": 300,
-     "clue": "The writer who campaigned 17 years for the holiday",
+     "clue": "The writer who campaigned 36 years for the holiday",
      "answer": "Sarah Josepha Hale",
     },
     {
@@ -25111,7 +25111,7 @@ window.GS_MY_CONTENT = {
     {
      "id": "mhfg06",
      "word": "COMET",
-     "hint": "A bright streak crossing the night sky",
+     "hint": "An icy space visitor with a glowing tail",
      "sets": [
       "Hope and the Future",
      ],
@@ -41888,7 +41888,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "5tkoafk1q86c",
-     "question": "Which writer campaigned for about 17 years to make Thanksgiving a national holiday?",
+     "question": "Which writer campaigned for about 36 years to make Thanksgiving a national holiday?",
      "answer": "Sarah Josepha Hale",
      "wrong": [
       "Harriet Beecher Stowe",
@@ -49474,7 +49474,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "9px0021rrfab",
-     "question": "Why do many New Year's resolutions fail by February?",
+     "question": "Why do so many New Year's resolutions fade in the first few months?",
      "answer": "They're too rigid, rely on willpower and don't allow for setbacks",
      "wrong": [
       "People forget to write them",
@@ -51295,12 +51295,12 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "hsvt5m80gy3l",
-     "question": "What country invented french fries?",
+     "question": "The origin of french fries is hotly disputed between France and which other country?",
      "answer": "Belgium",
      "wrong": [
-      "France",
-      "USA",
-      "Ireland (they invented the potato)",
+      "The Netherlands",
+      "Germany",
+      "Spain",
      ],
      "category": "Hot Seat Round 2",
      "time": 20,
@@ -51448,7 +51448,7 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "hsugn0vr153w",
-     "question": "Which U.S. president had a pet alligator in the White House?",
+     "question": "According to a famous White House legend, which U.S. president kept a pet alligator in the White House?",
      "answer": "John Quincy Adams",
      "wrong": [
       "Abraham Lincoln",
@@ -51465,12 +51465,12 @@ window.GS_MY_CONTENT = {
     },
     {
      "id": "hsby8aq8kcjb",
-     "question": "How many dimples does a standard golf ball have?",
-     "answer": "336",
+     "question": "About how many dimples do most modern golf balls have?",
+     "answer": "About 300–500, depending on the model",
      "wrong": [
+      "About 100",
+      "About 1,000",
       "Who counted and why",
-      "100",
-      "500",
      ],
      "category": "Hot Seat Round 2",
      "time": 20,

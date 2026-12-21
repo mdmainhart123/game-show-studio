@@ -865,7 +865,7 @@ window.GS_ACTIVITIES = {
     // Christmas
     { cat: 'Christmas', s: 'Tinsel was once made from real silver.', fact: true, why: 'When tinsel was invented in Germany in the 1600s, it was made from thin strips of real silver — beautiful, but it tarnished fast.' },
     { cat: 'Christmas', s: 'Christmas was once banned in Boston.', fact: true, why: 'From 1659 to 1681, the Puritans in Massachusetts made celebrating Christmas illegal — you could be fined five shillings!' },
-    { cat: 'Christmas', s: '\'Jingle Bells\' was the first song ever played in space.', fact: true, why: 'In 1965, two Gemini 6 astronauts surprised Mission Control by playing it on a harmonica and little bells.' },
+    { cat: 'Christmas', s: '\'Jingle Bells\' was the first song played on musical instruments in space.', fact: true, why: 'In 1965, two Gemini 6 astronauts surprised Mission Control by playing it on a harmonica and little bells — the first music ever played on instruments in space.' },
     { cat: 'Christmas', s: 'Almost every snowflake has six sides or six points.', fact: true, why: 'Water molecules freeze into a six-sided pattern, so snowflakes grow with six-fold symmetry.' },
     { cat: 'Christmas', s: 'Santa Claus is based on a real person.', fact: true, why: 'St. Nicholas was a 4th-century bishop in what is now Turkey, known for secretly giving gifts to people in need.' },
     { cat: 'Christmas', s: 'The Rockefeller Center Christmas tree tradition was started by construction workers.', fact: true, why: 'In 1931, workers building Rockefeller Center chipped in to put up a small tree on the site. It became a tradition.' },
@@ -895,7 +895,7 @@ window.GS_ACTIVITIES = {
     { cat: 'Winter SAD', s: 'The winter solstice is the shortest day of the year in the Northern Hemisphere.', fact: true, why: 'It has the fewest daylight hours — after it, the days slowly start growing again.' },
     { cat: 'Winter SAD', s: 'Keeping a regular sleep schedule can help winter energy.', fact: true, why: 'Going to bed and waking at steady times helps your body clock, which supports steadier energy.' },
     { cat: 'Winter SAD', s: 'Light therapy lamps are usually used in the morning.', fact: true, why: 'Morning is the standard recommendation, because it lines up with your body clock\'s daily reset.' },
-    { cat: 'Winter SAD', s: 'After the winter solstice, daylight slowly starts increasing again.', fact: true, why: 'Only by a minute or two a day at first — but the direction has changed, and it adds up.' },
+    { cat: 'Winter SAD', s: 'After the winter solstice, daylight slowly starts increasing again.', fact: true, why: 'Only by a few seconds a day at first — but the direction has changed, and by late winter it\'s a minute or two a day. It adds up.' },
     { cat: 'Winter SAD', s: 'SAD is just feeling a little sad in winter, and nothing more.', fact: false, why: 'SAD is a recognized seasonal pattern that can affect energy, sleep and mood. Support, light and steady routines genuinely help.' },
     { cat: 'Winter SAD', s: 'You have to stare directly into a light therapy lamp for it to work.', fact: false, why: 'The light just needs to reach your eyes indirectly while you read, eat or work nearby. Staring isn\'t needed.' },
     { cat: 'Winter SAD', s: 'If winter makes you tired, you should sleep as much as possible all day.', fact: false, why: 'Oversleeping can deepen grogginess. A steady sleep schedule and morning light usually help more.' },
