@@ -54,6 +54,10 @@ App.screens.hotseatSetup = (el, opts = {}) => {
   const d = App.data, s = d.settings, teams = d.teams;
   const sources = hsSources();
   const src = sources.find(x => x.id === s.hsSource) ? s.hsSource : (sources[1]?.id || 'all');
+  // picker order only (default above still uses hsSources order): themed ladders first, sorted among themselves, then sets A→Z
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const hsList = [...sources.slice(1).filter(o => o.id.startsWith('ladder:')).sort(byName),
+    ...sources.slice(1).filter(o => !o.id.startsWith('ladder:')).sort(byName)];
   const next = opts.nextTeam ?? 0;
   el.innerHTML = `
     <div class="setup">
@@ -63,7 +67,7 @@ App.screens.hotseatSetup = (el, opts = {}) => {
         <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines (five when the whole group plays), and you can <b>walk away</b> with what you've won at any time.</p>
         <label class="field"><span>Questions from</span><select class="input" id="hSrc">
           <option value="all" ${src === 'all' ? 'selected' : ''}>${esc(sources[0].label)}</option>
-          ${Archive.options(sources.slice(1).map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
+          ${Archive.options(hsList.map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
         <div class="field-row">
           <label class="field"><span>Who's in the hot seat?</span><select class="input" id="hWho">
             ${teams.map((t, i) => `<option value="${t.id}" ${i === next % teams.length ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}

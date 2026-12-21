@@ -25,7 +25,7 @@ App.screens.editor = (el, startTab = 'trivia') => {
         <button class="btn green" id="add">＋ Add ${T.noun}</button>
         <button class="btn cyan" id="imp">📥 Import from text file</button>
         <button class="btn ghost" id="tpl">📄 Save blank template</button>
-        ${tab === 'board' ? `<select class="input" id="bf"><option value="">All boards</option>${boardNames().map(b => `<option ${b === boardFilter ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>` : ''}
+        ${tab === 'board' ? `<select class="input" id="bf"><option value="">All boards</option>${[...boardNames()].sort((a, b) => a.localeCompare(b)).map(b => `<option ${b === boardFilter ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>` : ''}
         <input class="input" id="search" placeholder="🔍 Search…" value="${esc(search)}">
         <div style="flex:1"></div>
         <button class="btn sm red" id="clear" ${list.length ? '' : 'disabled'}>🗑 Delete all</button>

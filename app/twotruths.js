@@ -4,7 +4,7 @@
 //  • Our Stories: a group member secretly types their own two truths and a lie.
 // No teams: the room plays together and we keep a friendly "lies spotted" count.
 const ttBank = () => window.GS_ACTIVITIES.twoTruths || [];
-const ttCats = () => [...new Set(ttBank().map(r => r.cat))];
+const ttCats = () => [...new Set(ttBank().map(r => r.cat))].sort((a, b) => a.localeCompare(b));
 // rounds for a choice: a challenge topic, 'mix' (all challenge topics) or 'easy' (built from Myth or Fact statements)
 function ttRounds(cat, n) {
   if (cat === 'easy') return ttEasyRounds(n);

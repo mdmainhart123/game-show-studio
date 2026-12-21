@@ -1,6 +1,6 @@
 # Game Show Studio: Handoff Guide
 
-*For anyone (person or AI, including Muse) who joins Matt in building this app. Last updated December 20, 2026.*
+*For anyone (person or AI, including Muse) who joins Matt in building this app. Last updated December 21, 2026.*
 
 The code shows **what** the studio does. This guide holds the **why**: Matt's vision, the rules that live outside the code, decisions already made, and what his group has liked or ruled out. Read it before changing anything, and keep it up to date when a decision changes. **Standing rule: whoever ships a change updates this guide in the same push (or a docs-only follow-up commit right after), so the guide never drifts from the app again.**
 
@@ -76,7 +76,8 @@ Please don't undo these without asking Matt.
 - **Content state after the Dec 20 cleanup:** content id `muse-2026-12-20-cleanup2`; counts: Trivia 1,278 · Quiz Board 1,255 · Spin & Solve 686 · Word Guess 468 · Draw It 961.
 - **New Year series content (Dec 21, 2026):** a fresh §4 batch was merged into the four series sets — **Winter SAD**, **Hope and the Future**, **Year in Review**, and **New Year, New Intentions** (the existing set's name; Matt's series name is "New Year and New Intentions"). Per topic: +24 Trivia (with `lvl`/`ord`, ord continuing after the existing 22, so Hot Seat climbs), +12 Spin & Solve, +12 Word Guess, +15 Draw It, 11 Myth or Fact?, 6 Two Truths rounds, 8 Would You Rather?, Prompt Studio journal package (5 prompts with follow-up asks) + letters-to-self package (5), and 5 Gratitude Jar slips. Because each topic's Quiz Board already had its 5 categories and each Crossword title was taken, the new board clues (25) live on a second board **"<Topic> — Round Two"** and the new crossword (18 pairs) carries the same "— Round Two" title — the same pattern as "Christmas — More Merry". Content id `muse-2026-12-21-newyear1`.
 - **Check-In Wheel questions (Dec 21, 2026):** a new "🎆 New Year" slice (6 reflective questions) plus one new question each in A Win, Grateful, Goal, Coping and Looking Ahead (11 new check-ins total), alongside the existing ones. (The wheel's *draw mechanics* are unchanged here — a no-repeat cycle for check-ins is being tested in the sandbox.)
-- **Fun topic packages promoted from the sandbox (Dec 21, 2026):** the Christmas additions, **Nostalgia Trip** and **Game Night** packages (396 items, built in the sandbox Dec 20) are now live, including the **"Christmas — More Merry"** board split (the new Christmas clues and the 18-pair crossword carry that name; the original Christmas board keeps its 5 categories). Content only — the sandbox's Classic polish, pen-lag fix and A–Z pickers were NOT promoted (UI/gameplay, still sandbox-only). Content id `muse-2026-12-21-funpromo1`.
+- **Fun topic packages promoted from the sandbox (Dec 21, 2026):** the Christmas additions, **Nostalgia Trip** and **Game Night** packages (396 items, built in the sandbox Dec 20) are now live, including the **"Christmas — More Merry"** board split (the new Christmas clues and the 18-pair crossword carry that name; the original Christmas board keeps its 5 categories). Content only — the sandbox's Classic polish and pen-lag fix were NOT promoted (UI/gameplay, still sandbox-only); the A–Z pickers were promoted separately the same day (next bullet). Content id `muse-2026-12-21-funpromo1`.
+- **A–Z topic pickers promoted to live (Dec 21, 2026, at Matt's go):** every topic/set/category picker now renders its topics in ascending alphabetical order (case-insensitive `localeCompare`), sorted at render time in the UI code — the content data files were not reordered, so future content (including imported sets) sorts itself automatically. Covered: Trivia and Spin & Solve category lists; Quiz Board board picker and the Questions editor's board filter; Hot Seat sources (themed ladders first, sorted among themselves, then sets A→Z — the "All trivia" entry stays pinned on top and the saved/default source logic is unchanged); Match It puzzle picker; Myth or Fact?, Two Truths & a Lie, and Would You Rather topic lists ("Mix of everything" stays first, Two Truths' "Easier mix" stays last); Prompt Studio category dropdown and prompt picker groups; the Crossword puzzle list (A→Z inside each month folder and in the un-foldered remainder); and the host Answer Key picker (boards and trivia categories A→Z within their groups, with the pre-sort default selection preserved). Deliberately left alone: the "Question set" dropdown (Easy → Intermediate → Hard ladders keep progression order — plain A→Z would scramble them) and the Escape Room topic list (already sorted; featured room cards keep their curated order). Code-only change — content id unchanged (`muse-2026-12-21-funpromo1`).
 
 ## 6. Group play
 
@@ -123,7 +124,7 @@ The full table of how every game plays with teams versus as one group is in the 
 
 Docs-only changes (like edits to this guide) do **not** need a version bump — the app files didn't change.
 
-**Current live version:** `20261221-1840` (Dec 21, 2026).
+**Current live version:** `20261221-1847` (Dec 21, 2026).
 
 **Avoid pull requests and pushed side branches**, and **Netlify is off the table entirely**: it burns Matt's credits on every push and PR preview and gets expensive. GitHub Pages is the only publish target. **Never publish to Netlify unless Matt explicitly asks.**
 
@@ -154,6 +155,7 @@ What Matt and his group have liked, asked for, or ruled out:
 | Dec 20 | Teams & Group Play rules doc checked against the code | Verified; corrected to v2 (score-box clicks, Daily Double steal, banner scope) |
 | Dec 20 | Full fact-check of every question (3,905 items): 2 confirmed wrong | Mehrabian board clue reworded to match its Trivia twin; Big Ben crossword clue corrected (the bell, not the tower) — both fixed same day; 6 disputed and 3 ambiguous items left for Matt's call |
 | Dec 21 | New Year series (Winter SAD, Hope and the Future, New Year and New Intentions, Year in Review) needed fresh Studio content for the Dec 28–Jan 1 run, plus new check-ins | Fresh §4 batch merged into all four sets (second boards/crosswords titled "— Round Two"), Prompt Studio packages added, 🎆 New Year check-in slice + 5 extra check-ins; content went straight to live per Matt's new rule (content live, UI/gameplay sandbox-first) |
+| Dec 21 | A–Z topic picker sorting, tested in the sandbox — Matt: "Push it" | Promoted to live as-is (render-time `localeCompare` sort in 11 pickers); Question-set ladder order and Escape Room deliberately untouched; code-only, content id unchanged |
 
 Matt generally loves: playful touches (the cat, the goat for visitor stats, sound and sparkles), co-op play, and holiday theming. He pushes back on: anything that looks broken or cramped, repeated or too-easy questions, and extra steps for the facilitator.
 

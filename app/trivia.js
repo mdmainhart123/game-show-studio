@@ -86,7 +86,7 @@ function quizLayout({ q, idx, count, order, turns, R, C }) {
 
 App.screens.triviaSetup = (el) => {
   const d = App.data, L = GameFiles.pick('trivia');
-  const cats = [...new Set(L.map(q => q.category || 'General'))].sort();
+  const cats = [...new Set(L.map(q => q.category || 'General'))].sort((a, b) => a.localeCompare(b));
   el.innerHTML = `
     <div class="setup">
       <h1>⚡ Trivia Blitz</h1>

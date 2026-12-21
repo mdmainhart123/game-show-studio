@@ -8,7 +8,7 @@ function wyrChime(side) {
   notes.forEach((f, i) => { Sfx.tone(f, 0.22, 'triangle', 0.13, i * 0.07); Sfx.tone(f * 2, 0.18, 'sine', 0.04, i * 0.07); });
   Sfx.tone(notes[3] * 1.5, 0.5, 'sine', 0.05, 0.3);
 }
-const wyrCats = () => [...new Set(wyrList().map(q => q.cat))];
+const wyrCats = () => [...new Set(wyrList().map(q => q.cat))].sort((a, b) => a.localeCompare(b));
 App.screens.wyrSetup = (el) => {
   const s = App.data.settings, Q = wyrList();
   const cats = wyrCats(), cur = cats.includes(s.wyrCat) ? s.wyrCat : 'mix';

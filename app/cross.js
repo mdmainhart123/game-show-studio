@@ -127,9 +127,9 @@ App.screens.crossSetup = (el) => {
               <button class="btn sm ghost" data-export="${p.id}" title="Save as a text file">📤</button>
             </div>`;
             // 📁 archived months as folders (closed), then everything else
-            const folders = Object.keys(Archive.map()).map(m => [m, d.cross.filter(p => Archive.of(p.title) === m)]).filter(([, l]) => l.length);
+            const folders = Object.keys(Archive.map()).map(m => [m, d.cross.filter(p => Archive.of(p.title) === m).sort((a, b) => a.title.localeCompare(b.title))]).filter(([, l]) => l.length);
             return folders.map(([m, l]) => `<details class="cw-folder" data-month="${esc(m)}"><summary>📁 ${esc(m)} <small>${l.length} puzzle${l.length === 1 ? '' : 's'}</small></summary>${l.map(row).join('')}</details>`).join('')
-              + d.cross.filter(p => !Archive.of(p.title)).map(row).join('');
+              + d.cross.filter(p => !Archive.of(p.title)).sort((a, b) => a.title.localeCompare(b.title)).map(row).join('');
           })()}</div>` : '<div class="hint">No puzzles yet — make one below.</div>'}
           <div class="cw-new">
             <button class="btn green" id="cwNew">＋ Make a new crossword</button>

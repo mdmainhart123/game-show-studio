@@ -147,7 +147,7 @@ function boardParty(box, ms = 3500) {
 
 App.screens.wheelSetup = (el) => {
   const d = App.data, L = GameFiles.pick('wheel');
-  const cats = [...new Set(L.map(p => p.category))].sort();
+  const cats = [...new Set(L.map(p => p.category))].sort((a, b) => a.localeCompare(b));
   el.innerHTML = `
     <div class="setup">
       <h1>🎡 Spin &amp; Solve</h1>

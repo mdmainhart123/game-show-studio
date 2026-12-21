@@ -1,7 +1,7 @@
 // 🧐 Myth or Fact? — a statement appears, the team calls MYTH or FACT, then the big reveal with
 // a "here's why". Upbeat, fun statements (activities-data.js). Printable card set + paddles built in.
 const MF_POINTS = 100;
-const mfCats = () => [...new Set(window.GS_ACTIVITIES.myths.map(m => m.cat))];
+const mfCats = () => [...new Set(window.GS_ACTIVITIES.myths.map(m => m.cat))].sort((a, b) => a.localeCompare(b));
 
 App.screens.mythSetup = (el) => {
   const d = App.data, s = d.settings, M = window.GS_ACTIVITIES.myths;

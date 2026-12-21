@@ -24,7 +24,7 @@ App.screens.prompts = (el) => {
     }
   }
   buildCats();
-  const cats = () => CATS[kind];
+  const cats = () => [...CATS[kind]].sort((a, b) => a.name.localeCompare(b.name));
   if (cat !== 'any' && !cats().some(c => c.id === cat)) cat = 'any';
   const catOf = p => cats().find(c => c.prompts.includes(p)) || cats()[0];
   function pool() { return cat === 'any' ? cats().filter(c => !c.solo).flatMap(c => c.prompts) : (cats().find(c => c.id === cat) || cats()[0]).prompts; }
