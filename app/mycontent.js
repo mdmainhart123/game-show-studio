@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-21-factfix1",
+ "id": "muse-2026-12-21-grounding1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -11885,7 +11885,7 @@ window.GS_MY_CONTENT = {
      "category": "5-4-3-2-1",
      "value": 200,
      "clue": "Name 4 things you can do this",
-     "answer": "Touch",
+     "answer": "Hear",
     },
     {
      "id": "8pmbayr641dt",
@@ -11893,7 +11893,7 @@ window.GS_MY_CONTENT = {
      "category": "5-4-3-2-1",
      "value": 300,
      "clue": "Name 3 things you can do this",
-     "answer": "Hear",
+     "answer": "Touch",
     },
     {
      "id": "b55vrtfg6sn9",
