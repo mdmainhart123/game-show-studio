@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-22-holidayparty1",
+ "id": "muse-2026-12-22-holidayparty2",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -20990,6 +20990,38 @@ window.GS_MY_CONTENT = {
       "Holiday Party",
      ],
     },
+    {
+     "id": "n21ds3ah2hzm",
+     "category": "Place",
+     "phrase": "THE ISLAND OF MISFIT TOYS",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "qsjpoiv1ambj",
+     "category": "Event",
+     "phrase": "HEAT WAVE IN DECEMBER",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "3n80iwm3e8zw",
+     "category": "Event",
+     "phrase": "SNOW DAY IN SOUTHTOWN",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "azvsqr4fktch",
+     "category": "Thing",
+     "phrase": "CHARLIE IN THE BOX",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
 ],
    "words": [
     {
@@ -37691,6 +37723,90 @@ window.GS_MY_CONTENT = {
       "party",
       "music",
       "move",
+     ],
+    },
+    {
+     "id": "ulu10ty01cs0",
+     "word": "Charlie in the Box popping out",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "box",
+      "pop",
+      "jack",
+      "toy",
+     ],
+    },
+    {
+     "id": "di2heyxlwdgg",
+     "word": "Rudolph lighting the way with his nose",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "rudolph",
+      "nose",
+      "light",
+      "reindeer",
+     ],
+    },
+    {
+     "id": "h4i71tl700o8",
+     "word": "Snow Miser freezing a pond",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "miser",
+      "freeze",
+      "pond",
+      "snow",
+     ],
+    },
+    {
+     "id": "zxoj0t1mxv5t",
+     "word": "the Bumble putting the star on the tree",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "bumble",
+      "star",
+      "tree",
+      "monster",
+     ],
+    },
+    {
+     "id": "oge50mwob8d5",
+     "word": "the Grinch's heart growing three sizes",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "grinch",
+      "heart",
+      "grow",
+      "three",
+     ],
+    },
+    {
+     "id": "tvdz40mtjfh2",
+     "word": "Heat Miser melting an ice sculpture",
+     "level": "hard",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "miser",
+      "melt",
+      "ice",
+      "fire",
      ],
     },
 ],
@@ -57616,6 +57732,210 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 24,
+    },
+    {
+     "id": "svhn0ydkit3v",
+     "question": "At the end of How the Grinch Stole Christmas, the Grinch's heart grows by how much?",
+     "answer": "Three sizes",
+     "wrong": [
+      "One size",
+      "Two sizes",
+      "Ten sizes",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 25,
+    },
+    {
+     "id": "88l3l2ygpuff",
+     "question": "In Rudolph the Red-Nosed Reindeer, a friendly snowman tells the whole story. What is his name?",
+     "answer": "Sam the Snowman",
+     "wrong": [
+      "The Abominable Snowman",
+      "Professor Winter",
+      "Old Man Winter",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 26,
+    },
+    {
+     "id": "ll5zeg96qb83",
+     "question": "Hermey the elf doesn't want to make toys in Santa's workshop. What job does he dream of doing instead?",
+     "answer": "A dentist",
+     "wrong": [
+      "A reindeer trainer",
+      "A toy designer",
+      "A weather reporter",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 27,
+    },
+    {
+     "id": "anjughpjt0nq",
+     "question": "What is the name of the Grinch's faithful dog, who gets one antler tied to his head?",
+     "answer": "Max",
+     "wrong": [
+      "Spot",
+      "Rover",
+      "Buddy",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 28,
+    },
+    {
+     "id": "nnosova2j20k",
+     "question": "Which of these toys would fit right in on the Island of Misfit Toys?",
+     "answer": "A polka-dot elephant",
+     "wrong": [
+      "A polka-dot giraffe",
+      "A striped tiger",
+      "A checkered zebra",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 29,
+    },
+    {
+     "id": "kfigvv0lgvug",
+     "question": "Who is the winged lion who watches over the Island of Misfit Toys and searches for toys nobody wants?",
+     "answer": "King Moonracer",
+     "wrong": [
+      "King Winter",
+      "The Snow King",
+      "Prince Moonbeam",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 30,
+    },
+    {
+     "id": "oc48eghzlzsv",
+     "question": "In The Year Without a Santa Claus, the feuding Miser brothers answer to one person: their mother. Who is she?",
+     "answer": "Mother Nature",
+     "wrong": [
+      "Mrs. Claus",
+      "Mother Goose",
+      "Queen Winter",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 31,
+    },
+    {
+     "id": "wixbe1ni48lo",
+     "question": "Who narrated the original 1966 Grinch cartoon — and voiced the Grinch himself?",
+     "answer": "Boris Karloff",
+     "wrong": [
+      "Burl Ives",
+      "Vincent Price",
+      "Jimmy Stewart",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 32,
+    },
+    {
+     "id": "rshv8kahl73r",
+     "question": "Yukon Cornelius throws his pickaxe, takes a taste, and keeps searching. What does he say he's prospecting for?",
+     "answer": "Silver and gold",
+     "wrong": [
+      "Peppermint",
+      "Coal",
+      "Diamonds",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 33,
+    },
+    {
+     "id": "z2wzqccpga2d",
+     "question": "At the end of Rudolph's special, the reformed Bumble gets a job only someone his height can do. What is it?",
+     "answer": "Putting the star on top of Santa's tall tree",
+     "wrong": [
+      "Pulling Santa's sleigh",
+      "Guarding the toy workshop",
+      "Feeding the reindeer",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 34,
+    },
+    {
+     "id": "9qurmitbb27w",
+     "question": "In The Year Without a Santa Claus, Mrs. Claus needs the Miser brothers to allow what unusual weather in warm, sunny Southtown?",
+     "answer": "Snow on Christmas Day",
+     "wrong": [
+      "Rain on Christmas Eve",
+      "A blizzard in July",
+      "Fog for Santa's flight",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 5,
+     "ord": 35,
+    },
+    {
+     "id": "epqhaipj754f",
+     "question": "The scene of Santa stopping to pick up the Misfit Toys wasn't in Rudolph's first TV broadcast in 1964. Why was it added a year later?",
+     "answer": "Young viewers wrote letters asking Santa to rescue them",
+     "wrong": [
+      "The scene was lost and had to be remade",
+      "A TV sponsor asked for a longer show",
+      "It was made for movie theaters first",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 5,
+     "ord": 36,
     },
 ],
   },

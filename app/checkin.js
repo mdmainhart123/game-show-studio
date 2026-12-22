@@ -41,7 +41,7 @@ const CHECKIN = [
   { k: 'fun', e: '🎵', label: 'Just for Fun', c: '#d36bd6', q: [
     'What song matches your mood today?', 'What is the best thing you ate this week?',
     'What made you laugh recently?', 'If today had a theme song, what would it be?',
-    'If you could invite one dream guest to a holiday party — anyone at all — who would it be?', 'At a party, what is your role: snack scout, game starter, music maker or storyteller?' ] },
+    'If you could invite one dream guest to a holiday party — anyone at all — who would it be?', 'At a party, what is your role: snack scout, game starter, music maker or storyteller?', 'Which Misfit Toy are you most like — and what makes you one of a kind?', 'Are you Team Heat Miser or Team Snow Miser — toasty warm or snow-day cozy?' ] },
   { k: 'care', e: '🛁', label: 'Self-Care', c: '#6fc4e8', q: [
     'What is one way you took care of yourself this week?', 'What does a perfect relaxing evening look like for you?',
     'What helps you unwind after a long day?', 'What is one kind thing you can do for yourself today?',

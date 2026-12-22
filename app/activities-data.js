@@ -1066,6 +1066,12 @@ window.GS_ACTIVITIES = {
     { cat: 'Holiday Party', s: 'The first snowman was built in the 1800s.', fact: false, why: 'People have built snowmen for centuries — one appears in an illustrated book from 1380, long before the 1800s.' },
     { cat: 'Holiday Party', s: 'Fruitcake never goes bad, no matter how long you keep it.', fact: false, why: 'Fruitcake keeps for months (and ages well in the fridge), but it can still dry out, go stale, or grow mold like any other food.' },
     { cat: 'Holiday Party', s: 'Mistletoe helps the tree it grows on by sharing food with it.', fact: false, why: 'Mistletoe is a parasite: it taps into its host tree and takes water and nutrients for itself.' },
+    { cat: 'Holiday Party', s: 'When Rudolph first aired in 1964, its ending never showed Santa picking up the Misfit Toys.', fact: true, why: 'Young viewers noticed the toys were left behind and wrote letters asking about them — so a rescue scene was added for the 1965 broadcast, and it has been in the special ever since.' },
+    { cat: 'Holiday Party', s: 'The deep voice that sings the Grinch\'s theme song was left out of the original TV credits.', fact: true, why: 'Singer Thurl Ravenscroft\'s name was forgotten, so many people assumed Boris Karloff sang it. Dr. Seuss apologized and wrote to newspaper columnists across the country to set the record straight.' },
+    { cat: 'Holiday Party', s: 'One actor voiced both Santa Claus and King Moonracer in the Rudolph special.', fact: true, why: 'Stan Francis did both voices — listen closely and you can hear it. The King got a little extra echo so the two would sound different.' },
+    { cat: 'Holiday Party', s: 'Dolly, the rag doll on the Island of Misfit Toys, is a misfit because something is wrong with how she was made.', fact: false, why: 'Nothing is wrong with her stitching! Producer Arthur Rankin explained that Dolly was sad and lonely after being cast off by the girl she belonged to — she was waiting for someone to love her. Santa\'s rescue gave her that happy ending.' },
+    { cat: 'Holiday Party', s: 'Heat Miser and Snow Miser are strangers who meet for the first time in their special.', fact: false, why: 'They are family — feuding brothers who have argued over the weather for ages. Snow Miser runs the cold North, Heat Miser runs the warm South, and when neither will budge, Mrs. Claus goes to their mother, Mother Nature.' },
+    { cat: 'Holiday Party', s: 'Rudolph\'s story began with the 1964 TV special.', fact: false, why: 'Rudolph is older than the special: he started in 1939 as a storybook written by Robert L. May for the Montgomery Ward department store. The famous song came along ten years later, and the TV special after that.' },
   ],
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
@@ -1407,6 +1413,9 @@ window.GS_ACTIVITIES = {
     { cat: 'Holiday Party', t: ['Hot cocoa is made with cocoa powder, while drinking chocolate is made from melted chocolate.', 'Marshmallows float on cocoa because they are whipped full of air.'], lie: 'Marshmallows sink straight to the bottom of a mug of cocoa.', why: 'All that whipped-in air makes marshmallows float — that\'s why they bob on top.' },
     { cat: 'Holiday Party', t: ['In Spain, many people eat twelve grapes at midnight on New Year\'s Eve.', 'Each grape is eaten with one chime of the clock, for luck in the year ahead.'], lie: 'The twelve grapes are eaten one per day over the first twelve days of January.', why: 'All twelve grapes are eaten at midnight, one with each chime.' },
     { cat: 'Holiday Party', t: ['Olympia, the world\'s tallest snowwoman, stood about 122 feet tall.', 'She was built by a whole community in Bethel, Maine, in 2008.'], lie: 'Olympia was built in one afternoon by a single builder.', why: 'She took about a month, hundreds of volunteers, and some 13 million pounds of snow — a true team effort.' },
+    { cat: 'Holiday Party', t: ['Rudolph\'s special first aired on TV in 1964.', 'Sam the Snowman was voiced by folk singer Burl Ives.'], lie: 'Hermey the elf dreams of becoming a toymaker.', why: 'Hermey already works in the toy workshop — his real dream is to be a dentist.' },
+    { cat: 'Holiday Party', t: ['The Grinch\'s heart grows three sizes at the end of the story.', 'The Grinch\'s dog is named Max.'], lie: 'The Grinch takes the Whos\' gifts but politely leaves their holiday feast alone.', why: 'He takes the feast too — right down to the last can of Who-hash! That is why the returned feast, with the Grinch carving the roast beast, means so much.' },
+    { cat: 'Holiday Party', t: ['Mother Nature is the one person who can get the Miser brothers to compromise.', 'Snow Miser is in charge of cold weather, and Heat Miser is in charge of warm weather.'], lie: 'Heat Miser happily lets it snow in Southtown whenever he is asked.', why: 'Southtown is in Heat Miser\'s territory, and he guards it fiercely — it takes a visit to Mother Nature herself to get the brothers to agree.' },
   ],
   wyr: [
     { cat: 'Acts of Kindness', a: 'Give someone a compliment', b: 'Receive a compliment' },
@@ -1637,5 +1646,9 @@ window.GS_ACTIVITIES = {
     { cat: 'Holiday Party', a: 'Be the official taste-tester at a holiday bakery', b: 'Be the official toy-tester at a toy workshop' },
     { cat: 'Holiday Party', a: 'Slide downhill on a sled', b: 'Slide downhill on a giant cookie tray' },
     { cat: 'Holiday Party', a: 'Go to a party where everyone wears pajamas', b: 'Go to a party where everyone dresses their fanciest' },
+    { cat: 'Holiday Party', a: 'Be on Team Heat Miser and melt the snowdrifts away', b: 'Be on Team Snow Miser and keep the flakes falling' },
+    { cat: 'Holiday Party', a: 'Visit the Island of Misfit Toys with King Moonracer', b: 'Work a shift in Santa\'s workshop with Hermey' },
+    { cat: 'Holiday Party', a: 'Ride Yukon Cornelius\'s dog sled over the ice', b: 'Fly through the fog with Rudolph lighting the way' },
+    { cat: 'Holiday Party', a: 'Have Sam the Snowman narrate your holiday story', b: 'Have the Grinch carve your holiday roast beast' },
   ],
 };
