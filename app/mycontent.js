@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-22-kindness-rev1",
+ "id": "muse-2026-12-22-holidayparty1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -4026,7 +4026,85 @@ window.GS_MY_CONTENT = {
       },
      ],
     },
-   ],
+       {
+     "id": "7i9zfm6d9luu",
+     "title": "Holiday Party",
+     "entries": [
+      {
+       "word": "party",
+       "clue": "A celebration with guests, snacks and games",
+      },
+      {
+       "word": "cocoa",
+       "clue": "Warm chocolate drink served by the mug",
+      },
+      {
+       "word": "guest",
+       "clue": "Someone invited to the party",
+      },
+      {
+       "word": "host",
+       "clue": "The person who throws the party",
+      },
+      {
+       "word": "music",
+       "clue": "It fills the room and gets feet moving",
+      },
+      {
+       "word": "dance",
+       "clue": "What the brave do when a favorite tune plays",
+      },
+      {
+       "word": "feast",
+       "clue": "A big, generous meal shared with a crowd",
+      },
+      {
+       "word": "games",
+       "clue": "Charades and trivia are two of these",
+      },
+      {
+       "word": "laugh",
+       "clue": "The best sound at any party",
+      },
+      {
+       "word": "cheer",
+       "clue": "A happy shout of “well done!”",
+      },
+      {
+       "word": "snow day",
+       "clue": "A surprise day off, courtesy of the weather",
+      },
+      {
+       "word": "sweater",
+       "clue": "An ugly one might win a contest",
+      },
+      {
+       "word": "lights",
+       "clue": "They twinkle on the tree and the rooftop",
+      },
+      {
+       "word": "ribbon",
+       "clue": "It ties into a bow on top of a gift",
+      },
+      {
+       "word": "surprise",
+       "clue": "The look on a face when the box pops open",
+      },
+      {
+       "word": "glow",
+       "clue": "The warm shine of the tree lights at night",
+      },
+      {
+       "word": "cookie",
+       "clue": "A decorated one might be shaped like a tiny tree",
+      },
+      {
+       "word": "secret santa",
+       "clue": "The gift swap where you draw a name in secret",
+      },
+     ],
+    },
+],
    "board": [
     {
      "id": "bnik6vvxg0pw",
@@ -14269,7 +14347,207 @@ window.GS_MY_CONTENT = {
      "clue": "In backgammon, a hit checker must wait and re-enter from this raised strip down the middle of the board",
      "answer": "The bar",
     },
-   ],
+       {
+     "id": "0vr5bkdiwmr0",
+     "board": "Holiday Party",
+     "category": "Santa's Workshop",
+     "value": 100,
+     "clue": "The jolly boss of the workshop who checks the gift list",
+     "answer": "Santa Claus",
+    },
+    {
+     "id": "semfj9harx1r",
+     "board": "Holiday Party",
+     "category": "Santa's Workshop",
+     "value": 200,
+     "clue": "Santa's toy-building helpers",
+     "answer": "Elves",
+    },
+    {
+     "id": "lrfci81nsy0s",
+     "board": "Holiday Party",
+     "category": "Santa's Workshop",
+     "value": 300,
+     "clue": "The workshop sits at this spot at the very top of the world",
+     "answer": "The North Pole",
+    },
+    {
+     "id": "ufj7bqo8ch8c",
+     "board": "Holiday Party",
+     "category": "Santa's Workshop",
+     "value": 400,
+     "clue": "On the big night, finished toys travel in this reindeer-pulled ride",
+     "answer": "A sleigh",
+    },
+    {
+     "id": "mmbpv4qiw5pr",
+     "board": "Holiday Party",
+     "category": "Santa's Workshop",
+     "value": 500,
+     "clue": "This roster of well-behaved children guides the workshop's deliveries",
+     "answer": "The nice list",
+    },
+    {
+     "id": "7hiks9ebu917",
+     "board": "Holiday Party",
+     "category": "On the Menu",
+     "value": 100,
+     "clue": "This warm chocolate drink often comes crowned with marshmallows",
+     "answer": "Hot cocoa",
+    },
+    {
+     "id": "w4py77g0yuf1",
+     "board": "Holiday Party",
+     "category": "On the Menu",
+     "value": 200,
+     "clue": "A house you can eat, built from spiced cookie walls and candy",
+     "answer": "A gingerbread house",
+    },
+    {
+     "id": "4utc2crrmoce",
+     "board": "Holiday Party",
+     "category": "On the Menu",
+     "value": 300,
+     "clue": "These red-and-white striped sweets hook neatly over the rim of a mug",
+     "answer": "Candy canes",
+    },
+    {
+     "id": "aknq4gb8bnbv",
+     "board": "Holiday Party",
+     "category": "On the Menu",
+     "value": 400,
+     "clue": "This Italian cookie is baked twice, making it extra crunchy for dunking",
+     "answer": "Biscotti",
+    },
+    {
+     "id": "l8lr316mdwhj",
+     "board": "Holiday Party",
+     "category": "On the Menu",
+     "value": 500,
+     "clue": "In Denmark, a whole almond hides in this creamy rice pudding — and the finder wins a prize",
+     "answer": "Risalamande",
+    },
+    {
+     "id": "xertm1468hj4",
+     "board": "Holiday Party",
+     "category": "Deck the Halls",
+     "value": 100,
+     "clue": "These are hung by the fireplace in hopes they'll be filled",
+     "answer": "Stockings",
+    },
+    {
+     "id": "hzrekdygl4z1",
+     "board": "Holiday Party",
+     "category": "Deck the Halls",
+     "value": 200,
+     "clue": "This shiny strand drapes the tree in sparkles",
+     "answer": "Tinsel",
+    },
+    {
+     "id": "ro3yr1g7uajd",
+     "board": "Holiday Party",
+     "category": "Deck the Halls",
+     "value": 300,
+     "clue": "Strung along rooftops, these drips of light never melt",
+     "answer": "Icicle lights",
+    },
+    {
+     "id": "8om4xteq4o35",
+     "board": "Holiday Party",
+     "category": "Deck the Halls",
+     "value": 400,
+     "clue": "This plant's pale berries are a classic excuse for a holiday kiss",
+     "answer": "Mistletoe",
+    },
+    {
+     "id": "9gexlfr3j04f",
+     "board": "Holiday Party",
+     "category": "Deck the Halls",
+     "value": 500,
+     "clue": "Legend says this glass gherkin hidden on the tree brings luck to whoever finds it",
+     "answer": "A Christmas pickle",
+    },
+    {
+     "id": "jtjfpk6s4ux3",
+     "board": "Holiday Party",
+     "category": "Winter Weather",
+     "value": 100,
+     "clue": "Frozen rain that pings and bounces off the windows",
+     "answer": "Sleet",
+    },
+    {
+     "id": "hdf82l6jxu2d",
+     "board": "Holiday Party",
+     "category": "Winter Weather",
+     "value": 200,
+     "clue": "A snowstorm with strong winds and very low visibility",
+     "answer": "A blizzard",
+    },
+    {
+     "id": "stx1jwyfljtl",
+     "board": "Holiday Party",
+     "category": "Winter Weather",
+     "value": 300,
+     "clue": "This measure tells how cold it really feels when the wind blows",
+     "answer": "Wind chill",
+    },
+    {
+     "id": "ha72f9lhkr4n",
+     "board": "Holiday Party",
+     "category": "Winter Weather",
+     "value": 400,
+     "clue": "This warm wind can melt snow fast on the plains east of the Rockies — it shares its name with a salmon",
+     "answer": "A chinook",
+    },
+    {
+     "id": "yaarw5l8aay1",
+     "board": "Holiday Party",
+     "category": "Winter Weather",
+     "value": 500,
+     "clue": "This storm's name tells you it slams the East Coast with wind out of the northeast",
+     "answer": "A nor'easter",
+    },
+    {
+     "id": "86t0st15zr18",
+     "board": "Holiday Party",
+     "category": "That's a Wrap",
+     "value": 100,
+     "clue": "You tie this on top to finish a gift in style",
+     "answer": "A bow",
+    },
+    {
+     "id": "vf237nm2qpmb",
+     "board": "Holiday Party",
+     "category": "That's a Wrap",
+     "value": 200,
+     "clue": "This clear, sticky helper seals the wrapping paper's edge",
+     "answer": "Tape",
+    },
+    {
+     "id": "bqdeplly4ubi",
+     "board": "Holiday Party",
+     "category": "That's a Wrap",
+     "value": 300,
+     "clue": "This crinkly filler makes a gift bag look full and festive",
+     "answer": "Tissue paper",
+    },
+    {
+     "id": "sf8c6jfgjjny",
+     "board": "Holiday Party",
+     "category": "That's a Wrap",
+     "value": 400,
+     "clue": "This Japanese art wraps gifts in cloth — no tape, no paper",
+     "answer": "Furoshiki",
+    },
+    {
+     "id": "ux8uj1ggok4b",
+     "board": "Holiday Party",
+     "category": "That's a Wrap",
+     "value": 500,
+     "clue": "Before modern tape, this melted material sealed letters and parcels with a stamped mark",
+     "answer": "Sealing wax",
+    },
+],
    "wheel": [
     {
      "id": "ov898g8dg1ac",
@@ -20616,7 +20894,103 @@ window.GS_MY_CONTENT = {
       "Game Night",
      ],
     },
-   ],
+       {
+     "id": "qew73auzou4p",
+     "category": "Event",
+     "phrase": "SECRET SANTA SWAP",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "3r0kwy2xpkzg",
+     "category": "Place",
+     "phrase": "HOT COCOA BAR",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "2dm3hrq2ppem",
+     "category": "Event",
+     "phrase": "SNOW DAY",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "4yamnb6zw4bo",
+     "category": "Thing",
+     "phrase": "TANGLED LIGHTS",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "6m1vkxmsb48i",
+     "category": "Event",
+     "phrase": "HOLIDAY PARTY",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "1mee4j10wznb",
+     "category": "Event",
+     "phrase": "PASS THE PRESENT",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "t71i1js8gvz9",
+     "category": "Event",
+     "phrase": "COOKIE DECORATING",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "inpvhcsnf73i",
+     "category": "Thing",
+     "phrase": "GINGERBREAD COOKIES",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "t6jhwe9230dk",
+     "category": "Event",
+     "phrase": "PHOTO BOOTH FUN",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "x8i4yvczjm2e",
+     "category": "Event",
+     "phrase": "KARAOKE NIGHT",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "njar098bbl11",
+     "category": "Event",
+     "phrase": "SNOWBALL FIGHT",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "sm5uyw1u103e",
+     "category": "Event",
+     "phrase": "DANCE PARTY",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+],
    "words": [
     {
      "id": "oc98kxbyfzcg",
@@ -25682,7 +26056,103 @@ window.GS_MY_CONTENT = {
       "Game Night",
      ],
     },
-   ],
+       {
+     "id": "il39v1f6z0hb",
+     "word": "FLAKE",
+     "hint": "One tiny snow crystal",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "2b0yzlv03pd0",
+     "word": "ICING",
+     "hint": "Sweet cookie topping",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "mgetntlsmcpy",
+     "word": "TREAT",
+     "hint": "A party sweet",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "vkmn1oa7i4av",
+     "word": "MIRTH",
+     "hint": "Laughter and good cheer",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "axq2ep4tmqk2",
+     "word": "MITTS",
+     "hint": "They keep hands warm",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "6s7uu6mnghzs",
+     "word": "SLEDS",
+     "hint": "They glide down snowy hills",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "h9si4anill5t",
+     "word": "GUSTY",
+     "hint": "Windy, blustery weather",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "hylryef58gb9",
+     "word": "POLAR",
+     "hint": "Far-north and freezing",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "7n25a33ahv8u",
+     "word": "MISTY",
+     "hint": "Foggy and frosty",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "fgftnmrqu5dg",
+     "word": "CEDAR",
+     "hint": "An evergreen wood",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "cgc71msdrlnu",
+     "word": "STOCK",
+     "hint": "Hung up for Santa to fill",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+    {
+     "id": "q2mt5xxh9tqu",
+     "word": "CANES",
+     "hint": "Striped peppermint sticks",
+     "sets": [
+      "Holiday Party",
+     ],
+    },
+],
    "draw": [
     {
      "id": "cbwi79pgfzco",
@@ -37013,7 +37483,217 @@ window.GS_MY_CONTENT = {
       "Game Night",
      ],
     },
-   ],
+       {
+     "id": "5s9c270by25s",
+     "word": "tying a bow on a gift",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "bow",
+      "ribbon",
+      "gift",
+      "tie",
+     ],
+    },
+    {
+     "id": "rn1y5poedel2",
+     "word": "shaking a snow globe",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "snow",
+      "globe",
+      "shake",
+      "glass",
+     ],
+    },
+    {
+     "id": "jgobvknr4jaj",
+     "word": "having a snowball fight",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "snowball",
+      "throw",
+      "fight",
+      "snow",
+     ],
+    },
+    {
+     "id": "ut02cr3pnt8r",
+     "word": "knitting a scarf",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "knit",
+      "yarn",
+      "scarf",
+      "needles",
+     ],
+    },
+    {
+     "id": "3wos8r6o553i",
+     "word": "warming hands by the fire",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "fire",
+      "hands",
+      "warm",
+      "cold",
+     ],
+    },
+    {
+     "id": "c5kxd2geszd5",
+     "word": "building an igloo",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "igloo",
+      "snow",
+      "blocks",
+      "ice",
+     ],
+    },
+    {
+     "id": "ht3kr0273jmb",
+     "word": "clinking cocoa mugs",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "cocoa",
+      "mug",
+      "cheers",
+      "drink",
+     ],
+    },
+    {
+     "id": "25vrsy3715tj",
+     "word": "blowing on hot cocoa",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "blow",
+      "cocoa",
+      "hot",
+      "steam",
+     ],
+    },
+    {
+     "id": "unrfgb9fw4n0",
+     "word": "putting on a Santa hat",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "Santa",
+      "hat",
+      "head",
+      "wear",
+     ],
+    },
+    {
+     "id": "1hc1sthyz58i",
+     "word": "ringing sleigh bells",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "bell",
+      "ring",
+      "sleigh",
+      "shake",
+     ],
+    },
+    {
+     "id": "8f9xsps5548a",
+     "word": "sprinkling reindeer food",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "reindeer",
+      "food",
+      "sprinkle",
+      "oats",
+     ],
+    },
+    {
+     "id": "yknv2ej5b11u",
+     "word": "writing a thank-you note",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "write",
+      "thank",
+      "note",
+      "letter",
+     ],
+    },
+    {
+     "id": "wjsmimm1n6jw",
+     "word": "delivering cookies to a neighbor",
+     "level": "hard",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "cookies",
+      "deliver",
+      "neighbor",
+      "door",
+     ],
+    },
+    {
+     "id": "fcrt6fyomuax",
+     "word": "pulling a sled up a hill",
+     "level": "medium",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "sled",
+      "pull",
+      "hill",
+      "rope",
+     ],
+    },
+    {
+     "id": "9rym4rnea6q9",
+     "word": "dancing at a holiday party",
+     "level": "easy",
+     "sets": [
+      "Holiday Party",
+     ],
+     "banned": [
+      "dance",
+      "party",
+      "music",
+      "move",
+     ],
+    },
+],
    "trivia": [
     {
      "id": "czcs8pci7fxp",
@@ -56529,7 +57209,415 @@ window.GS_MY_CONTENT = {
      "lvl": 5,
      "ord": 24,
     },
-   ],
+       {
+     "id": "7bd4u8nt3h3k",
+     "question": "At a Secret Santa swap, how do you find out who you're giving a gift to?",
+     "answer": "You draw a name in secret",
+     "wrong": [
+      "You pick your favorite person",
+      "The host assigns the loudest guest",
+      "You buy for the person next to you",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 1,
+    },
+    {
+     "id": "s9i2xrxy81sy",
+     "question": "What warm drink is the star of a hot cocoa bar?",
+     "answer": "Hot cocoa",
+     "wrong": [
+      "Lemonade",
+      "Iced tea",
+      "Tomato soup",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 2,
+    },
+    {
+     "id": "ph0r9ba4xuqj",
+     "question": "In the party game charades, what are players not allowed to do while acting out a clue?",
+     "answer": "Speak",
+     "wrong": [
+      "Move",
+      "Smile",
+      "Point",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 3,
+    },
+    {
+     "id": "73ff298i0b6n",
+     "question": "What season is it in the Northern Hemisphere on December 25?",
+     "answer": "Winter",
+     "wrong": [
+      "Summer",
+      "Spring",
+      "Autumn",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 4,
+    },
+    {
+     "id": "vyomvjvzy324",
+     "question": "How many points does a typical snowflake have?",
+     "answer": "Six",
+     "wrong": [
+      "Five",
+      "Eight",
+      "Ten",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 1,
+     "ord": 5,
+    },
+    {
+     "id": "bjkd48l1d8v5",
+     "question": "In parts of India, where pine trees are rare, some families decorate these tropical trees for Christmas instead. Which trees?",
+     "answer": "Mango or banana trees",
+     "wrong": [
+      "Palm or coconut trees",
+      "Oak or maple trees",
+      "Bamboo or teak trees",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 6,
+    },
+    {
+     "id": "rg8rc81as72f",
+     "question": "In Norway, an old Christmas Eve custom is to hide these household tools so folklore's mischief-makers can't borrow them. What gets hidden?",
+     "answer": "The brooms",
+     "wrong": [
+      "The ladders",
+      "The mirrors",
+      "The clocks",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 7,
+    },
+    {
+     "id": "w0x32rfoghdi",
+     "question": "In a white elephant gift exchange, what may a player do on their turn instead of opening a new gift?",
+     "answer": "Steal a gift that's already been opened",
+     "wrong": [
+      "Trade two gifts for one",
+      "Skip everyone else's turn",
+      "Open two gifts at once",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 8,
+    },
+    {
+     "id": "dy7x5l12esg8",
+     "question": "What do we call trees like pines, spruces and firs that stay green all year round?",
+     "answer": "Evergreens",
+     "wrong": [
+      "Perennials",
+      "Hardwoods",
+      "Annuals",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 9,
+    },
+    {
+     "id": "1tvcrxy71g28",
+     "question": "What is a large group of reindeer called?",
+     "answer": "A herd",
+     "wrong": [
+      "A pack",
+      "A flock",
+      "A swarm",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 2,
+     "ord": 10,
+    },
+    {
+     "id": "w46832bfyo5i",
+     "question": "In Greece, this decorated vessel — not a tree — is a traditional centerpiece of Christmas, honoring the country's sailors. What is it?",
+     "answer": "A boat",
+     "wrong": [
+      "A lighthouse",
+      "A fountain",
+      "A windmill",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 11,
+    },
+    {
+     "id": "cvy2ikblb2dq",
+     "question": "On December 7, streets across Colombia glow with candles and lanterns for a celebration that opens the Christmas season. What is it called in English?",
+     "answer": "The Day of the Little Candles",
+     "wrong": [
+      "The Night of the Stars",
+      "The Festival of Lights",
+      "The Evening of Lanterns",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 12,
+    },
+    {
+     "id": "9a7jfsvmn3b6",
+     "question": "In North America, wild reindeer are known by what other name?",
+     "answer": "Caribou",
+     "wrong": [
+      "Moose",
+      "Elk",
+      "Bison",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 13,
+    },
+    {
+     "id": "hhirzo0d3jy7",
+     "question": "Why can you see your breath on a cold winter day?",
+     "answer": "Water vapor in your breath condenses into tiny droplets",
+     "wrong": [
+      "Your breath freezes solid in midair",
+      "Cold air turns breath into smoke",
+      "Your lungs make extra air in winter",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 14,
+    },
+    {
+     "id": "vhq0vkjn389p",
+     "question": "About how many real Christmas trees are sold in the United States each year?",
+     "answer": "About 25 to 30 million",
+     "wrong": [
+      "About 2 to 3 million",
+      "About 100 million",
+      "About 500 million",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 3,
+     "ord": 15,
+    },
+    {
+     "id": "gzxmkzj9e8pf",
+     "question": "In Ethiopia, Christmas — called Ganna — is celebrated on which date?",
+     "answer": "January 7",
+     "wrong": [
+      "December 25",
+      "January 1",
+      "December 31",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 16,
+    },
+    {
+     "id": "6e3dgdfq3c4t",
+     "question": "What is the North Pole actually made of at the surface?",
+     "answer": "Sea ice floating on the Arctic Ocean",
+     "wrong": [
+      "A giant glacier on solid land",
+      "A frozen freshwater lake",
+      "A snow-covered island",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 17,
+    },
+    {
+     "id": "40580w9d83ib",
+     "question": "What makes ice slippery enough to skate on?",
+     "answer": "A thin liquid-like layer of water on its surface",
+     "wrong": [
+      "Ice is naturally oily",
+      "Skates polish it smooth as glass",
+      "A layer of frost dust",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 18,
+    },
+    {
+     "id": "6d5s7dpfu4vg",
+     "question": "Male reindeer shed their antlers in late fall, while females keep theirs through winter. So a reindeer team working in late December would most likely be made up of what?",
+     "answer": "Females",
+     "wrong": [
+      "Males",
+      "A mix of both",
+      "Yearlings",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 19,
+    },
+    {
+     "id": "pye7nxwk6069",
+     "question": "According to the National Confectioners Association, about how many candy canes are made in the United States each year?",
+     "answer": "About 1.76 billion",
+     "wrong": [
+      "About 176 million",
+      "About 17 million",
+      "About 20 billion",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 4,
+     "ord": 20,
+    },
+    {
+     "id": "rez3jj1g72bm",
+     "question": "The mirror-like layer behind a reindeer's eyes changes with the seasons to help it see in dim light. It reflects gold in summer — what color does it reflect in winter?",
+     "answer": "Blue",
+     "wrong": [
+      "Green",
+      "Silver",
+      "Red",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 5,
+     "ord": 21,
+    },
+    {
+     "id": "4pi2lbq9cym1",
+     "question": "What is the coldest temperature ever recorded on Earth, measured in Antarctica in 1983?",
+     "answer": "About −128.6°F (−89.2°C)",
+     "wrong": [
+      "About −60°F (−51°C)",
+      "About −90°F (−68°C)",
+      "About −150°F (−101°C)",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 5,
+     "ord": 22,
+    },
+    {
+     "id": "kmsybiu8cw3j",
+     "question": "The largest snowflake ever reported fell in Montana in 1887. About how wide was it said to be?",
+     "answer": "About 15 inches",
+     "wrong": [
+      "About 3 inches",
+      "About 8 inches",
+      "About 24 inches",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 5,
+     "ord": 23,
+    },
+    {
+     "id": "a74hhtj7btay",
+     "question": "In Spain, people welcome the New Year by eating one of these with each of the twelve chimes at midnight. What are they eating?",
+     "answer": "Grapes",
+     "wrong": [
+      "Olives",
+      "Almonds",
+      "Cherries",
+     ],
+     "category": "Holiday Party",
+     "time": 20,
+     "sets": [
+      "Holiday Party",
+     ],
+     "lvl": 5,
+     "ord": 24,
+    },
+],
   },
  },
  "renameSets": {

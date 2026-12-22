@@ -22,6 +22,9 @@ const ER_ROOMS = [
   { set: 'Christmas', name: 'The Holiday Workshop', ic: '🎁', code: 'GIFT', snow: true,
     story: 'The elves locked the workshop for the night with the last gifts still inside. Crack the codes and deliver some cheer!',
     win: 'The gifts are out the door. Nice teamwork!' },
+  { set: 'Holiday Party', name: 'The Night Before Lock-In', ic: '🍪', code: 'CAKE', snow: true,
+    story: 'It\'s the night before the big holiday party, and the workshop\'s treat vault just clicked shut — with every cookie, cocoa packet and party treat locked inside! The locks are set to today\'s topic. Crack them all, find the code, and save the party!',
+    win: 'The vault is open and the treats are saved. This party is officially ON — nice teamwork!' },
 ];
 // Myth or Fact uses slightly different topic names than the question sets.
 const ER_MYTH_CAT = {

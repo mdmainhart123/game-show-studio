@@ -205,6 +205,13 @@ window.GS_ACTIVITIES = {
       'Write a letter to someone you find hard to be around at gatherings. You won’t send it; write what you wish you could calmly say, and the limit you plan to keep.',
       'Write a letter to yourself about a holiday moment you’re actually looking forward to. Describe it in detail, so you can picture it on a hard day.',
     ] },
+    { id: 'pkg-mhp', icon: '✉️', name: 'A holiday thank-you letter', greet: 'Dear ______,', prompts: [
+      'Write a thank-you letter to the host of a party or meal you enjoyed. Name the moment that made you feel most welcome.',
+      'Write a thank-you letter to someone who gave you a gift that really landed — tell them how you have used it, or what it meant to you.',
+      'Write a thank-you letter to the cook or baker behind a holiday treat you still remember. Describe the first bite.',
+      'Write a thank-you letter to someone in this group who made this season brighter. Name one specific thing they did.',
+      'Write a thank-you letter to a neighbor who made your street or building feel festive — the lights, the wave, the shared treat.',
+    ] },
   ],
   // ---------------------------------------------------------------- 📓 journal
   journal: [
@@ -581,6 +588,13 @@ window.GS_ACTIVITIES = {
       'Describe your ideal calm holiday moment — where you are, who is there, how it feels. Follow-up ask: What is one small piece of that picture you can actually plan for?',
       'List your early signs that stress is building during an event. Follow-up ask: When you notice the first sign, what is your go-to first move?',
       'Write about someone who makes hard events easier for you. Follow-up ask: How could you let them know — or ask them to be your support person this season?',
+    ] },
+    { id: 'pkg-mhp', icon: '🎉', name: 'Holiday Party', prompts: [
+      'Think of the best party or gathering you have ever been to. What made it feel so good? Follow-up ask: What is one piece of that feeling you could help create at a gathering this season?',
+      'Write about a gift you gave that you were truly proud of. What made it just right for that person? Follow-up ask: Who could you surprise with a small, thoughtful gift this month?',
+      'Describe your perfect holiday party — the people, the food, the music, the mood. Follow-up ask: What is one small piece of that picture you can actually plan for real?',
+      'Write about a holiday tradition you love, big or small. Where did it come from? Follow-up ask: Who would you like to share that tradition with this year?',
+      'Think of someone who makes every gathering better just by being there. What do they do? Follow-up ask: What is one thing they do that you could borrow at the next party?',
     ] },
   ],
   // ---------------------------------------------------------------- 🧐 myth or fact
@@ -1040,6 +1054,18 @@ window.GS_ACTIVITIES = {
     { cat: 'Game Night', s: 'Dominoes traveled straight from China to Europe without changing.', fact: false, why: 'Domino-like tiles are first mentioned in Song-dynasty China, but the modern European game appeared in the 1700s, and historians have not confirmed a direct link between the two.' },
     { cat: 'Game Night', s: 'The first jigsaw puzzles were geography lessons: maps pasted on wood and cut into pieces.', fact: true, why: 'London mapmaker John Spilsbury made them in the 1760s so children could learn the countries of the world.' },
     { cat: 'Game Night', s: 'The Royal Game of Ur is the oldest board game whose written rules have survived.', fact: true, why: 'Its boards date to about 2600–2400 BC, and a clay tablet written in 177 BC preserves the rules, which curator Irving Finkel deciphered in the 1980s.' },
+    // Holiday Party
+    { cat: 'Holiday Party', s: 'A fresh-cut Christmas tree can drink about a quart of water a day.', fact: true, why: 'Especially in the first days, a tree drinks a lot — up to about a quart a day for a typical trunk. Keep the stand filled with plain water.' },
+    { cat: 'Holiday Party', s: 'It has snowed in the Sahara Desert.', fact: true, why: 'The Algerian town of Ain Sefra has seen snow several times since 1979 — rare, but real, dustings on the sand dunes.' },
+    { cat: 'Holiday Party', s: 'Some wild caribou herds once numbered in the hundreds of thousands.', fact: true, why: 'Canada\'s George River herd was estimated at around 800,000 animals in the 1980s — one of the largest land-animal herds ever counted.' },
+    { cat: 'Holiday Party', s: 'The first decorated Christmas trees in Germany were trimmed with apples.', fact: true, why: 'In the 1600s, German trees were decorated with apples, nuts and paper flowers. Some say the apples later inspired round glass ornaments.' },
+    { cat: 'Holiday Party', s: 'In parts of Europe, only licensed guild bakers were allowed to make gingerbread.', fact: true, why: 'In cities like Nuremberg, gingerbread bakers had their own guild — for a time, nobody else could bake and sell it.' },
+    { cat: 'Holiday Party', s: 'Reindeer are just a small kind of elk.', fact: false, why: 'Reindeer are their own species — the same species as caribou. Elk are a different, much larger kind of deer.' },
+    { cat: 'Holiday Party', s: 'Any day with heavy snow counts as a blizzard.', fact: false, why: 'A blizzard is about wind, not just snow: winds of 35 mph or more, and visibility under a quarter mile, for at least three hours.' },
+    { cat: 'Holiday Party', s: 'Adding sugar or soda to the tree stand keeps a Christmas tree fresher.', fact: false, why: 'Tests by tree experts show plain water works best. Sweet additives don\'t help — and a tree that runs dry stops drinking altogether.' },
+    { cat: 'Holiday Party', s: 'The first snowman was built in the 1800s.', fact: false, why: 'People have built snowmen for centuries — one appears in an illustrated book from 1380, long before the 1800s.' },
+    { cat: 'Holiday Party', s: 'Fruitcake never goes bad, no matter how long you keep it.', fact: false, why: 'Fruitcake keeps for months (and ages well in the fridge), but it can still dry out, go stale, or grow mold like any other food.' },
+    { cat: 'Holiday Party', s: 'Mistletoe helps the tree it grows on by sharing food with it.', fact: false, why: 'Mistletoe is a parasite: it taps into its host tree and takes water and nutrients for itself.' },
   ],
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
@@ -1224,6 +1250,11 @@ window.GS_ACTIVITIES = {
     'the patient person who teaches me a new game, because learning the rules together is its own kind of welcome',
     'a good-natured rival who keeps every game close, because a rematch worth wanting makes winning and losing both fun',
     'quiet evenings with a simple game and people I trust, because play gives the day a soft place to land',
+    'the first bite of a warm cookie at the party, because…',
+    'someone who saved me a seat at the table, because…',
+    'a room full of people laughing at the same time, because…',
+    'the smell of pine and fresh baking when I walked in, because…',
+    'a game at the party that had everyone cheering, because…',
   ],
   // Would You Rather? — { cat, a, b }
   // Two Truths and a Lie — harder rounds: { cat, t: [truth, truth], lie, why }
@@ -1370,6 +1401,12 @@ window.GS_ACTIVITIES = {
     { cat: 'Year in Review', t: ['Comparing your year to someone else\'s highlights doesn\'t tell the whole story.', 'A letter to your past self can be honest and kind at the same time.'], lie: 'If a moment wasn\'t photographed, it doesn\'t count.', why: 'Plenty of meaningful moments never get photographed — memory and journals keep them, too.' },
     { cat: 'Year in Review', t: ['Looking back at what worked can help set next year\'s goals.', 'Expressive writing can help people process their experiences.'], lie: 'Lessons from a hard year disappear when the calendar changes.', why: 'Reflection carries lessons forward — that\'s the point of a review.' },
     { cat: 'Year in Review', t: ['A milestone is a marker of real progress.', 'Gratitude lists can include people, moments, and small comforts.'], lie: 'Only trophy-worthy achievements count as wins.', why: 'Any step forward counts — small wins are real wins.' },
+    { cat: 'Holiday Party', t: ['In Norway, some families hide their brooms on Christmas Eve.', 'Old folklore says witches and mischievous spirits are out that night, looking for a broom to borrow.'], lie: 'Norwegian families hide their brooms so Santa won\'t trip over them.', why: 'The custom comes from old folklore about witches and spirits — Santa was never part of it.' },
+    { cat: 'Holiday Party', t: ['It has snowed in the Sahara Desert.', 'The Sahara is the largest hot desert in the world.'], lie: 'The Sahara is covered in snow all winter long.', why: 'Snow there is a rare event — a few famous dustings in Algeria, not a whole season.' },
+    { cat: 'Holiday Party', t: ['In Colombia, the Day of the Little Candles fills streets and windows with candles and lanterns on December 7.', 'It is a beloved neighborhood celebration that opens the Christmas season.'], lie: 'The candles are lit to guide Santa\'s sleigh from house to house.', why: 'Families light them to celebrate together and welcome the season — not as a landing strip for a sleigh.' },
+    { cat: 'Holiday Party', t: ['Hot cocoa is made with cocoa powder, while drinking chocolate is made from melted chocolate.', 'Marshmallows float on cocoa because they are whipped full of air.'], lie: 'Marshmallows sink straight to the bottom of a mug of cocoa.', why: 'All that whipped-in air makes marshmallows float — that\'s why they bob on top.' },
+    { cat: 'Holiday Party', t: ['In Spain, many people eat twelve grapes at midnight on New Year\'s Eve.', 'Each grape is eaten with one chime of the clock, for luck in the year ahead.'], lie: 'The twelve grapes are eaten one per day over the first twelve days of January.', why: 'All twelve grapes are eaten at midnight, one with each chime.' },
+    { cat: 'Holiday Party', t: ['Olympia, the world\'s tallest snowwoman, stood about 122 feet tall.', 'She was built by a whole community in Bethel, Maine, in 2008.'], lie: 'Olympia was built in one afternoon by a single builder.', why: 'She took about a month, hundreds of volunteers, and some 13 million pounds of snow — a true team effort.' },
   ],
   wyr: [
     { cat: 'Acts of Kindness', a: 'Give someone a compliment', b: 'Receive a compliment' },
@@ -1592,5 +1629,13 @@ window.GS_ACTIVITIES = {
     { cat: 'Year in Review', a: 'Know the biggest lesson next year will teach you', b: 'Let next year\'s lessons surprise you' },
     { cat: 'Year in Review', a: 'Celebrate New Year\'s Eve looking back with friends', b: 'Celebrate New Year\'s Eve looking ahead with friends' },
     { cat: 'Year in Review', a: 'Carry one lesson from this year everywhere', b: 'Carry one happy memory from this year everywhere' },
+    { cat: 'Holiday Party', a: 'Host the party of the year', b: 'Be a guest with no jobs at all' },
+    { cat: 'Holiday Party', a: 'Have a hot cocoa bar in your kitchen', b: 'Have a cookie-decorating station in your kitchen' },
+    { cat: 'Holiday Party', a: 'Win the ugly sweater contest', b: 'Win the gingerbread-house contest' },
+    { cat: 'Holiday Party', a: 'Wake up to a surprise snowfall', b: 'Wake up to a surprise sunny December day' },
+    { cat: 'Holiday Party', a: 'Trade gifts with a penguin', b: 'Trade gifts with a polar bear' },
+    { cat: 'Holiday Party', a: 'Be the official taste-tester at a holiday bakery', b: 'Be the official toy-tester at a toy workshop' },
+    { cat: 'Holiday Party', a: 'Slide downhill on a sled', b: 'Slide downhill on a giant cookie tray' },
+    { cat: 'Holiday Party', a: 'Go to a party where everyone wears pajamas', b: 'Go to a party where everyone dresses their fanciest' },
   ],
 };
