@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-22-loneliness-holiday1",
+ "id": "muse-2026-12-22-kindness-rev1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -48160,6 +48160,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 1,
      "ord": 1,
+     "rev": 1,
     },
     {
      "id": "guwwx50j2w18",
@@ -48177,6 +48178,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 1,
      "ord": 2,
+     "rev": 1,
     },
     {
      "id": "g2e6m1tb1ot2",
@@ -48194,6 +48196,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 1,
      "ord": 3,
+     "rev": 1,
     },
     {
      "id": "4lyi53sp4hgc",
@@ -48211,6 +48214,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 1,
      "ord": 4,
+     "rev": 1,
     },
     {
      "id": "a8o8a3n5a3x9",
@@ -48228,6 +48232,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 1,
      "ord": 5,
+     "rev": 1,
     },
     {
      "id": "8cz48r0khdlo",
@@ -48245,6 +48250,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 2,
      "ord": 6,
+     "rev": 1,
     },
     {
      "id": "qt9tsnhyvgne",
@@ -48262,6 +48268,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 2,
      "ord": 7,
+     "rev": 1,
     },
     {
      "id": "hn4m9z0cry0l",
@@ -48279,6 +48286,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 2,
      "ord": 8,
+     "rev": 1,
     },
     {
      "id": "g02j3g4wybq2",
@@ -48296,6 +48304,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 2,
      "ord": 9,
+     "rev": 1,
     },
     {
      "id": "xljg7xq9sgxs",
@@ -48313,6 +48322,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 3,
      "ord": 10,
+     "rev": 1,
     },
     {
      "id": "5rpusstua8e0",
@@ -48330,6 +48340,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 3,
      "ord": 11,
+     "rev": 1,
     },
     {
      "id": "cjd7m2vs370b",
@@ -48347,6 +48358,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 3,
      "ord": 12,
+     "rev": 1,
     },
     {
      "id": "nms8sasndecg",
@@ -48364,6 +48376,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 3,
      "ord": 13,
+     "rev": 1,
     },
     {
      "id": "f85robl9c2ie",
@@ -48381,6 +48394,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 4,
      "ord": 14,
+     "rev": 1,
     },
     {
      "id": "j8ih4dcmjamc",
@@ -48398,6 +48412,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 4,
      "ord": 15,
+     "rev": 1,
     },
     {
      "id": "hgnda0vuo6ab",
@@ -48415,6 +48430,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 4,
      "ord": 16,
+     "rev": 1,
     },
     {
      "id": "cde1plpeqqri",
@@ -48432,6 +48448,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 4,
      "ord": 17,
+     "rev": 1,
     },
     {
      "id": "bdx6dp66rwja",
@@ -48449,6 +48466,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 18,
+     "rev": 1,
     },
     {
      "id": "9ged50mqkzr6",
@@ -48466,6 +48484,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 19,
+     "rev": 1,
     },
     {
      "id": "bnk0ymt42uz1",
@@ -48483,6 +48502,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 20,
+     "rev": 1,
     },
     {
      "id": "o08ceuu6to8y",
@@ -48500,6 +48520,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 21,
+     "rev": 1,
     },
     {
      "id": "sbsj8tld0y3a",
@@ -48517,6 +48538,7 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 22,
+     "rev": 1,
     },
     {
      "id": "kuddc86dc08c",
