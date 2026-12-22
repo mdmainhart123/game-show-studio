@@ -184,6 +184,13 @@ window.GS_ACTIVITIES = {
       'Write a letter to the person who taught you your favorite game. Tell them where that game has traveled with you since, and who you have taught it to in turn.',
       'Write a letter to a future game-night friend — someone you have not met yet. Describe the kind of table you would like to gather around: the games, the snacks, and the welcome waiting for them.',
     ] },
+    { id: 'pkg-mak', icon: '✉️', name: 'A thank-you letter', greet: 'Dear ______,', prompts: [
+      'Write a thank-you letter to someone whose kindness you still remember — a specific thing they did, and what it meant to you. Send it if you can.',
+      'Write a letter to a stranger who was kind to you once — the door held, the seat given up, the kind word. You will never send it; say what you wish you had said.',
+      'Write a letter of thanks to someone in this group. Name one thing they did that made a day easier or brighter for you.',
+      'Write a letter to a helper from your past — a teacher, a neighbor, a coworker — thanking them for something they may not even remember doing.',
+      'Write a thank-you letter to yourself, for a kindness you did for someone else. Give yourself credit for noticing, and for acting on it.',
+    ] },
   ],
   // ---------------------------------------------------------------- 📓 journal
   journal: [
@@ -540,6 +547,13 @@ window.GS_ACTIVITIES = {
       'Picture a game you would love to teach someone now, start to finish. Follow-up ask: who would you teach it to first, and which part of the game do you think they would enjoy most?',
       'Some childhood games have gone missing — a board with lost pieces, a card game nobody quite remembers the rules to. Follow-up ask: if you could bring one lost game back for a single evening, which would it be, and who would sit at the table?',
     ] },
+    { id: 'pkg-mak', icon: '💛', name: 'Acts of Kindness', prompts: [
+      'Think of a small act of kindness someone did for you that you still remember. What made it stick with you? Follow-up ask: What is one simple way you could pass a kindness like that along this week?',
+      'Write about a time you were kind to someone and it lifted your own mood too. What happened? Follow-up ask: What is one kind act you could plan — on purpose — for tomorrow?',
+      'Describe a kindness you find hard to accept from others. What makes it hard? Follow-up ask: What could you say next time, instead of brushing it off?',
+      'List three free acts of kindness you could do in the next 24 hours. Follow-up ask: Which one will you do first, and when?',
+      'Write about someone whose everyday kindness you admire. What do they do? Follow-up ask: What is one of their habits you could borrow this month?',
+    ] },
   ],
   // ---------------------------------------------------------------- 🧐 myth or fact
   myths: [
@@ -769,7 +783,8 @@ window.GS_ACTIVITIES = {
     { cat: 'Acts of Kindness', s: 'Seeing someone be kind makes you more likely to be kind.', fact: true, why: 'Kindness is contagious! One act often sparks a ripple of others.' },
     { cat: 'Acts of Kindness', s: 'Letting someone help you is also a kindness.', fact: true, why: 'Accepting help gives others the joy of giving.' },
     { cat: 'Acts of Kindness', s: 'A sincere compliment counts as an act of kindness.', fact: true, why: 'It takes seconds and can brighten someone\'s whole day.' },
-    { cat: 'Acts of Kindness', s: 'Being kind can boost your own mood.', fact: true, why: 'Helping others releases feel-good chemicals in the giver\'s brain, too.' },
+    { cat: 'Acts of Kindness', s: 'You can be kind to someone even if you don\'t know them well.', fact: true, why: 'A held door, a smile or a kind word to a stranger all count — kindness doesn\'t need a close relationship.' },
+    { cat: 'Acts of Kindness', s: 'Kindness has to be paid back right away, or it doesn\'t count.', fact: false, why: 'Kindness is freely given, with no strings attached. A sincere thank-you is enough — there is no bill to pay.' },
     // Hope and the Future
     { cat: 'Hope and the Future', s: 'Hope is just wishful thinking.', fact: false, why: 'Hope is active — it\'s linked to setting goals, solving problems and bouncing back.' },
     { cat: 'Hope and the Future', s: 'If you\'ve lost hope before, it\'s gone for good.', fact: false, why: 'Hope rises and falls, and people rebuild it all the time.' },
@@ -977,6 +992,11 @@ window.GS_ACTIVITIES = {
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
   gratitude: [
+    'a kind thing someone did for me this week, because…',
+    'a compliment I still remember, because…',
+    'the person who taught me what kindness looks like, because…',
+    'a small kindness that changed my day, because…',
+    'a kind act I got to do for someone else, because…',
     'someone who made me smile this week, because…',
     'a person who believed in me, because…',
     'a friend I can always count on, because…',
@@ -1146,6 +1166,12 @@ window.GS_ACTIVITIES = {
   // Would You Rather? — { cat, a, b }
   // Two Truths and a Lie — harder rounds: { cat, t: [truth, truth], lie, why }
   twoTruths: [
+    { cat: 'Acts of Kindness', t: ['Holding a door for someone is a classic everyday kindness.', 'A sincere thank-you note can be kept and reread for years.'], lie: 'Kindness only counts when it costs money.', why: 'Plenty of kind acts are completely free — a smile, a compliment, or listening fully.' },
+    { cat: 'Acts of Kindness', t: ['Seeing an act of kindness can inspire people to do one too.', 'Volunteering your time is a way to be kind to your community.'], lie: 'You must be in a perfect mood before you can be kind.', why: 'Small kind acts are possible on ordinary days — and they often lift the giver\'s mood.' },
+    { cat: 'Acts of Kindness', t: ['Letting someone go ahead of you in line is an act of kindness.', 'Checking in on a friend is a kind act that takes just a minute.'], lie: 'Kindness and personal boundaries cannot exist together.', why: 'You can be warm and generous and still say no when you need to — both can be true at once.' },
+    { cat: 'Acts of Kindness', t: ['Compliments land best when they are sincere and specific.', 'Accepting help graciously lets the helper feel good too.'], lie: 'Only big, grand gestures make a real difference.', why: 'Small acts, done often, add up — for the receiver and the giver.' },
+    { cat: 'Acts of Kindness', t: ['A kind word to a stranger can brighten their whole day.', 'Noticing kind acts can help you spot more of them.'], lie: 'Kindness is a fixed trait — people are either born kind or not.', why: 'Kindness works like a skill: the more you practice it, the more natural it feels.' },
+    { cat: 'Acts of Kindness', t: ['Sharing a meal with someone can be an act of kindness.', 'Kindness toward yourself helps you have more to give others.'], lie: 'If nobody sees your kind act, it doesn\'t count.', why: 'Quiet, unseen kindness still helps the person who received it — and it still counts.' },
     { cat: 'Amazing Human Body', t: ['Babies have more bones than adults do.', 'Your stomach grows a brand-new lining every few days.'], lie: 'Your heart beats about 10,000 times a day.', why: 'It\'s closer to 100,000 times a day!' },
     { cat: 'Amazing Human Body', t: ['Your small intestine is longer than your large intestine.', 'Fingernails grow faster than toenails.'], lie: 'The tongue is the strongest muscle in the body.', why: 'A popular myth — the tongue is strong for its job, but muscles like the jaw and thigh are far stronger.' },
     { cat: 'Amazing Human Body', t: ['Your brain uses about 20% of your body\'s energy.', 'You can\'t tickle yourself because your brain predicts the touch.'], lie: 'Your brain can feel pain directly.', why: 'The brain itself has no pain receptors — that\'s why some brain surgery is done while patients are awake.' },
@@ -1272,6 +1298,14 @@ window.GS_ACTIVITIES = {
     { cat: 'Year in Review', t: ['A milestone is a marker of real progress.', 'Gratitude lists can include people, moments, and small comforts.'], lie: 'Only trophy-worthy achievements count as wins.', why: 'Any step forward counts — small wins are real wins.' },
   ],
   wyr: [
+    { cat: 'Acts of Kindness', a: 'Give someone a compliment', b: 'Receive a compliment' },
+    { cat: 'Acts of Kindness', a: 'Hold the door for a long line of people', b: 'Have the door held for you all day' },
+    { cat: 'Acts of Kindness', a: 'Surprise a friend with their favorite snack', b: 'Be surprised with your favorite snack' },
+    { cat: 'Acts of Kindness', a: 'Write a thank-you note', b: 'Get a thank-you note' },
+    { cat: 'Acts of Kindness', a: 'Help a neighbor with yard work', b: 'Help a friend carry something heavy' },
+    { cat: 'Acts of Kindness', a: 'Spend an hour volunteering in a community garden', b: 'Spend an hour reading with a young reader at the library' },
+    { cat: 'Acts of Kindness', a: 'Make a care package for a friend', b: 'Receive a care package' },
+    { cat: 'Acts of Kindness', a: 'Be known as the kindest person on your street', b: 'Be known as the best listener on your street' },
     { cat: 'Weird & Wacky', a: 'Sneeze every time someone says your name', b: 'Hiccup every time you hear music' },
     { cat: 'Weird & Wacky', a: 'Have fingers the length of hot dogs', b: 'Have toes the size of bananas' },
     { cat: 'Weird & Wacky', a: 'Sweat glitter but smell like a gym locker', b: 'Smell like roses but leave a snail trail everywhere you walk' },
