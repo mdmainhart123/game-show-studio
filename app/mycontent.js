@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-22-kindness1",
+ "id": "muse-2026-12-22-loneliness-holiday1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -3044,7 +3044,20 @@ window.GS_MY_CONTENT = {
        "word": "neighbor",
        "clue": "Someone who lives nearby",
       },
+      {
+       "word": "invite",
+       "clue": "Ask someone to join you",
+      },
+      {
+       "word": "listen",
+       "clue": "Give someone your full attention",
+      },
+      {
+       "word": "buddy",
+       "clue": "A partner for a walk or an activity",
+      },
      ],
+     "rev": 1,
     },
     {
      "id": "0ytmktihcf1o",
@@ -3176,7 +3189,20 @@ window.GS_MY_CONTENT = {
        "word": "gentle",
        "clue": "How to treat yourself afterward",
       },
+      {
+       "word": "pause",
+       "clue": "Take one before you respond",
+      },
+      {
+       "word": "quiet",
+       "clue": "Find a ___ space to reset",
+      },
+      {
+       "word": "early",
+       "clue": "Get there ___ so you can settle in",
+      },
      ],
+     "rev": 1,
     },
     {
      "id": "btgp5c9cshpw",
@@ -49200,6 +49226,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 1,
+     "ord": 1,
+     "rev": 1,
     },
     {
      "id": "nbc0y3b2wssq",
@@ -49215,6 +49244,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 1,
+     "ord": 2,
+     "rev": 1,
     },
     {
      "id": "dzuorhl1t4aa",
@@ -49230,6 +49262,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 1,
+     "ord": 3,
+     "rev": 1,
     },
     {
      "id": "0058b9i4km2u",
@@ -49245,7 +49280,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
-     "rev": 2,
+     "lvl": 1,
+     "ord": 4,
+     "rev": 3,
     },
     {
      "id": "6tq64tqaeu30",
@@ -49261,6 +49298,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 1,
+     "ord": 5,
+     "rev": 1,
     },
     {
      "id": "6yagx5dt8m19",
@@ -49276,6 +49316,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 2,
+     "ord": 6,
+     "rev": 1,
     },
     {
      "id": "nltpzunnnzh5",
@@ -49291,6 +49334,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 2,
+     "ord": 7,
+     "rev": 1,
     },
     {
      "id": "scmyswq546gm",
@@ -49306,6 +49352,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 2,
+     "ord": 8,
+     "rev": 1,
     },
     {
      "id": "1v0f2pshoi0r",
@@ -49321,6 +49370,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 2,
+     "ord": 9,
+     "rev": 1,
     },
     {
      "id": "rb4lr89u7y6q",
@@ -49336,6 +49388,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 3,
+     "ord": 10,
+     "rev": 1,
     },
     {
      "id": "vb8gclmcbdfo",
@@ -49351,6 +49406,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 3,
+     "ord": 11,
+     "rev": 1,
     },
     {
      "id": "ivvqttw3glqx",
@@ -49366,6 +49424,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 3,
+     "ord": 12,
+     "rev": 1,
     },
     {
      "id": "1azbofomis2w",
@@ -49381,6 +49442,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 3,
+     "ord": 13,
+     "rev": 1,
     },
     {
      "id": "6oqfmfawdl74",
@@ -49396,6 +49460,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 4,
+     "ord": 14,
+     "rev": 1,
     },
     {
      "id": "x56vl7gvujx4",
@@ -49411,6 +49478,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 4,
+     "ord": 15,
+     "rev": 1,
     },
     {
      "id": "z80jalf7qwns",
@@ -49426,6 +49496,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 4,
+     "ord": 16,
+     "rev": 1,
     },
     {
      "id": "iq7yjn5x5k1e",
@@ -49441,6 +49514,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 4,
+     "ord": 17,
+     "rev": 1,
     },
     {
      "id": "m3e4pi2segyd",
@@ -49456,6 +49532,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 5,
+     "ord": 18,
+     "rev": 1,
     },
     {
      "id": "vnonhw1517d4",
@@ -49471,6 +49550,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 5,
+     "ord": 19,
+     "rev": 1,
     },
     {
      "id": "ypvjedpkm220",
@@ -49486,6 +49568,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 5,
+     "ord": 20,
+     "rev": 1,
     },
     {
      "id": "nngjvd1x9cnw",
@@ -49501,6 +49586,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 5,
+     "ord": 21,
+     "rev": 1,
     },
     {
      "id": "a32rv506po2j",
@@ -49516,6 +49604,43 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Loneliness",
      ],
+     "lvl": 5,
+     "ord": 22,
+     "rev": 1,
+    },
+    {
+     "id": "eyc3gld6m4d8",
+     "question": "What does having a 'connection habit' mean?",
+     "answer": "A small, regular action that keeps you in touch with people",
+     "wrong": [
+      "Only texting people on holidays",
+      "A rule about never spending time alone",
+      "Waiting for others to reach out first",
+     ],
+     "category": "Loneliness",
+     "time": 20,
+     "sets": [
+      "Loneliness",
+     ],
+     "lvl": 3,
+     "ord": 23,
+    },
+    {
+     "id": "7vu7dl6w4hkc",
+     "question": "True or false: Volunteering is one way to meet people and feel more connected.",
+     "answer": "True — helping alongside others builds connection naturally",
+     "wrong": [
+      "False — volunteering is always done alone",
+      "True — but only if you are in charge",
+      "False — it only helps the people you serve",
+     ],
+     "category": "Loneliness",
+     "time": 20,
+     "sets": [
+      "Loneliness",
+     ],
+     "lvl": 2,
+     "ord": 24,
     },
     {
      "id": "ksfp9noew2gs",
@@ -49861,6 +49986,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 1,
+     "ord": 1,
+     "rev": 1,
     },
     {
      "id": "9v55tuq5j2w6",
@@ -49876,6 +50004,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 1,
+     "ord": 2,
+     "rev": 1,
     },
     {
      "id": "v883qija35io",
@@ -49891,6 +50022,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 1,
+     "ord": 3,
+     "rev": 1,
     },
     {
      "id": "76j9ufljo7p8",
@@ -49906,6 +50040,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 1,
+     "ord": 4,
+     "rev": 1,
     },
     {
      "id": "axodkwsymvp9",
@@ -49921,6 +50058,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 1,
+     "ord": 5,
+     "rev": 1,
     },
     {
      "id": "2zmlpiy511wr",
@@ -49936,6 +50076,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 2,
+     "ord": 6,
+     "rev": 1,
     },
     {
      "id": "zbimelrkgnqf",
@@ -49951,6 +50094,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 2,
+     "ord": 7,
+     "rev": 1,
     },
     {
      "id": "ykmwe95vpygs",
@@ -49966,6 +50112,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 2,
+     "ord": 8,
+     "rev": 1,
     },
     {
      "id": "1ekqdp3mtk2p",
@@ -49981,6 +50130,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 2,
+     "ord": 9,
+     "rev": 1,
     },
     {
      "id": "x9moe07qtqei",
@@ -49996,6 +50148,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 3,
+     "ord": 10,
+     "rev": 1,
     },
     {
      "id": "bh9sjlq4x1ux",
@@ -50011,6 +50166,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 3,
+     "ord": 11,
+     "rev": 1,
     },
     {
      "id": "kbhqduui1l92",
@@ -50026,6 +50184,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 3,
+     "ord": 12,
+     "rev": 1,
     },
     {
      "id": "x9q4yo0jmmn6",
@@ -50041,6 +50202,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 3,
+     "ord": 13,
+     "rev": 1,
     },
     {
      "id": "wutyhu8xbv2d",
@@ -50056,6 +50220,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 4,
+     "ord": 14,
+     "rev": 1,
     },
     {
      "id": "pyqel304ti0h",
@@ -50071,6 +50238,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 4,
+     "ord": 15,
+     "rev": 1,
     },
     {
      "id": "enlgs2gtu2k6",
@@ -50086,6 +50256,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 4,
+     "ord": 16,
+     "rev": 1,
     },
     {
      "id": "edhiulg6vhop",
@@ -50101,6 +50274,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 4,
+     "ord": 17,
+     "rev": 1,
     },
     {
      "id": "dz5e68de9cy8",
@@ -50116,6 +50292,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 5,
+     "ord": 18,
+     "rev": 1,
     },
     {
      "id": "8vr263vc10oh",
@@ -50131,6 +50310,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 5,
+     "ord": 19,
+     "rev": 1,
     },
     {
      "id": "pt2f71cqxfc6",
@@ -50146,6 +50328,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 5,
+     "ord": 20,
+     "rev": 1,
     },
     {
      "id": "z8tcjtsnewb6",
@@ -50161,6 +50346,9 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 5,
+     "ord": 21,
+     "rev": 1,
     },
     {
      "id": "ptkz967wbhms",
@@ -50176,6 +50364,43 @@ window.GS_MY_CONTENT = {
      "sets": [
       "Stressful Holiday Moments",
      ],
+     "lvl": 5,
+     "ord": 22,
+     "rev": 1,
+    },
+    {
+     "id": "vvojgtz8dkat",
+     "question": "What does 'bookending' a hard event mean?",
+     "answer": "Planning something supportive before and after it — like a call with a friend on the way, and rest afterward",
+     "wrong": [
+      "Arriving first and leaving last",
+      "Only attending events with a group",
+      "Reading two books during the event",
+     ],
+     "category": "Stressful Holiday Moments",
+     "time": 20,
+     "sets": [
+      "Stressful Holiday Moments",
+     ],
+     "lvl": 3,
+     "ord": 23,
+    },
+    {
+     "id": "zd36w245vdsd",
+     "question": "True or false: A short walk can be part of your plan during a stressful event.",
+     "answer": "True — fresh air and movement can help you reset",
+     "wrong": [
+      "False — you have to stay in your seat the whole time",
+      "True — but only if you run",
+      "False — stepping out is always rude",
+     ],
+     "category": "Stressful Holiday Moments",
+     "time": 20,
+     "sets": [
+      "Stressful Holiday Moments",
+     ],
+     "lvl": 2,
+     "ord": 24,
     },
     {
      "id": "d0tfj0zthtx8",
