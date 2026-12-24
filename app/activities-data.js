@@ -1072,6 +1072,18 @@ window.GS_ACTIVITIES = {
     { cat: 'Holiday Party', s: 'Dolly, the rag doll on the Island of Misfit Toys, is a misfit because something is wrong with how she was made.', fact: false, why: 'Nothing is wrong with her stitching! Producer Arthur Rankin explained that Dolly was sad and lonely after being cast off by the girl she belonged to — she was waiting for someone to love her. Santa\'s rescue gave her that happy ending.' },
     { cat: 'Holiday Party', s: 'Heat Miser and Snow Miser are strangers who meet for the first time in their special.', fact: false, why: 'They are family — feuding brothers who have argued over the weather for ages. Snow Miser runs the cold North, Heat Miser runs the warm South, and when neither will budge, Mrs. Claus goes to their mother, Mother Nature.' },
     { cat: 'Holiday Party', s: 'Rudolph\'s story began with the 1964 TV special.', fact: false, why: 'Rudolph is older than the special: he started in 1939 as a storybook written by Robert L. May for the Montgomery Ward department store. The famous song came along ten years later, and the TV special after that.' },
+    // Christmas Encore
+    { cat: 'Christmas Encore', s: 'In Iceland, many families give each other books on Christmas Eve, then spend the evening reading together.', fact: true, why: 'It is called Jólabókaflóð — the Christmas Book Flood. Most new books in Iceland are published in the weeks before Christmas, just for the giving.' },
+    { cat: 'Christmas Encore', s: 'In the wild in Mexico, a poinsettia can grow into a tall shrub more than ten feet high.', fact: true, why: 'Poinsettias are native to Mexico, where wild plants grow as shrubs and small trees up to about 13 feet tall. The little potted ones are bred and trained to stay small.' },
+    { cat: 'Christmas Encore', s: 'Snow is not really white — it is translucent, and only looks white.', fact: true, why: 'Snow is made of clear ice crystals. Light bounces around between them and scatters back as white — the same trick that makes a pile of crushed ice look white.' },
+    { cat: 'Christmas Encore', s: 'Christmas crackers were invented by a London candy maker in the 1840s.', fact: true, why: 'Tom Smith, a London confectioner, added the popping snap to his wrapped sweets around 1847. The paper crowns, jokes and tiny gifts came along soon after.' },
+    { cat: 'Christmas Encore', s: 'The giant Christmas tree in London\'s Trafalgar Square is a thank-you gift from Norway for Britain\'s help in World War II.', fact: true, why: 'Norway has sent the tree every year since 1947. It is shipped across the sea and raised in the square as a symbol of friendship and thanks.' },
+    { cat: 'Christmas Encore', s: 'December 25 has been the date of Christmas since the very first celebration.', fact: false, why: 'The earliest celebrations did not mark the date the way we do. December 25 became the standard date a few centuries later, in the 300s.' },
+    { cat: 'Christmas Encore', s: 'Candy canes have had their red stripes since the very first ones were made.', fact: false, why: 'For roughly 200 years, candy canes were plain white sticks. The red stripes did not show up until around the early 1900s.' },
+    { cat: 'Christmas Encore', s: 'Mistletoe berries make a sweet, tasty snack.', fact: false, why: 'Never eat them — mistletoe berries are poisonous to people and pets. Mistletoe is a plant to admire and stand under, not to snack on.' },
+    { cat: 'Christmas Encore', s: 'A real reindeer\'s nose can glow red, just like Rudolph\'s.', fact: false, why: 'Real reindeer noses are packed with tiny blood vessels that warm the freezing air they breathe in — clever, but they do not glow. Rudolph\'s glow is storybook magic.' },
+    { cat: 'Christmas Encore', s: 'You lose most of your body heat through your head, so a warm hat does almost all the work of keeping you warm.', fact: false, why: 'You lose heat from whatever part of you is uncovered, in proportion to its size — and the head is only about a tenth of the surface. A hat helps plenty, but it is not magic.' },
+    { cat: 'Christmas Encore', s: 'Eating sugary holiday treats is what makes kids extra wild at parties.', fact: false, why: 'Study after study finds that sugar does not make children hyperactive. The excitement of the party — friends, games and staying up late — does the job all by itself.' },
   ],
   // ---------------------------------------------------------------- 🫙 gratitude jar
   // Each slip finishes the sentence "I'm grateful for…" — say it out loud, then add a quick "because…".
@@ -1261,6 +1273,11 @@ window.GS_ACTIVITIES = {
     'a room full of people laughing at the same time, because…',
     'the smell of pine and fresh baking when I walked in, because…',
     'a game at the party that had everyone cheering, because…',
+    'the smell of pine when the tree comes through the door, because…',
+    'the first snowfall of the season, because…',
+    'someone who taught me a holiday tradition, because…',
+    'a warm kitchen on a cold December night, because…',
+    'the people who gather around my table, because…',
   ],
   // Would You Rather? — { cat, a, b }
   // Two Truths and a Lie — harder rounds: { cat, t: [truth, truth], lie, why }
@@ -1416,6 +1433,13 @@ window.GS_ACTIVITIES = {
     { cat: 'Holiday Party', t: ['Rudolph\'s special first aired on TV in 1964.', 'Sam the Snowman was voiced by folk singer Burl Ives.'], lie: 'Hermey the elf dreams of becoming a toymaker.', why: 'Hermey already works in the toy workshop — his real dream is to be a dentist.' },
     { cat: 'Holiday Party', t: ['The Grinch\'s heart grows three sizes at the end of the story.', 'The Grinch\'s dog is named Max.'], lie: 'The Grinch takes the Whos\' gifts but politely leaves their holiday feast alone.', why: 'He takes the feast too — right down to the last can of Who-hash! That is why the returned feast, with the Grinch carving the roast beast, means so much.' },
     { cat: 'Holiday Party', t: ['Mother Nature is the one person who can get the Miser brothers to compromise.', 'Snow Miser is in charge of cold weather, and Heat Miser is in charge of warm weather.'], lie: 'Heat Miser happily lets it snow in Southtown whenever he is asked.', why: 'Southtown is in Heat Miser\'s territory, and he guards it fiercely — it takes a visit to Mother Nature herself to get the brothers to agree.' },
+    // Christmas Encore
+    { cat: 'Christmas Encore', t: ['A reindeer\'s hooves make a soft clicking sound as it walks, from a tendon snapping over a bone in its foot.', 'Reindeer can see ultraviolet light, which helps them pick out trails and other animals in the snow.'], lie: 'A reindeer\'s antlers are made of solid ivory, like an elephant\'s tusk.', why: 'Antlers are living bone, and reindeer shed them and grow a fresh set every year. The narwhal\'s tusk is a tooth — a different animal and a different body part.' },
+    { cat: 'Christmas Encore', t: ['Christmas tree farmers shear their trees as they grow, trimming them into that classic cone shape.', 'For every tree harvested, farmers plant one to three new seedlings the next spring.'], lie: 'Christmas tree farmers plant exactly one seedling for every tree they cut down.', why: 'Close, but not exact — the National Christmas Tree Association says farmers plant one to three seedlings for each tree harvested.' },
+    { cat: 'Christmas Encore', t: ['In Finland, Christmas Eve — not Christmas Day — is when the big meal and the gifts usually happen.', 'In Iceland, children leave a shoe in the window during the Yule Lads\' visits, and a rotten potato is the traditional tease for a child who has not behaved.'], lie: 'In Australia, Christmas dinner is always eaten indoors with the air conditioning on.', why: 'Plenty of Australian families take Christmas outside — beach picnics, backyard barbecues and a game of cricket are all part of a summer Christmas.' },
+    { cat: 'Christmas Encore', t: ['The first marshmallows were made from the root of a plant that grows in marshes.', 'Cinnamon is made from the bark of a tree, peeled and curled as it dries.'], lie: 'Chocolate grows on vines in cool northern forests.', why: 'Chocolate starts as cacao pods on trees that only grow in warm, tropical places near the equator.' },
+    { cat: 'Christmas Encore', t: ['Syracuse, New York, is the snowiest big city in America, averaging about 128 inches of snow a year.', 'It really can thunder during a snowstorm — forecasters call it thundersnow.'], lie: 'Rain turns into snow the moment it falls into cold air near the ground.', why: 'Snow is born as ice crystals up in the clouds. Rain that freezes as it falls is sleet, and rain that freezes when it lands is freezing rain — neither one is snow.' },
+    { cat: 'Christmas Encore', t: ['The northern lights are caused by tiny particles from the sun striking Earth\'s upper atmosphere.', 'On the winter solstice, the North Pole is tilted as far away from the sun as it gets all year.'], lie: 'The northern lights can only be seen in December.', why: 'Auroras dance all year round. Dark winter nights just give us the best seats — in summer they hide behind the bright sky.' },
   ],
   wyr: [
     { cat: 'Acts of Kindness', a: 'Give someone a compliment', b: 'Receive a compliment' },
@@ -1650,5 +1674,14 @@ window.GS_ACTIVITIES = {
     { cat: 'Holiday Party', a: 'Visit the Island of Misfit Toys with King Moonracer', b: 'Work a shift in Santa\'s workshop with Hermey' },
     { cat: 'Holiday Party', a: 'Ride Yukon Cornelius\'s dog sled over the ice', b: 'Fly through the fog with Rudolph lighting the way' },
     { cat: 'Holiday Party', a: 'Have Sam the Snowman narrate your holiday story', b: 'Have the Grinch carve your holiday roast beast' },
+    // Christmas Encore
+    { cat: 'Christmas Encore', a: 'Sip spiced apple cider by the fire', b: 'Sip hot cocoa with marshmallows' },
+    { cat: 'Christmas Encore', a: 'Decorate your tree all in gold', b: 'Decorate your tree in every color of the rainbow' },
+    { cat: 'Christmas Encore', a: 'Build an epic snow fort', b: 'Win a giant snowball fight' },
+    { cat: 'Christmas Encore', a: 'Have a fireplace that never goes out', b: 'Have a window where the snow never stops falling' },
+    { cat: 'Christmas Encore', a: 'Give a handmade gift that took all week', b: 'Find the perfect store-bought gift in five minutes' },
+    { cat: 'Christmas Encore', a: 'Glide across a frozen pond on ice skates', b: 'Zoom down a hill on a toboggan' },
+    { cat: 'Christmas Encore', a: 'Arrive at the party in a reindeer-pulled sleigh', b: 'Arrive at the party in a husky-pulled sled' },
+    { cat: 'Christmas Encore', a: 'Wake up to find your street turned into a skating rink', b: 'Wake up to find a giant snow slide at the park' },
   ],
 };

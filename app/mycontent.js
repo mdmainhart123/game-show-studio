@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-22-holidayparty2",
+ "id": "muse-2026-12-24-encore1",
  "archive": {
   "October": [
    "Halloween Easy",
@@ -4101,6 +4101,84 @@ window.GS_MY_CONTENT = {
       {
        "word": "secret santa",
        "clue": "The gift swap where you draw a name in secret",
+      },
+     ],
+    },
+    {
+     "id": "enftg8udljkj",
+     "title": "Christmas Encore",
+     "entries": [
+      {
+       "word": "cider",
+       "clue": "Warm spiced apple drink served by the mug",
+      },
+      {
+       "word": "nutcracker",
+       "clue": "Wooden soldier whose jaw cracks nuts",
+      },
+      {
+       "word": "fireplace",
+       "clue": "The hearth where the fire crackles",
+      },
+      {
+       "word": "popcorn",
+       "clue": "Kernels strung into a garland for the tree",
+      },
+      {
+       "word": "cranberry",
+       "clue": "Tart red berry behind the holiday sauce",
+      },
+      {
+       "word": "chestnut",
+       "clue": "Shiny brown nut in a spiky husk, roasted in winter",
+      },
+      {
+       "word": "toboggan",
+       "clue": "A long sled — and, in Canada, a knitted winter hat",
+      },
+      {
+       "word": "kindness",
+       "clue": "What the season is really all about",
+      },
+      {
+       "word": "lantern",
+       "clue": "A glowing light carried through the snow",
+      },
+      {
+       "word": "mittens",
+       "clue": "Warm hand covers with no separate fingers",
+      },
+      {
+       "word": "parade",
+       "clue": "Bands, floats and waves rolling down the street",
+      },
+      {
+       "word": "marzipan",
+       "clue": "Sweet almond paste shaped into tiny fruits",
+      },
+      {
+       "word": "carolers",
+       "clue": "Singers who bring the music door to door",
+      },
+      {
+       "word": "scissors",
+       "clue": "They snip the wrapping paper to size",
+      },
+      {
+       "word": "aurora",
+       "clue": "First name of the northern lights: ___ Borealis",
+      },
+      {
+       "word": "midwinter",
+       "clue": "The very heart of the cold season",
+      },
+      {
+       "word": "potluck",
+       "clue": "A party where every guest brings a dish",
+      },
+      {
+       "word": "hearth",
+       "clue": "The floor of the fireplace",
       },
      ],
     },
@@ -14547,6 +14625,206 @@ window.GS_MY_CONTENT = {
      "clue": "Before modern tape, this melted material sealed letters and parcels with a stamped mark",
      "answer": "Sealing wax",
     },
+    {
+     "id": "mzkpzqkpygct",
+     "board": "Christmas Encore",
+     "category": "Sweet Tooth",
+     "value": 100,
+     "clue": "This rolled sponge cake is decorated to look like a log, snow-dusted and slice-ready",
+     "answer": "A Yule log cake",
+    },
+    {
+     "id": "zf4x8yrw64vx",
+     "board": "Christmas Encore",
+     "category": "Sweet Tooth",
+     "value": 200,
+     "clue": "Marzipan, the sweet paste shaped into tiny fruits and figures, is made mostly from this nut",
+     "answer": "Almonds",
+    },
+    {
+     "id": "ftt5nlhfr69j",
+     "board": "Christmas Encore",
+     "category": "Sweet Tooth",
+     "value": 300,
+     "clue": "This crunchy candy of nuts folded into golden, snap-apart sugar is a stocking-time classic",
+     "answer": "Brittle",
+    },
+    {
+     "id": "klvotkiyn5hm",
+     "board": "Christmas Encore",
+     "category": "Sweet Tooth",
+     "value": 400,
+     "clue": "Verona's answer to panettone: this tall, star-shaped Italian Christmas bread is dusted with vanilla sugar",
+     "answer": "Pandoro",
+    },
+    {
+     "id": "cicfsw2dgqfx",
+     "board": "Christmas Encore",
+     "category": "Sweet Tooth",
+     "value": 500,
+     "clue": "For big celebrations in Norway, bakers stack almond rings into a towering cone cake called this",
+     "answer": "Kransekake",
+    },
+    {
+     "id": "rw0lqt43b5tr",
+     "board": "Christmas Encore",
+     "category": "Reindeer Games",
+     "value": 100,
+     "clue": "A baby reindeer goes by this name, just like a baby cow",
+     "answer": "A calf",
+    },
+    {
+     "id": "9xbxgc1fcaoi",
+     "board": "Christmas Encore",
+     "category": "Reindeer Games",
+     "value": 200,
+     "clue": "Reindeer and caribou roam this icy region that circles the top of the world",
+     "answer": "The Arctic",
+    },
+    {
+     "id": "rftcyzc179pz",
+     "board": "Christmas Encore",
+     "category": "Reindeer Games",
+     "value": 300,
+     "clue": "A polar bear looks white, but each of its guard hairs is actually this",
+     "answer": "Clear — no color at all",
+    },
+    {
+     "id": "xjgj5xef8xfs",
+     "board": "Christmas Encore",
+     "category": "Reindeer Games",
+     "value": 400,
+     "clue": "Penguins would never bump into Santa's team: in the wild, penguins live at this end of the Earth",
+     "answer": "The South Pole (Antarctica)",
+    },
+    {
+     "id": "mwyqdaqxaiyh",
+     "board": "Christmas Encore",
+     "category": "Reindeer Games",
+     "value": 500,
+     "clue": "The narwhal's famous spiral 'horn' is actually this body part, grown extra long",
+     "answer": "A tooth",
+    },
+    {
+     "id": "ck6znxcvxpe1",
+     "board": "Christmas Encore",
+     "category": "Home for the Holidays",
+     "value": 100,
+     "clue": "This long rope of evergreen greenery drapes the mantel and winds up the staircase",
+     "answer": "A garland",
+    },
+    {
+     "id": "dywt9fecuxxx",
+     "board": "Christmas Encore",
+     "category": "Home for the Holidays",
+     "value": 200,
+     "clue": "Stockings hang by this cozy heart of the home, where the fire crackles",
+     "answer": "The fireplace",
+    },
+    {
+     "id": "k81i52hz40ox",
+     "board": "Christmas Encore",
+     "category": "Home for the Holidays",
+     "value": 300,
+     "clue": "This circle of cloth under the tree catches falling needles and gives the gifts a stage",
+     "answer": "A tree skirt",
+    },
+    {
+     "id": "zjrrdhjngxbs",
+     "board": "Christmas Encore",
+     "category": "Home for the Holidays",
+     "value": 400,
+     "clue": "Pull one end of this British party favor and it pops — hiding a paper crown, a joke and a tiny gift",
+     "answer": "A Christmas cracker",
+    },
+    {
+     "id": "xseecbhtqjha",
+     "board": "Christmas Encore",
+     "category": "Home for the Holidays",
+     "value": 500,
+     "clue": "This wooden soldier's strong jaw was made for one job: cracking nuts",
+     "answer": "A nutcracker",
+    },
+    {
+     "id": "a0fmj4pxu1qx",
+     "board": "Christmas Encore",
+     "category": "Cozy Corner",
+     "value": 100,
+     "clue": "Cocoa tastes best sipped from this handled cup",
+     "answer": "A mug",
+    },
+    {
+     "id": "povt7brpmesy",
+     "board": "Christmas Encore",
+     "category": "Cozy Corner",
+     "value": 200,
+     "clue": "These soft indoor shoes keep your toes warm on chilly morning floors",
+     "answer": "Slippers",
+    },
+    {
+     "id": "sdgscoyn6h0u",
+     "board": "Christmas Encore",
+     "category": "Cozy Corner",
+     "value": 300,
+     "clue": "Toss this small, soft blanket over your lap for a holiday movie marathon",
+     "answer": "A throw blanket",
+    },
+    {
+     "id": "z0asdcsyboqx",
+     "board": "Christmas Encore",
+     "category": "Cozy Corner",
+     "value": 400,
+     "clue": "This Danish word — said 'hoo-gah' — names the warm, cozy feeling of good company and candlelight",
+     "answer": "Hygge",
+    },
+    {
+     "id": "vrbayhmbd2vd",
+     "board": "Christmas Encore",
+     "category": "Cozy Corner",
+     "value": 500,
+     "clue": "In Iceland, the beloved Christmas Eve tradition of giving books and reading late into the night is called this — the 'Christmas Book Flood'",
+     "answer": "Jólabókaflóð",
+    },
+    {
+     "id": "tuitoso38sxx",
+     "board": "Christmas Encore",
+     "category": "December Days",
+     "value": 100,
+     "clue": "Christmas lives in this month, the twelfth of the year",
+     "answer": "December",
+    },
+    {
+     "id": "ru1aifxcdkm3",
+     "board": "Christmas Encore",
+     "category": "December Days",
+     "value": 200,
+     "clue": "In Mexico, the season wraps up on February 2 with this day — and tamales for whoever found the baby in the Three Kings bread",
+     "answer": "Candlemas",
+    },
+    {
+     "id": "fj4dxvi7ofyp",
+     "board": "Christmas Encore",
+     "category": "December Days",
+     "value": 300,
+     "clue": "In the Philippines, the Christmas season is so long it stretches across the 'ber' months — starting in this one",
+     "answer": "September",
+    },
+    {
+     "id": "t3tzntmfpa7d",
+     "board": "Christmas Encore",
+     "category": "December Days",
+     "value": 400,
+     "clue": "This week-long celebration of African heritage, family and community begins the day after Christmas, on December 26",
+     "answer": "Kwanzaa",
+    },
+    {
+     "id": "cywm7nwuzhdx",
+     "board": "Christmas Encore",
+     "category": "December Days",
+     "value": 500,
+     "clue": "In Japan, Christmas Eve is treated less like a family holiday and more like this romantic one",
+     "answer": "Valentine's Day",
+    },
 ],
    "wheel": [
     {
@@ -21022,6 +21300,102 @@ window.GS_MY_CONTENT = {
       "Holiday Party",
      ],
     },
+    {
+     "id": "vtgq3tcxl82h",
+     "category": "Event",
+     "phrase": "PASSING THE COCOA",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "zsdfokilcgok",
+     "category": "Thing",
+     "phrase": "ICICLES ON THE EAVES",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "qw1egfzpyzcx",
+     "category": "Thing",
+     "phrase": "A TABLE FULL OF COOKIES",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "tlxwostmhtxy",
+     "category": "Event",
+     "phrase": "READING BY THE FIRE",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "xlmx03uftkyl",
+     "category": "Thing",
+     "phrase": "THE LONGEST NIGHT",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "xo983ivw80fa",
+     "category": "Event",
+     "phrase": "NEW PAJAMAS ON CHRISTMAS EVE",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "z5srsi8fjula",
+     "category": "Event",
+     "phrase": "A SKATING PARTY",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "bu7iu03jcvsu",
+     "category": "Thing",
+     "phrase": "THE TALLEST TREE IN TOWN",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "f00p2mxgkjc3",
+     "category": "Phrase",
+     "phrase": "HANDMADE WITH LOVE",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "pw7pjkge7sdy",
+     "category": "Phrase",
+     "phrase": "SNOWED IN TOGETHER",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "8bfiypyqa5jl",
+     "category": "Event",
+     "phrase": "MAILING HOLIDAY CARDS",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "tikgqz9iftxx",
+     "category": "Thing",
+     "phrase": "THE SMELL OF PINE",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
 ],
    "words": [
     {
@@ -26182,6 +26556,102 @@ window.GS_MY_CONTENT = {
      "hint": "Striped peppermint sticks",
      "sets": [
       "Holiday Party",
+     ],
+    },
+    {
+     "id": "mvxjhd80flck",
+     "word": "PINES",
+     "hint": "Evergreens that stay green all winter",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "3noytfajhdbo",
+     "word": "FIGGY",
+     "hint": "First word in a famous Christmas pudding's name",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "emgyrkxzzryx",
+     "word": "HUSKY",
+     "hint": "A strong sled dog of the snowy north",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "hagcomy4mbjx",
+     "word": "SLEET",
+     "hint": "Frozen rain that pings off the windows",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "q9pinfqqganq",
+     "word": "EAVES",
+     "hint": "The edge of the roof where icicles grow",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "kdqcjmzpdl5j",
+     "word": "LODGE",
+     "hint": "A big rustic inn where skiers warm up",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "fnsjuh4hbyzk",
+     "word": "MINCE",
+     "hint": "The spiced fruit filling in little holiday pies",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "quuwzvzhltzx",
+     "word": "PLUMS",
+     "hint": "The sweet fruit hiding inside the word 'sugarplums'",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "1anobitejuhh",
+     "word": "SKIER",
+     "hint": "They glide down snowy slopes on two long boards",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "fdjqm3tlkzpx",
+     "word": "TOQUE",
+     "hint": "A knitted winter hat, Canadian-style",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "g239cncbknde",
+     "word": "BLAZE",
+     "hint": "The bright roar of a fire in the hearth",
+     "sets": [
+      "Christmas Encore",
+     ],
+    },
+    {
+     "id": "u2v7bmq6ss5q",
+     "word": "STARS",
+     "hint": "They top the tree and twinkle in the sky",
+     "sets": [
+      "Christmas Encore",
      ],
     },
 ],
@@ -37807,6 +38277,216 @@ window.GS_MY_CONTENT = {
       "melt",
       "ice",
       "fire",
+     ],
+    },
+    {
+     "id": "ys71cezuadby",
+     "word": "roasting marshmallows over a fire",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "marshmallow",
+      "campfire",
+      "stick",
+      "chocolate",
+     ],
+    },
+    {
+     "id": "lusy4cbyxv9y",
+     "word": "a cat napping under the tree",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "cat",
+      "tree",
+      "nap",
+      "sleep",
+     ],
+    },
+    {
+     "id": "oyfmro69b6xx",
+     "word": "a penguin sliding on its belly",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "penguin",
+      "slide",
+      "belly",
+      "ice",
+     ],
+    },
+    {
+     "id": "hq7figbrcjhx",
+     "word": "a cardinal perched on a snowy branch",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "cardinal",
+      "branch",
+      "snow",
+      "bird",
+     ],
+    },
+    {
+     "id": "xkc3rw9h5gtx",
+     "word": "a mailbox stuffed with holiday cards",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "mailbox",
+      "cards",
+      "letters",
+      "mail",
+     ],
+    },
+    {
+     "id": "riaoed32p3zw",
+     "word": "sprinkling birdseed in the snow",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "birdseed",
+      "birds",
+      "feeder",
+      "snow",
+     ],
+    },
+    {
+     "id": "nut8wt93jl8g",
+     "word": "a toy train circling the tree",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "train",
+      "tree",
+      "tracks",
+      "toy",
+     ],
+    },
+    {
+     "id": "wpekm88c4xxx",
+     "word": "an owl perched in a pine tree",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "owl",
+      "pine",
+      "tree",
+      "bird",
+     ],
+    },
+    {
+     "id": "wdtov0ix8dhx",
+     "word": "a tree riding home on a car roof",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "tree",
+      "car",
+      "roof",
+      "drive",
+     ],
+    },
+    {
+     "id": "nz1sbofmxdvx",
+     "word": "a snowplow clearing the street",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "snowplow",
+      "snow",
+      "street",
+      "truck",
+     ],
+    },
+    {
+     "id": "6gbosmwpaaft",
+     "word": "a fox trotting through the snow",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "fox",
+      "snow",
+      "animal",
+      "tail",
+     ],
+    },
+    {
+     "id": "lztzozikiyxx",
+     "word": "piling whipped cream on a pie",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "pie",
+      "cream",
+      "dessert",
+      "slice",
+     ],
+    },
+    {
+     "id": "mjkpzqupagxx",
+     "word": "a moose wading through deep snow",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "moose",
+      "snow",
+      "wade",
+      "animal",
+     ],
+    },
+    {
+     "id": "7rvk5nnjmc0x",
+     "word": "kids peeking in a toy-shop window",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "window",
+      "shop",
+      "toys",
+      "peek",
+     ],
+    },
+    {
+     "id": "gs73vfb30l9e",
+     "word": "a full moon over snowy rooftops",
+     "level": "easy",
+     "sets": [
+      "Christmas Encore",
+     ],
+     "banned": [
+      "moon",
+      "snow",
+      "rooftops",
+      "night",
      ],
     },
 ],
@@ -57936,6 +58616,414 @@ window.GS_MY_CONTENT = {
      ],
      "lvl": 5,
      "ord": 36,
+    },
+    {
+     "id": "szjw887u7xfx",
+     "question": "What crunchy orange snack do many kids leave out for Santa's reindeer on Christmas Eve?",
+     "answer": "Carrots",
+     "wrong": [
+      "Popcorn",
+      "Pretzels",
+      "Potato chips",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 1,
+     "ord": 1,
+    },
+    {
+     "id": "5jj5ua7ux2ci",
+     "question": "A ring of evergreens holding four candles — one more lit each Sunday as Christmas gets closer — is called an Advent what?",
+     "answer": "Wreath",
+     "wrong": [
+      "Garland",
+      "Centerpiece",
+      "Bouquet",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 1,
+     "ord": 2,
+    },
+    {
+     "id": "ttb9umzvyrpj",
+     "question": "Which small red-breasted bird appears on so many British Christmas cards that it has become a symbol of the season?",
+     "answer": "The robin",
+     "wrong": [
+      "The penguin",
+      "The owl",
+      "The sparrow",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 1,
+     "ord": 3,
+    },
+    {
+     "id": "oogf8ugrwhxx",
+     "question": "In 'A Christmas Carol,' what is Scrooge's first name?",
+     "answer": "Ebenezer",
+     "wrong": [
+      "Timothy",
+      "Reginald",
+      "Bartholomew",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 1,
+     "ord": 4,
+    },
+    {
+     "id": "mw1fplaqvbsw",
+     "question": "What warm, spiced apple drink fills mugs at winter parties all season long?",
+     "answer": "Apple cider",
+     "wrong": [
+      "Lemonade",
+      "Iced tea",
+      "Orange juice",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 1,
+     "ord": 5,
+    },
+    {
+     "id": "hzqeqeztmwzx",
+     "question": "Counting Jacob Marley, how many ghosts visit Scrooge in 'A Christmas Carol'?",
+     "answer": "Four",
+     "wrong": [
+      "Two",
+      "Three",
+      "Five",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 2,
+     "ord": 6,
+    },
+    {
+     "id": "asbhu2tqwwck",
+     "question": "In 'The Nutcracker' ballet, the Sugar Plum Fairy rules over which delicious place?",
+     "answer": "The Land of Sweets",
+     "wrong": [
+      "The Land of Toys",
+      "The Snow Kingdom",
+      "The Gingerbread Village",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 2,
+     "ord": 7,
+    },
+    {
+     "id": "i145sp4wjnnm",
+     "question": "Which of Santa's reindeer shares a name with the symbol of Valentine's Day?",
+     "answer": "Cupid",
+     "wrong": [
+      "Dasher",
+      "Prancer",
+      "Vixen",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 2,
+     "ord": 8,
+    },
+    {
+     "id": "rdxbit3t3mhx",
+     "question": "There really is a town called North Pole in the United States. Which state is it in?",
+     "answer": "Alaska",
+     "wrong": [
+      "Maine",
+      "Minnesota",
+      "Montana",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 2,
+     "ord": 9,
+    },
+    {
+     "id": "27lwjsczvqvf",
+     "question": "In a sweet old tradition, which fruit is often tucked into the toe of a Christmas stocking?",
+     "answer": "An orange",
+     "wrong": [
+      "A lemon",
+      "A plum",
+      "A peach",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 2,
+     "ord": 10,
+    },
+    {
+     "id": "fkikbero3fek",
+     "question": "About how many years does a typical Christmas tree spend growing on a farm before it is the right size to cut?",
+     "answer": "About 7 years",
+     "wrong": [
+      "About 2 years",
+      "About 12 years",
+      "About 20 years",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 3,
+     "ord": 11,
+    },
+    {
+     "id": "g1fwcljucgur",
+     "question": "Which U.S. state grows more Christmas trees than any other?",
+     "answer": "Oregon",
+     "wrong": [
+      "North Carolina",
+      "Michigan",
+      "Pennsylvania",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 3,
+     "ord": 12,
+    },
+    {
+     "id": "9tfoau22lzxx",
+     "question": "In deep winter, reindeer dig through the snow to munch on this grey-green, moss-like food. What is it?",
+     "answer": "Lichen (called reindeer moss)",
+     "wrong": [
+      "Pine bark",
+      "Frozen berries",
+      "Tree sap",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 3,
+     "ord": 13,
+    },
+    {
+     "id": "akisef1r39nx",
+     "question": "In Australia, where Christmas Day lands in the middle of summer, which seafood is a star of the Christmas lunch table?",
+     "answer": "Prawns",
+     "wrong": [
+      "Clam chowder",
+      "Fish and chips",
+      "Lobster bisque",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 3,
+     "ord": 14,
+    },
+    {
+     "id": "z4qubcefe7d6",
+     "question": "In Japan, the classic Christmas dessert is a light sponge cake topped with cream and which fruit?",
+     "answer": "Strawberries",
+     "wrong": [
+      "Grapes",
+      "Cherries",
+      "Peaches",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 3,
+     "ord": 15,
+    },
+    {
+     "id": "u8ljjmzscmcx",
+     "question": "In what year did Christmas become an official federal holiday in the United States?",
+     "answer": "1870",
+     "wrong": [
+      "1776",
+      "1825",
+      "1901",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 4,
+     "ord": 16,
+    },
+    {
+     "id": "ccjgmvbntynt",
+     "question": "The reindeer Donner's name comes from the German word for which kind of weather?",
+     "answer": "Thunder",
+     "wrong": [
+      "Rain",
+      "Fog",
+      "Hail",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 4,
+     "ord": 17,
+    },
+    {
+     "id": "lv2rao3hk5vx",
+     "question": "In Caracas, Venezuela, so many people glide to Christmas morning celebrations on these that streets are closed for them. What are they wearing?",
+     "answer": "Roller skates",
+     "wrong": [
+      "Ice skates",
+      "Skateboards",
+      "Bicycles",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 4,
+     "ord": 18,
+    },
+    {
+     "id": "4rno05albjlh",
+     "question": "Which U.S. state grows more than half of the nation's cranberries — the berries behind all that holiday sauce?",
+     "answer": "Wisconsin",
+     "wrong": [
+      "Massachusetts",
+      "New Jersey",
+      "Oregon",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 4,
+     "ord": 19,
+    },
+    {
+     "id": "bfivsxmsl3ri",
+     "question": "Shiny silver Christmas trees made of metal were a big holiday fad in which decade?",
+     "answer": "The 1960s",
+     "wrong": [
+      "The 1920s",
+      "The 1940s",
+      "The 1980s",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 4,
+     "ord": 20,
+    },
+    {
+     "id": "mvj2ytsnivax",
+     "question": "If you add up every single gift in 'The Twelve Days of Christmas' — every partridge, every turtle dove, all of them — how many gifts is that in total?",
+     "answer": "364",
+     "wrong": [
+      "78",
+      "144",
+      "300",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 5,
+     "ord": 21,
+    },
+    {
+     "id": "htjvii9szg9x",
+     "question": "Which country issued the 1898 stamp — printed with the words 'XMAS 1898' — that collectors call the world's first Christmas stamp?",
+     "answer": "Canada",
+     "wrong": [
+      "England",
+      "The United States",
+      "Germany",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 5,
+     "ord": 22,
+    },
+    {
+     "id": "nubqcq4seskx",
+     "question": "In Mexico, the poinsettia is called 'La Flor de la Nochebuena.' What does 'Nochebuena' mean?",
+     "answer": "Christmas Eve — the 'Good Night'",
+     "wrong": [
+      "The Red Flower",
+      "The Winter Star",
+      "New Year's Day",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 5,
+     "ord": 23,
+    },
+    {
+     "id": "kslqfbtdydry",
+     "question": "What is the name for an extreme fear of snow?",
+     "answer": "Chionophobia",
+     "wrong": [
+      "Frigophobia",
+      "Ombrophobia",
+      "Pagophobia",
+     ],
+     "category": "Christmas Encore",
+     "time": 20,
+     "sets": [
+      "Christmas Encore",
+     ],
+     "lvl": 5,
+     "ord": 24,
     },
 ],
   },

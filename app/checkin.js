@@ -6,7 +6,7 @@ const CHECKIN = [
     'What is one win from this week — big or small?', 'What is something you’re proud of lately?',
     'What went better than you expected this week?', 'What is a small victory from today?',
     'What is a win from this year that still makes you smile?',
-    'What is a small party-season win — a gift wrapped, a plan made, a recipe that worked?' ] },
+    'What is a small party-season win — a gift wrapped, a plan made, a recipe that worked?', 'What is one thing you finished this week that felt good to cross off the list?' ] },
   { k: 'energy', e: '🔋', label: 'Energy', c: '#4cc38a', q: [
     'Rate your energy from 1 to 10. What’s behind that number?', 'What gave you energy this week?',
     'What drained your battery this week, and what helps recharge it?', 'What time of day do you feel your best?' ] },
@@ -19,7 +19,7 @@ const CHECKIN = [
     'What is something from this year you’re still grateful for?',
     'What is a kindness someone showed you that you still think about?',
     'Who is someone whose company you’re grateful for?',
-    'What is one party or gathering you are still grateful happened?' ] },
+    'What is one party or gathering you are still grateful happened?', 'What is a winter comfort — a food, a blanket, a cozy place — that you are grateful for?' ] },
   { k: 'goal', e: '🎯', label: 'Goal', c: '#9b7bea', q: [
     'What is one small goal for this week?', 'What is one thing you want to get done before we meet again?',
     'What step are you taking toward something that matters to you?', 'What would make this week a good week?',
@@ -37,11 +37,11 @@ const CHECKIN = [
     'Who is someone you’d like to reach out to soon?', 'What is a kind thing someone did for you lately?',
     'What is a kind thing you could do for someone this week?',
     'What is a small moment of connection you noticed this week?',
-    'Who is the first person you would put on your holiday party guest list, and why?' ] },
+    'Who is the first person you would put on your holiday party guest list, and why?', 'Who would you love to sit next to at a holiday meal, and why?' ] },
   { k: 'fun', e: '🎵', label: 'Just for Fun', c: '#d36bd6', q: [
     'What song matches your mood today?', 'What is the best thing you ate this week?',
     'What made you laugh recently?', 'If today had a theme song, what would it be?',
-    'If you could invite one dream guest to a holiday party — anyone at all — who would it be?', 'At a party, what is your role: snack scout, game starter, music maker or storyteller?', 'Which Misfit Toy are you most like — and what makes you one of a kind?', 'Are you Team Heat Miser or Team Snow Miser — toasty warm or snow-day cozy?' ] },
+    'If you could invite one dream guest to a holiday party — anyone at all — who would it be?', 'At a party, what is your role: snack scout, game starter, music maker or storyteller?', 'Which Misfit Toy are you most like — and what makes you one of a kind?', 'Are you Team Heat Miser or Team Snow Miser — toasty warm or snow-day cozy?', 'If you could add one brand-new tradition to the holidays, what would it be?' ] },
   { k: 'care', e: '🛁', label: 'Self-Care', c: '#6fc4e8', q: [
     'What is one way you took care of yourself this week?', 'What does a perfect relaxing evening look like for you?',
     'What helps you unwind after a long day?', 'What is one kind thing you can do for yourself today?',
