@@ -257,7 +257,7 @@ window.GS_ACTIVITIES = {
       'What is a holiday moment that always makes you smile? Describe it and explain why it means so much.',
       'What is your favorite thing about winter? Describe it with as much detail as you can.',
       'What is a small daily habit that helps you feel like yourself? Describe how it helps.',
-      'What is your favorite Christmas or winter memory? Who was there, and why does it stick with you?',
+      'What is your favorite winter memory? Who was there, and why does it stick with you?',
       'Describe a time something turned out better than you expected. How did it change the way you saw things?',
     ] },
     { id: 'gratitude', icon: '🙏', name: 'Gratitude', prompts: [
