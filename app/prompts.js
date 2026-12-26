@@ -4,7 +4,8 @@
 // Built-in prompts live in activities-data.js.
 App.screens.prompts = (el) => {
   const A = window.GS_ACTIVITIES, d = App.data, s = d.settings;
-  let kind = s.psKind === 'journal' ? 'journal' : 'letters';
+  let kind = ['journal', 'cards'].includes(s.psKind) ? s.psKind : 'letters';
+  let kcCleanup = null;
   let cat = s.psCat || 'any', prompt = null, timerId, left = 0, total = 0, spinning = false, spinT;
   const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   // rotation: prompts already shown wait until the rest have had a turn (remembered between visits)
@@ -20,12 +21,12 @@ App.screens.prompts = (el) => {
         if (m) x.prompts.forEach(p => { if (!m.prompts.includes(p)) m.prompts.push(p); });
         else base.push({ id: 'my-' + norm(x.name).replace(/ /g, '-'), icon: x.icon || '⭐', name: x.name, greet: x.greet || 'Dear ________,', prompts: [...x.prompts], mine: true });
       });
-      CATS[k] = base.filter(c => c.prompts.length);
+      CATS[k] = base.filter(c => c.prompts.length && !c.parked);   // parked packages (e.g. Christmas, Dec 26, 2026) stay in the data but out of the picker/rotation until their flag is removed
     }
   }
   buildCats();
   const cats = () => [...CATS[kind]].sort((a, b) => a.name.localeCompare(b.name));
-  if (cat !== 'any' && !cats().some(c => c.id === cat)) cat = 'any';
+  if (kind !== 'cards' && cat !== 'any' && !cats().some(c => c.id === cat)) cat = 'any';
   const catOf = p => cats().find(c => c.prompts.includes(p)) || cats()[0];
   function pool() { return cat === 'any' ? cats().filter(c => !c.solo).flatMap(c => c.prompts) : (cats().find(c => c.id === cat) || cats()[0]).prompts; }
   function pick() {
@@ -43,7 +44,28 @@ App.screens.prompts = (el) => {
   }
   const flat = () => cats().flatMap(c => c.prompts);
 
+  // 💌 Kindness Cards mode: fillable, stackable cards (kindness.js) instead of prompts
+  function drawCards() {
+    if (kcCleanup) { kcCleanup(); kcCleanup = null; }
+    stopSpin();
+    el.innerHTML = `
+      <div class="setup ps">
+        <h1>✍️ Prompt Studio</h1>
+        <div class="ps-top">
+          <div class="ps-tabs">
+            <button class="ps-tab" data-k="letters">💌 Letters</button>
+            <button class="ps-tab" data-k="journal">📓 Journal</button>
+            <button class="ps-tab on" data-k="cards">💝 Kindness Cards</button>
+          </div>
+        </div>
+        <div id="kcMount"></div>
+      </div>`;
+    $$('.ps-tab', el).forEach(b => b.onclick = () => { if (b.dataset.k === kind) return; kind = b.dataset.k; cat = 'any'; save(); if (kind !== 'cards') pick(); draw(); });
+    kcCleanup = KindnessCards.mount($('#kcMount', el));
+  }
   function draw() {
+    if (kind === 'cards') { drawCards(); return; }
+    if (kcCleanup) { kcCleanup(); kcCleanup = null; }
     const c = catOf(prompt), mine = (d.customPrompts?.letters?.length || 0) + (d.customPrompts?.journal?.length || 0);
     el.innerHTML = `
       <div class="setup ps">
@@ -52,6 +74,7 @@ App.screens.prompts = (el) => {
           <div class="ps-tabs">
             <button class="ps-tab${kind === 'letters' ? ' on' : ''}" data-k="letters">💌 Letters</button>
             <button class="ps-tab${kind === 'journal' ? ' on' : ''}" data-k="journal">📓 Journal</button>
+            <button class="ps-tab${kind === 'cards' ? ' on' : ''}" data-k="cards">💝 Kindness Cards</button>
           </div>
           <select class="input ps-catsel" id="psCat" title="Category">
             <option value="any"${cat === 'any' ? ' selected' : ''}>🎲 All categories</option>
@@ -85,7 +108,7 @@ App.screens.prompts = (el) => {
           </div>
         </div>
       </div>`;
-    $$('.ps-tab', el).forEach(b => b.onclick = () => { if (spinning || b.dataset.k === kind) return; kind = b.dataset.k; cat = 'any'; save(); pick(); draw(); });
+    $$('.ps-tab', el).forEach(b => b.onclick = () => { if (spinning || b.dataset.k === kind) return; kind = b.dataset.k; cat = 'any'; save(); if (kind !== 'cards') pick(); draw(); });
     $('#psCat', el).onchange = e => { stopSpin(); cat = e.target.value; save(); pick(); draw(); Sfx.click(); };
     $('#psSpin', el).onclick = spin;
     FolderSelect.enhance($('#psPick', el));
@@ -233,8 +256,12 @@ App.screens.prompts = (el) => {
       <div class="pk-foot">You’ve got this! 🌟</div>`, 'pk-ws');
   }
 
-  pick(); draw();
-  return () => { clearInterval(timerId); clearTimeout(spinT); document.removeEventListener('click', closeMenus); document.removeEventListener('keydown', onKey); };
+  // cards mode has no prompt pool to pick from (CATS only holds letters/journal) —
+  // pick() unguarded here threw on any return visit with psKind='cards' saved,
+  // leaving the whole Prompt Studio screen blank (Dec 23, 2026, Matt's board).
+  if (kind !== 'cards') pick();
+  draw();
+  return () => { if (kcCleanup) { kcCleanup(); kcCleanup = null; } clearInterval(timerId); clearTimeout(spinT); document.removeEventListener('click', closeMenus); document.removeEventListener('keydown', onKey); };
 };
 
 // Reads the import text format (also accepts JSON: {"letters":[{"name","greet","prompts":[]}],"journal":[...]}).

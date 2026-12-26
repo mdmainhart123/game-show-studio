@@ -3274,3 +3274,38 @@ body.motion-calm .er-props *, body.motion-calm .er-garland::after { animation: n
   .brand { white-space: nowrap; }
   .topbar:has(.gb-title) .brand > span { display: none; }
 }
+/* =====================================================================
+   💌 KINDNESS CARDS (Prompt Studio) — fillable card stack, kindness.js
+   Decluttered layout (Dec 26, 2026, Matt's ask): slim header row with the
+   pager, one slim For row, small idea chips, compact Pen/Type toggle —
+   so the writing canvas takes most of the card.
+   ===================================================================== */
+.kc-card { position: relative; background: #fffdf5; color: #2b2b2b; border-radius: 22px; padding: clamp(12px, 2.2vh, 22px) clamp(16px, 3vw, 44px); box-shadow: 0 10px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.3); text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.kc-card.kc-flip { animation: psFlip .45s ease-out; }
+.kc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.kc-label { font-size: clamp(15px, 2.2vh, 20px); font-weight: 800; }
+.kc-pager { display: flex; align-items: center; gap: 6px; }
+.kc-pg { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); min-width: 92px; text-align: center; }
+.kc-forrow { display: flex; align-items: center; gap: 10px; }
+.kc-forrow .kc-flabel { margin-top: 0; white-space: nowrap; }
+.kc-flabel { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); margin-top: 4px; }
+.kc-to { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-size: clamp(15px, 2.2vh, 20px); padding: 8px 12px; }
+.kc-words { width: 100%; box-sizing: border-box; font-size: clamp(16px, 2.4vh, 22px); padding: 10px 12px; line-height: 1.45; height: clamp(260px, 46vh, 560px); resize: none; }
+/* ✒️ Pen ink on the card: the kind-words area is a canvas the smartboard pen writes
+   on, Whiteboard-style. The canvas itself takes every pointer event — no overlay
+   sits above it — and touch-action: none keeps pen strokes from scrolling. */
+.kc-words-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.kc-words-head .kc-flabel { margin-top: 0; }
+.kc-modes { display: inline-flex; gap: 6px; }
+.kc-mode { border: 2px solid rgba(0,0,0,.18); background: #fff; color: #2b2b2b; border-radius: 999px; padding: 4px 12px; font-size: clamp(13px, 1.8vh, 16px); font-weight: 700; cursor: pointer; }
+.kc-mode.on { background: #2b50c8; border-color: #2b50c8; color: #fff; }
+.kc-inkwrap { position: relative; height: clamp(260px, 46vh, 560px); border: 2px solid rgba(0,0,0,.12); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
+.kc-inkwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
+.kc-inkhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(43,43,43,.38); font-size: clamp(15px, 2.4vh, 22px); font-weight: 600; }
+.kc-inkbar { display: flex; justify-content: flex-end; }
+.kc-inkwrap[hidden], .kc-inkbar[hidden], .kc-words[hidden] { display: none; }
+.kc-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kc-ideas-label { font-size: clamp(12px, 1.7vh, 14px); opacity: .75; font-weight: 600; }
+.kc-chip { border: 2px solid rgba(0,0,0,.18); background: #fff3f8; color: #2b2b2b; border-radius: 999px; padding: 3px 10px; font-size: clamp(12px, 1.7vh, 15px); font-weight: 600; cursor: pointer; }
+.kc-chip:hover { border-color: #e75480; }
+.kc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }

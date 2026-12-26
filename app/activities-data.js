@@ -1,6 +1,10 @@
 // ✍️ Prompt Studio, 🧐 Myth or Fact? and 🫙 Gratitude Jar — built-in content.
 // Everything here is upbeat on purpose: celebrating yourself, kindness, wins, gratitude and connection.
 // Edit freely: each list is plain text, one entry per line.
+// 🎄 PARKED (Dec 26, 2026, Matt's call): the Christmas Prompt Studio packages carry
+// `parked: true` — Prompt Studio's picker/rotation excludes them (buildCats in
+// prompts.js) but the data stays right here, intact. To restore them next season,
+// delete the `parked: true` flag from each parked entry (one-flag flip per package).
 window.GS_ACTIVITIES = {
   // ---------------------------------------------------------------- ✍️ letters
   letters: [
@@ -107,7 +111,7 @@ window.GS_ACTIVITIES = {
       'Think of someone beginning a new chapter — a new job, a new habit, a fresh start. What encouragement would you offer? Share something that helped you when you started over.',
       'Think of someone beginning their recovery journey. What do you wish someone had told you early on about recognizing your own warning signs? What would help them trust themselves?',
     ] },
-    { id: 'holiday', solo: true, icon: '🎁', name: 'A holiday card', greet: 'Dear ________,', prompts: [
+    { id: 'holiday', parked: true, solo: true, icon: '🎁', name: 'A holiday card', greet: 'Dear ________,', prompts: [
       'This season, I\'m grateful for you because…',
       'I want you to know that you matter to me because…',
       'As we head into the new year, I hope for you…',
@@ -163,7 +167,7 @@ window.GS_ACTIVITIES = {
       'Write a letter forgiving yourself for one thing from this year, the way you\'d forgive a dear friend.',
       'Write a letter closing out the year: one page you\'re proud of, one page you\'re turning, and one page still blank.',
     ] },
-    { id: 'pkg-mcx', icon: '✉️', name: 'A Christmas card', greet: 'Dear ______,', prompts: [
+    { id: 'pkg-mcx', parked: true, icon: '✉️', name: 'A Christmas card', greet: 'Dear ______,', prompts: [
       'Write a Christmas card to someone who helped you this year, telling them one specific thing they did that you still appreciate.',
       'Write a letter to an old friend you have lost touch with, sharing one good memory you share and one warm wish for their year ahead.',
       'Write a card of encouragement to someone who might be having a hard season, reminding them of a strength you have seen in them.',
@@ -205,7 +209,7 @@ window.GS_ACTIVITIES = {
       'Write a letter to someone you find hard to be around at gatherings. You won’t send it; write what you wish you could calmly say, and the limit you plan to keep.',
       'Write a letter to yourself about a holiday moment you’re actually looking forward to. Describe it in detail, so you can picture it on a hard day.',
     ] },
-    { id: 'pkg-mhp', icon: '✉️', name: 'A holiday thank-you letter', greet: 'Dear ______,', prompts: [
+    { id: 'pkg-mhp', parked: true, icon: '✉️', name: 'A holiday thank-you letter', greet: 'Dear ______,', prompts: [
       'Write a thank-you letter to the host of a party or meal you enjoyed. Name the moment that made you feel most welcome.',
       'Write a thank-you letter to someone who gave you a gift that really landed — tell them how you have used it, or what it meant to you.',
       'Write a thank-you letter to the cook or baker behind a holiday treat you still remember. Describe the first bite.',
@@ -547,7 +551,7 @@ window.GS_ACTIVITIES = {
       'Write about a way you\'ve grown this year that nobody can see from the outside. Follow-up ask: How could you honor that growth this week?',
       'List the people who made this year better, and one thing each of them did. Follow-up ask: Who could you thank out loud before the year ends?',
     ] },
-    { id: 'pkg-mcx', icon: '🎄', name: 'Christmas', prompts: [
+    { id: 'pkg-mcx', parked: true, icon: '🎄', name: 'Christmas', prompts: [
       'Write about a small holiday kindness someone once showed you that you still remember. Follow-up ask: What is one simple way you could pass a kindness like that along this season?',
       'Describe a winter scene — real or imagined — where you feel completely at ease. Follow-up ask: What is one thing from that scene you could bring into an ordinary day this week?',
       'Think of a tradition, old or brand new, that you would like this season to include. Follow-up ask: What is the very first small step that would make it happen?',
@@ -589,7 +593,7 @@ window.GS_ACTIVITIES = {
       'List your early signs that stress is building during an event. Follow-up ask: When you notice the first sign, what is your go-to first move?',
       'Write about someone who makes hard events easier for you. Follow-up ask: How could you let them know — or ask them to be your support person this season?',
     ] },
-    { id: 'pkg-mhp', icon: '🎉', name: 'Holiday Party', prompts: [
+    { id: 'pkg-mhp', parked: true, icon: '🎉', name: 'Holiday Party', prompts: [
       'Think of the best party or gathering you have ever been to. What made it feel so good? Follow-up ask: What is one piece of that feeling you could help create at a gathering this season?',
       'Write about a gift you gave that you were truly proud of. What made it just right for that person? Follow-up ask: Who could you surprise with a small, thoughtful gift this month?',
       'Describe your perfect holiday party — the people, the food, the music, the mood. Follow-up ask: What is one small piece of that picture you can actually plan for real?',

@@ -3,7 +3,7 @@
 // in the app's standard content). Added once per browser (by id), merged with what's
 // already there — nothing is deleted or duplicated. Use a NEW id for each update.
 window.GS_MY_CONTENT = {
- "id": "muse-2026-12-24-encore1",
+ "id": "muse-2026-12-26-kindnesslive1",
  "archive": {
   "October": [
    "Halloween Easy",
