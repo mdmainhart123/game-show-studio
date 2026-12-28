@@ -20,10 +20,6 @@
 // between them. "This card is for…" stays a text field either way (the starter chips
 // fill it). There is no overlay above the canvas: the canvas itself takes the pointer
 // events, with touch-action: none so pen strokes never scroll the page.
-// Dec 26, 2026 (live promotion, Matt's ask): the layout was decluttered — the pager
-// moved up into a slim header row beside the title, the For field became one slim
-// row, the idea chips and the Pen/Type toggle shrank, and the writing canvas grew
-// to take most of the card. Layout only; every control and behaviour is unchanged.
 const KC = {
   cards: [{ to: '', words: '', ink: [] }], at: 0, mode: 'pen',
   blank() { return { to: '', words: '', ink: [] }; },
@@ -131,18 +127,18 @@ window.KindnessCards = {
     mountEl.innerHTML = `
       <div class="kc-card" id="kcCard">
         <div class="kc-head">
-          <div class="kc-label">💌 Kindness Card</div>
-          <div class="kc-pager">
-            <button class="btn ghost sm" id="kcPrev" title="Previous card" aria-label="Previous card">◀</button>
+          <span class="kc-label">💌 Kindness Card</span>
+          <span class="kc-pager">
+            <button class="btn ghost sm kc-pgbtn" id="kcPrev" title="Previous card" aria-label="Previous card">◀</button>
             <span class="kc-pg" id="kcPg"></span>
-            <button class="btn ghost sm" id="kcNext" title="Next card" aria-label="Next card">▶</button>
-          </div>
+            <button class="btn ghost sm kc-pgbtn" id="kcNext" title="Next card" aria-label="Next card">▶</button>
+          </span>
         </div>
         <div class="kc-forrow">
           <label class="kc-flabel" for="kcTo">This card is for…</label>
           <input class="input kc-to" id="kcTo" type="text" autocomplete="off" placeholder="Who would you hand this card to?">
         </div>
-        <div class="kc-ideas"><span class="kc-ideas-label">Need an idea?</span>${KC_IDEAS.map(t => `<button class="kc-chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        <div class="kc-ideas"><button class="kc-ideas-toggle" id="kcIdeasToggle" aria-expanded="false" title="Ideas for who this card could be for">💡 Need an idea?<span class="kc-ideas-caret" aria-hidden="true">▾</span></button><span class="kc-ideas-chips" id="kcIdeasChips" hidden>${KC_IDEAS.map(t => `<button class="kc-chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</span></div>
         <div class="kc-words-head">
           <span class="kc-flabel" id="kcWordsLabel">The kind words on the card…</span>
           <span class="kc-modes" role="group" aria-label="Write with the pen or type">
@@ -155,13 +151,15 @@ window.KindnessCards = {
           <div class="kc-inkhint" id="kcInkHint">✍️ Write here with the pen…</div>
         </div>
         <textarea class="input kc-words" id="kcWords" rows="4" placeholder="Write the kind words you would say as you hand it over…" hidden></textarea>
-        <div class="kc-inkbar" id="kcInkBar">
-          <button class="btn ghost sm" id="kcClearInk" title="Rub out the handwriting on this card">🧽 Clear ink</button>
-        </div>
       </div>
       <div class="kc-bar">
         <button class="btn pink" id="kcAdd" title="Add a new blank card — this one stays in the stack">＋ New card</button>
-        <button class="btn ghost" id="kcDel" title="Remove this card">✕ Delete this card</button>
+        <span class="kc-bar-right">
+          <span class="kc-inkbar" id="kcInkBar">
+            <button class="btn ghost sm" id="kcClearInk" title="Rub out the handwriting on this card">🧽 Clear ink</button>
+          </span>
+          <button class="btn ghost" id="kcDel" title="Remove this card">✕ Delete this card</button>
+        </span>
       </div>`;
     const cardEl = $('#kcCard', mountEl), toEl = $('#kcTo', mountEl), wordsEl = $('#kcWords', mountEl);
     const wrapEl = $('#kcInkWrap', mountEl), cvEl = $('#kcCanvas', mountEl), hintEl = $('#kcInkHint', mountEl);
@@ -196,6 +194,17 @@ window.KindnessCards = {
     toEl.addEventListener('input', () => { KC.set('to', toEl.value); pager(); });
     wordsEl.addEventListener('input', () => { KC.set('words', wordsEl.value); pager(); });
     $$('.kc-chip', mountEl).forEach(b => b.onclick = () => { KC.set('to', b.dataset.t); toEl.value = b.dataset.t; pager(); Sfx.click(); if (KC.mode === 'pen') cvEl.focus(); else wordsEl.focus(); });
+    // 💡 the idea chips stay tucked away until asked for (Dec 26, 2026, round 3:
+    // they ate up to three rows of the card). One tap on the label opens them,
+    // one more tap tucks them back; picking a chip leaves them open.
+    const ideasBtn = $('#kcIdeasToggle', mountEl), ideasChips = $('#kcIdeasChips', mountEl);
+    ideasBtn.onclick = () => {
+      const open = ideasChips.hidden;
+      ideasChips.hidden = !open;
+      ideasBtn.setAttribute('aria-expanded', String(open));
+      ideasBtn.classList.toggle('open', open);
+      Sfx.click();
+    };
     penB.onclick = () => { if (KC.mode !== 'pen') { KC.mode = 'pen'; Sfx.click(); syncMode(); } };
     typeB.onclick = () => { if (KC.mode !== 'type') { KC.mode = 'type'; Sfx.click(); syncMode(); wordsEl.focus(); } };
     clearB.onclick = async () => {

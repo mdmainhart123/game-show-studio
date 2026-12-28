@@ -28,8 +28,8 @@ App.screens.sayitSetup = (el) => {
         <p style="font-size:20px;margin:0 0 14px">One person describes the word <b>without saying it</b> — or any of the "don't say" words — while their team guesses as many as they can before time runs out. <b>${SAY_POINTS} points a word!</b></p>
         <div class="field-row">
           <label class="field"><span>How to play</span><select class="input" id="sMode">
-            <option value="teams" selected>${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
-            <option value="all">No teams — just for fun</option></select></label>
+            <option value="teams">${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
+            <option value="all" selected>No teams — just for fun</option></select></label>
           <label class="field"><span>Words</span><select class="input" id="sLevel">
             ${['mix', 'easy', 'medium', 'hard'].map(lv => `<option value="${lv}">${lv === 'mix' ? '🎲 Mix of all levels' : DRAW_LABEL[lv]} — ${count(lv)} words</option>`).join('')}</select></label>
         </div>

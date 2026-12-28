@@ -1,4 +1,4 @@
-const APP_VERSION = '20261226-1610'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261228-0745'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -26,6 +26,13 @@ const App = {
     d.cross ||= [];
     d.teams ||= [0, 1, 2].map(i => ({ id: GSData.uid(), name: DEFAULT_TEAM_NAMES[i], color: TEAM_COLORS[i], score: 0 }));
     d.settings = Object.assign({ sound: true, triviaPoints: 100, speedBonus: true, boardDeduct: true, vowelCost: 250, triviaPenalty: 'half', finalRound: true, theme: 'classic', wheelBonus: true }, d.settings || {});
+    if (fresh) { // 👥 GROUP DEFAULT (Dec 26, 2026 — Matt: "Default should be Group."): a first-run app
+      // starts in the Teams screen's 0 · Group state (one shared score called Group) instead of
+      // 3 teams. Only starter data reaches this branch — saved data loads exactly as saved, so a
+      // host's own teams/group choice always wins over the default.
+      d.settings.group = true;
+      d.teams = [{ id: d.teams[0]?.id || GSData.uid(), name: 'Group', color: '#7a5cff', score: 0 }];
+    }
     this.data = d;
     const added = this.applyPacks();
     const mine = this.applyMyContent();
@@ -46,6 +53,7 @@ const App = {
     try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => this.applyMotion()); } catch (e) {}
     if (this.data.settings.snow) Snow.set(true);
     if (this.data.settings.kitty !== false) Kitty.set(true);   // 🐈 CAT
+    if (typeof Season !== 'undefined') Season.init();   // ❄️ SEASON: seasonal theme layer (inert when Off)
     $('#menuBtn').onclick = () => { if (!(typeof Demo !== 'undefined' && Demo.running)) Menu.open(); };
     document.addEventListener('keydown', e => {
       if (e.key === 'F11') { e.preventDefault(); this.toggleFullscreen(); }
@@ -777,7 +785,17 @@ App.screens.home = (el) => {
   el.innerHTML = `
     <div class="hm">
       <header class="hm-head"><h1><span class="w1">Let's</span> <span class="w2">Play</span><span class="w3">!</span></h1>
-        <p>Tap a game to set it up</p></header>
+        <p>Tap a game to set it up</p>
+        <div class="hm-tools">
+          <button class="hm-teams" id="hmTeamsTop" title="Change teams">
+            <span class="lbl">${teams.length ? 'Playing today' : 'Playing as one group'}</span>
+            ${teams.map(t => `<span class="chip" style="--tc:${t.color}">${esc(t.name)}</span>`).join('')}
+            <span class="edit">✎ Change</span>
+          </button>
+          <button class="hm-tool" id="hmQuestions">📝 Questions</button>
+          <button class="hm-tool" id="hmSettings">⚙️ Settings</button>
+        </div>
+      </header>
       ${HOME_GROUPS.map((g, gi) => `
       <section class="hm-group">
         <div class="hm-label"><span class="ic">${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span></div>
@@ -803,6 +821,9 @@ App.screens.home = (el) => {
   $$('.hm-card', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.g + 'Setup'); });
   $$('.hm-act', el).forEach(b => b.onclick = () => { Sfx.click(); App.show(b.dataset.s); });
   $('#hmTeams', el).onclick = () => { Sfx.click(); App.show('teams'); };
+  $('#hmTeamsTop', el).onclick = () => { Sfx.click(); App.show('teams'); };
+  $('#hmQuestions', el).onclick = () => { Sfx.click(); App.show('editor'); };
+  $('#hmSettings', el).onclick = () => { Sfx.click(); App.show('settings'); };
 };
 
 function showHelp() {
@@ -819,7 +840,7 @@ function showHelp() {
       <p><b style="color:#b98cff">🎨 Draw It</b> — One person draws right on the screen (or on a whiteboard, paper or easel — no letters or numbers!) while everyone else guesses. The artist taps <b>👀 Peek</b> to see the word while everyone else looks away, then press <b>Start drawing</b>. A big white board opens. Tap <b>Options</b> in its corner for colors, pen sizes, Eraser, Undo, Clear, <b>👀 Peek</b> and <b>✋ Show the word</b> (ends the drawing with no points). The timer and <b>✓ Got it!</b> are in the other corner, with <b>⏭ Skip word</b> and <b>✋ Stop</b> under them. Skip word pauses the clock and opens a box where the artist taps <b>👀 Peek</b> to see the new word for 4 seconds, then the board is wiped clean (tapped it by mistake? <b>↩ Back to drawing</b> keeps the same word and drawing). Stop pauses the clock: <b>Next team</b> clears the board, gives no points and starts the next team with a new word (or tap Keep drawing). Got it? Tap the team that guessed it: they get the points (Easy 100 · Medium 200 · Hard 300) and <b>draw next</b>. Out of time? No points — the word is shown and the next team draws. Choose <i>No teams</i> to just play for fun — whoever guesses it draws next. To add your own words, use <b>📥 Import words from text file</b> on the Draw It screen (one word per line, like <i>banana | easy</i>; <b>📄 Save blank template</b> gives you a ready-made file). Words you already have are skipped. <b>⏭ Skip word</b> swaps in a new one.</p>
       <p><b style="color:#ff7b7b">🗣️ Say It, Don't Say It</b> — A team picks a clue-giver, who describes words <b>without saying them</b> — or any of the 🚫 "don't say" words shown with each one (no spelling, rhyming or "sounds like"). Tap <b>Start turn</b>; between words the clock pauses so the clue-giver can tap <b>👀 Peek</b> while everyone else looks away (tap <i>I'm ready</i> to start sooner). Then <b>✓ Got it!</b> (+100), <b>🚫 Said it!</b> (no points) or <b>⏭ Skip</b>. Get as many as you can before time runs out (or pick <i>No time limit</i> and tap <b>⏹ End turn</b>), then the next team goes. It uses your Draw It words and Question sets; add extra "don't say" words to any word in 📝 Questions → 🎨 Draw It, or as a third part in an import file (<i>banana | easy | fruit, yellow, monkey</i>).</p>
       <p><b style="color:#8fa8ff">🃏 Match It</b> — A memory game made from any of your crosswords. Tiles are numbered; each hides a <b>word</b> or a <b>clue</b>. The highlighted team calls out two numbers — tap them to flip. A word and its clue = a match: +100 and that team goes again. No match: the tiles flip back and the next team tries. Choose 4–12 pairs and an optional time limit per turn (run out and the turn passes) on the start screen; <i>No teams</i> lets the whole group play together and counts the tries.</p>
-      <p><b style="color:#ffd23f">🪑 Hot Seat</b> — One contestant (a team, or the whole group) climbs a ladder of <b>10 or 15</b> multiple-choice questions, each worth more than the last, up to 1,000,000. Tap an answer, then <b>🔒 Final answer!</b> to lock it in. Pass a <b>🛡 milestone</b> (question 5, and 10 in the 15-question game) and that amount is safe. Four lifelines, once each: <b>50:50</b> removes two wrong answers, <b>👥 Ask the Group</b> (tap a bar for each vote in a show of hands), <b>📞 Phone a Peer</b> (30 seconds with one person) and <b>🔍 Google It</b> (30 seconds to look it up). When <b>the whole group</b> is in the hot seat, Ask the Group and Phone a Peer are swapped for three group lifelines: <b>🔄 Switch the Question</b> (a new question worth the same amount), <b>🤫 Silent Vote</b> (on the count of three everyone holds up 1–4 fingers at once, so the loudest voice doesn't decide) and <b>🎤 Quiet Voice</b> (someone who hasn't answered yet gets 20 seconds to make the call). <b>🚶 Walk away</b> keeps what you've won; a wrong answer drops you to your last milestone. It uses your Trivia Blitz questions — pick a 🪜 theme like <i>Thanksgiving: Easy → Hard</i> and the questions get harder as you climb. <b>Next contestant</b> keeps the scores going for the next team.</p>
+      <p><b style="color:#ffd23f">🪑 Hot Seat</b> — One contestant (a team, or the whole group) climbs a ladder of <b>10 or 15</b> multiple-choice questions, each worth more than the last, up to 1,000,000. Tap an answer, then <b>🔒 Final answer!</b> to lock it in. Pass a <b>🛡 milestone</b> (question 5, and 10 in the 15-question game) and that amount is safe. Four lifelines, once each: <b>50:50</b> removes two wrong answers, <b>👥 Ask the Group</b> (tap a bar for each vote in a show of hands), <b>📞 Phone a Peer</b> (60 seconds with one person) and <b>🔍 Google It</b> (30 seconds to look it up). When a <b>single team</b> is in the hot seat — or the Group itself — there is nobody else to ask, so Ask the Group becomes a <b>second 🔍 Google It</b>: two look-ups in all. When <b>the whole group</b> is in the hot seat, Ask the Group and Phone a Peer are swapped for a second 🔍 Google It and three group lifelines: <b>🔄 Switch the Question</b> (a new question worth the same amount), <b>🤫 Silent Vote</b> (on the count of three everyone holds up 1–4 fingers at once, so the loudest voice doesn't decide) and <b>🎤 Quiet Voice</b> (someone who hasn't answered yet gets 20 seconds to make the call). <b>🚶 Walk away</b> keeps what you've won; a wrong answer drops you to your last milestone. It uses your Trivia Blitz questions — pick a 🪜 theme like <i>Thanksgiving: Easy → Hard</i> and the questions get harder as you climb. <b>Next contestant</b> keeps the scores going for the next team.</p>
       <p><b style="color:#ff9ad5">🎭 Charades</b> — A team picks an actor who acts out a word: <b>no talking, no sounds, no pointing at things in the room</b>. The actor taps <b>👀 Peek</b> while everyone else looks away (the clock pauses), then <b>✓ Got it!</b>, <b>⏭ Skip</b> or <b>✋ Stop</b>. <i>One word per turn</i> scores by level (Easy 100 · Medium 200 · Hard 300); <i>Speed round</i> is as many words as you can before time runs out, 100 each. The screen shows how many words the answer has. Uses your Draw It words and Question sets.</p>
       <p><b>🧐 Myth or Fact?</b> — a fun statement pops up; teams (or the whole room) call MYTH or FACT, then see the reveal and the "here's why." Keys: <b>M</b> / <b>F</b>, Space for next. 🖨 Print gives you MYTH/FACT paddles, a fold-over card set and an answer sheet.</p>
       <p><b style="color:#ff9f43">🤔 Would You Rather?</b> — two choices side by side. The player taps the side they’d pick (or press <kbd>←</kbd> / <kbd>→</kbd>), then “…and why?” pops up so they can explain their choice. <b>Next ▶</b> (<kbd>Space</kbd>) unlocks once a side is picked. No teams or points.</p>
@@ -895,6 +916,7 @@ App.screens.settings = (el) => {
         <label class="field"><span>🐈 Wandering cat</span>${sel('sKitty', [[1, 'On'], [0, 'Off']], s.kitty !== false ? 1 : 0)}</label>
         <label class="field"><span>✨ Animations</span>${sel('sMotion', [['auto', 'Automatic'], ['full', 'Full — bounces & celebrations'], ['calm', 'Calm — gentle fades only']], s.motion || 'auto')}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
+        <label class="field"><span>❄️ Seasonal theme</span>${sel('sSeason', [['auto', '✨ Auto — Winter'], ['winter', '❄️ Winter'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
       <div class="panel"><h3>🔁 Question cycles</h3>
@@ -913,6 +935,7 @@ App.screens.settings = (el) => {
   on('sSound', v => { s.sound = v === '1'; App.paintSound(); });
   on('sMotion', v => { s.motion = v; App.applyMotion(); });
   on('sSnow', v => { s.snow = v === '1'; Snow.set(s.snow); });
+  if ($('#sSeason', el) && typeof Season !== 'undefined') $('#sSeason', el).onchange = e => { Season.set(e.target.value); toast('Saved ✓'); };   // ❄️ SEASON
   on('sKitty', v => { s.kitty = v === '1'; Kitty.set(s.kitty); });   // 🐈 CAT
   $('#sTheme', el).onchange = e => App.setLook(e.target.value);
   $('#sCycles', el).onclick = async () => { if (await confirmBox('Start every topic\'s question cycle over? Games will deal from the full pools again, so questions you\'ve seen recently can come back right away.', 'Reset cycles')) { Cycles.resetAll(); toast('Question cycles reset ✓'); } };

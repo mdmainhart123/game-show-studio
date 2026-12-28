@@ -392,16 +392,30 @@ App.screens.escapePlay = (el, opts) => {
     const root = el.querySelector('.er'), calm = () => !!(App.calm && App.calm());
     if (Kitty.facesRight === null) Kitty.facesRight = Kitty.detectFacing();
     const coat = Kitty.coat ? Kitty.coat() : Kitty.COATS[0];
+    // The helper is always the Cat (the Christmas character companions were
+    // removed Dec 26, 2026 — companion.js now only ever reports 'cat').
+    const faceR = Kitty.facesRight;
     const c = document.createElement('div');
     c.className = 'er-kit'; c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body" style="filter:${coat.f}">🐈</span></div>`;
+    c.innerHTML = `<div class="er-kit-bub"></div><div class="er-kit-body sit"><span class="k-body"><span class="k-emoji" style="filter:${coat.f}">🐈</span></span></div>`;
+    // 🧢 WINTER: in Winter mode the helper cat wears the knit beanie too.
+    // Like the wandering cat's, it sits ON .k-body (the element that bobs/tilts),
+    // not on the flipping wrapper — same Dec 22, 2026 anchoring rule as kitty.js.
+    if (document.body.classList.contains('season-winter') && Kitty.BEANIE) {
+      const h = document.createElement('span');
+      h.className = 'er-kit-beanie'; h.innerHTML = Kitty.BEANIE;
+      // same first beanie seating as the wandering cat's (see kitty.js),
+      // nudged a touch for the helper's slightly larger body
+      h.style.left = Kitty.facesRight ? '26%' : '1%';
+      $('.er-kit-body .k-body', c).appendChild(h);
+    }
     root.appendChild(c);
     const body = $('.er-kit-body', c), bub = $('.er-kit-bub', c);
     let x = 40, y = 0, run = 0, bubT;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const pose = p => { body.className = 'er-kit-body ' + p; };
     const at = (nx, ny, dirFrom) => {
-      if (dirFrom !== undefined) c.style.setProperty('--dir', (nx >= dirFrom ? 1 : -1) * (Kitty.facesRight ? -1 : 1));
+      if (dirFrom !== undefined) c.style.setProperty('--dir', (nx >= dirFrom ? 1 : -1) * (faceR ? -1 : 1));
       x = nx; y = ny; c.style.left = x + 'px'; c.style.top = y + 'px';
     };
     const rel = node => { const r = node.getBoundingClientRect(), R = root.getBoundingClientRect(); return { l: r.left - R.left, t: r.top - R.top, w: r.width, h: r.height }; };

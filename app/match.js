@@ -16,8 +16,8 @@ App.screens.matchSetup = (el) => {
           ${Archive.options([...puzzles].sort((a, b) => a.title.localeCompare(b.title)).map(p => ({ value: p.id, name: p.title, selected: p === cur, label: `${p.title} (${p.entries.length} pairs)` })))}</select></label>
         <div class="field-row">
           <label class="field"><span>How to play</span><select class="input" id="mMode">
-            <option value="teams" selected>${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
-            <option value="all">No teams — the whole group plays together</option></select></label>
+            <option value="teams">${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
+            <option value="all" selected>No teams — the whole group plays together</option></select></label>
           <label class="field"><span>How many pairs?</span><select class="input" id="mPairs"></select></label>
         </div>
         <label class="field"><span>Time per turn</span><select class="input" id="mTime">

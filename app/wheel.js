@@ -249,14 +249,14 @@ App.screens.wheelPlay = (el, puzzles) => {
     const cx = 450, cy = 450, r = 408, rim = 440;
     const pal = WEDGE_COLORS_SHOW;
     ctx.clearRect(0, 0, 900, 900);
-    // outer rim with a ring of light bulbs
+    // outer rim with a ring of light bulbs (cyan TV rim, Dec 26, 2026 stage restyle)
     const rg = ctx.createRadialGradient(cx, cy, r, cx, cy, rim);
-    rg.addColorStop(0, '#1a1050'); rg.addColorStop(0.5, '#7d6bff'); rg.addColorStop(1, '#24156b');
+    rg.addColorStop(0, '#0b3f7e'); rg.addColorStop(0.55, '#1f9bf0'); rg.addColorStop(1, '#bfeaff');
     ctx.beginPath(); ctx.arc(cx, cy, rim, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill();
     for (let b = 0; b < 48; b++) {
       const a = (b / 48) * Math.PI * 2, on = (b + bulbs) % 2 === 0;
       ctx.beginPath(); ctx.arc(cx + Math.cos(a) * (r + 16), cy + Math.sin(a) * (r + 16), 7, 0, Math.PI * 2);
-      ctx.fillStyle = on ? '#e6f4ff' : '#3d2f9c'; ctx.shadowColor = on ? '#8fd0ff' : 'transparent'; ctx.shadowBlur = on ? 14 : 0; ctx.fill();
+      ctx.fillStyle = on ? '#ffffff' : '#0d4d7a'; ctx.shadowColor = on ? '#9fe0ff' : 'transparent'; ctx.shadowBlur = on ? 14 : 0; ctx.fill();
     }
     ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
     W.forEach((w, i) => {
@@ -282,7 +282,7 @@ App.screens.wheelPlay = (el, puzzles) => {
         // numbers stacked one digit under another, reading from the rim toward the middle
         const s = String(w), h = 50;
         ctx.font = `700 54px Oswald, 'Arial Narrow', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+        ctx.fillStyle = '#191919'; ctx.shadowColor = 'rgba(255,255,255,.45)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 1;
         [...s].forEach((ch, k) => { ctx.save(); ctx.translate(r - 44 - k * h, 0); ctx.rotate(Math.PI / 2); ctx.fillText(ch, 0, 2); ctx.restore(); });
       } else {
         const txt = myst ? '🎁 MYSTERY' : sp ? sp.label : String(w);

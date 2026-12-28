@@ -13,8 +13,8 @@ App.screens.charadesSetup = (el) => {
         <p style="font-size:20px;margin:0 0 14px">One person <b>acts it out — no talking, no sounds, no pointing at things in the room</b> — while their team guesses before time runs out.</p>
         <div class="field-row">
           <label class="field"><span>How to play</span><select class="input" id="cMode">
-            <option value="teams" selected>${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
-            <option value="all">No teams — just for fun</option></select></label>
+            <option value="teams">${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
+            <option value="all" selected>No teams — just for fun</option></select></label>
           <label class="field"><span>Words</span><select class="input" id="cLevel">
             ${['mix', 'easy', 'medium', 'hard'].map(lv => `<option value="${lv}">${lv === 'mix' ? '🎲 Mix of all levels' : DRAW_LABEL[lv]} — ${count(lv)} words</option>`).join('')}</select></label>
         </div>

@@ -17,8 +17,8 @@ App.screens.drawSetup = (el) => {
         <p style="font-size:20px;margin:0 0 14px">One person draws, everyone else guesses before time runs out — <b>whoever guesses it draws next!</b> No letters or numbers in the drawing.</p>
         <div class="field-row">
           <label class="field"><span>How to play</span><select class="input" id="dMode">
-            <option value="teams" selected>${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
-            <option value="all">No teams — everyone guesses, just for fun</option></select></label>
+            <option value="teams">${d.teams.length > 1 ? 'Teams (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
+            <option value="all" selected>No teams — everyone guesses, just for fun</option></select></label>
           <label class="field"><span>Words</span><select class="input" id="dLevel">
             ${['mix', 'easy', 'medium', 'hard'].map(lv => `<option value="${lv}">${lv === 'mix' ? '🎲 Mix of all levels' : DRAW_LABEL[lv]}${lv === 'mix' ? '' : ` (${DRAW_POINTS[lv]} pts)`} — ${count(lv)} words</option>`).join('')}</select></label>
         </div>
@@ -57,7 +57,7 @@ App.screens.drawPlay = (el, opts) => {
   let deck = Cycles.order('draw', cycleKey, drawPool); // 🔁 unplayed words (across sessions) first
   let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, peekFrom;
   // on-screen whiteboard: strokes are kept (in 0..1 board coordinates) so the drawing survives a Peek or a resize
-  let strokes = [], pen = { color: '#111111', size: 1.5, erase: false }, boardRO = null;
+  let strokes = [], pen = { color: '#111111', size: 1.5, erase: false }, boardRO = null, boardRaf = 0;
   // opts.rounds = how many drawings in the game. Whoever guesses a drawing draws the next one.
   const totalTurns = teamsMode ? opts.rounds : Infinity;
   const multi = teamsMode && teams.length > 1;
@@ -188,32 +188,61 @@ App.screens.drawPlay = (el, opts) => {
   }
   function setupBoard() {
     const cv = $('#wbCanvas', el), box = cv.parentElement, g = cv.getContext('2d');
+    let rect = null, drawnTo = 0;
     const fit = () => {
       const r = box.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
       if (!r.width || !r.height) return;
       cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      rect = cv.getBoundingClientRect();   // keep the cached board position fresh for pen input
       redraw();
     };
+    // Same renderer as the Whiteboard: smooth midpoint-quadratic curves instead of straight
+    // segments. `from` is the index of the last point already inked; drawing resumes at the
+    // midpoint just before it and ends with a short straight tail to the newest point, which
+    // the next draw overdraws with the finished curve (same colour/width/round caps).
     const line = (st, from) => {
       const W = cv.width, H = cv.height, k = W / 1000; // pen sizes scale with the board
       g.strokeStyle = st.erase ? '#ffffff' : st.color; g.lineWidth = (st.erase ? Math.max(st.size * 3, 18) : st.size) * k;
       g.lineCap = g.lineJoin = 'round';
-      const p = st.pts;
-      if (p.length === 1) { g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(p[0][0] * W, p[0][1] * H, g.lineWidth / 2, 0, 7); g.fill(); return; }
-      g.beginPath(); const a = Math.max(0, from - 1); g.moveTo(p[a][0] * W, p[a][1] * H);
-      for (let i = a + 1; i < p.length; i++) g.lineTo(p[i][0] * W, p[i][1] * H);
+      const p = st.pts, n = p.length;
+      if (n === 1) { g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(p[0][0] * W, p[0][1] * H, g.lineWidth / 2, 0, 7); g.fill(); return; }
+      const X = i => p[i][0] * W, Y = i => p[i][1] * H;
+      const MX = i => (p[i][0] + p[i + 1][0]) / 2 * W, MY = i => (p[i][1] + p[i + 1][1]) / 2 * H;
+      g.beginPath();
+      if (from <= 0) g.moveTo(X(0), Y(0)); else g.moveTo(MX(from - 1), MY(from - 1));
+      for (let i = Math.max(1, from); i < n - 1; i++) g.quadraticCurveTo(X(i), Y(i), MX(i), MY(i));
+      g.lineTo(X(n - 1), Y(n - 1));
       g.stroke();
     };
     function redraw() { g.fillStyle = '#ffffff'; g.fillRect(0, 0, cv.width, cv.height); strokes.forEach(st => line(st, 0)); }
-    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    // Pen input, same as the Whiteboard: recover the samples browsers drop between frames
+    // with getCoalescedEvents(), use the cached board rect (no layout reads while drawing),
+    // and paint once per animation frame instead of once per event.
+    const pos = (cx, cy) => { const r = rect || cv.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; };
     let cur = null;
+    const flush = () => {
+      boardRaf = 0;
+      if (cur && cur.pts.length - 1 > drawnTo) { line(cur, drawnTo); drawnTo = cur.pts.length - 1; }
+    };
+    const queueDraw = () => { if (!boardRaf) boardRaf = requestAnimationFrame(flush); };
     cv.onpointerdown = e => {
       if (phase !== 'draw') return;
       e.preventDefault(); cv.setPointerCapture(e.pointerId);
-      cur = { color: pen.color, size: pen.size, erase: pen.erase, pts: [pos(e)] }; strokes.push(cur); line(cur, 0);
+      rect = cv.getBoundingClientRect();
+      cur = { color: pen.color, size: pen.size, erase: pen.erase, pts: [pos(e.clientX, e.clientY)] }; strokes.push(cur); drawnTo = 0; line(cur, 0);
     };
-    cv.onpointermove = e => { if (!cur) return; e.preventDefault(); cur.pts.push(pos(e)); line(cur, cur.pts.length - 1); };
-    cv.onpointerup = cv.onpointercancel = () => { cur = null; };
+    cv.onpointermove = e => {
+      if (!cur) return; e.preventDefault();
+      let evs = [e];
+      if (e.getCoalescedEvents) { const c = e.getCoalescedEvents(); if (c && c.length) evs = c; }
+      for (const ev of evs) cur.pts.push(pos(ev.clientX, ev.clientY));
+      queueDraw();
+    };
+    cv.onpointerup = cv.onpointercancel = () => {
+      if (boardRaf) { cancelAnimationFrame(boardRaf); boardRaf = 0; }
+      if (cur && cur.pts.length - 1 > drawnTo) { line(cur, drawnTo); drawnTo = cur.pts.length - 1; }
+      cur = null;
+    };
     const menu = $('#wbMenu', el), mbtn = $('#wbMenuBtn', el);
     const open = on => { menu.hidden = !on; mbtn.setAttribute('aria-expanded', on); };
     const sync = () => {
@@ -271,7 +300,7 @@ App.screens.drawPlay = (el, opts) => {
     boardRO?.disconnect(); boardRO = new ResizeObserver(fit); boardRO.observe(box);
     fit();
   }
-  function boardOff() { boardRO?.disconnect(); boardRO = null; document.body.classList.remove('wb-drawing'); $('#dCard', el)?.classList.remove('wb-on'); el.querySelector('.dr')?.classList.remove('wb-mode'); }
+  function boardOff() { if (boardRaf) { cancelAnimationFrame(boardRaf); boardRaf = 0; } boardRO?.disconnect(); boardRO = null; document.body.classList.remove('wb-drawing'); $('#dCard', el)?.classList.remove('wb-on'); el.querySelector('.dr')?.classList.remove('wb-mode'); }
 
   // 2. the clock runs while they draw and guess
   function startDrawing() {

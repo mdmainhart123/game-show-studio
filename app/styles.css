@@ -1322,6 +1322,42 @@ body.demo .wf-stage { padding-top: 4px; }
 }
 .wf-players { position: relative; z-index: 9; }
 body.theme-classic .wf-stage .wcat { background: linear-gradient(180deg, #1d2f86, #0e1a55); border: 2px solid #8fb4ff; border-radius: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 2px; }
+/* =================== 🎡✨ Spin & Solve: glossy TV stage (sandbox, Dec 26, 2026) ===================
+   Matt's group loves the glossy online wheel game in his clips (a dusk city
+   skyline behind the board, a stage floor with sweeping neon light arcs, a lit
+   golden board frame, a ribbon category bar, chunky grey-when-used keys, a
+   cyan-lit wheel rim with dark numerals). This block borrows that STAGE FEEL
+   with original CSS/canvas art only — no show or site branding, logos or
+   artwork. Static backdrops only: nothing new animates, so Calm mode is
+   unaffected. Scoped to the Spin & Solve stage and the Bonus Round; delete
+   this block (and revert the drawWheel rim/numeral colours in wheel.js) and
+   the game is exactly the Dec 24 build again. */
+.wf-stage, #screen:has(> .bonus) { background:
+  url("data:image/svg+xml,%3Csvg xmlns=%27http%3A//www.w3.org/2000/svg%27 viewBox=%270 0 1600 300%27%3E%3Cg fill=%27%232b1e63%27 opacity=%27.75%27%3E%3Crect x=%270%27 y=%27150%27 width=%2790%27 height=%27150%27/%3E%3Crect x=%27100%27 y=%27110%27 width=%2770%27 height=%27190%27/%3E%3Crect x=%27180%27 y=%27180%27 width=%27110%27 height=%27120%27/%3E%3Crect x=%27300%27 y=%2790%27 width=%2760%27 height=%27210%27/%3E%3Crect x=%27370%27 y=%27160%27 width=%2790%27 height=%27140%27/%3E%3Crect x=%27470%27 y=%27125%27 width=%2770%27 height=%27175%27/%3E%3Crect x=%27550%27 y=%27190%27 width=%27100%27 height=%27110%27/%3E%3Crect x=%27660%27 y=%27115%27 width=%2780%27 height=%27185%27/%3E%3Crect x=%27750%27 y=%27165%27 width=%2760%27 height=%27135%27/%3E%3Crect x=%27820%27 y=%27135%27 width=%27110%27 height=%27165%27/%3E%3Crect x=%27940%27 y=%27100%27 width=%2770%27 height=%27200%27/%3E%3Crect x=%271020%27 y=%27175%27 width=%2790%27 height=%27125%27/%3E%3Crect x=%271120%27 y=%27120%27 width=%2765%27 height=%27180%27/%3E%3Crect x=%271195%27 y=%27155%27 width=%2795%27 height=%27145%27/%3E%3Crect x=%271300%27 y=%27105%27 width=%2775%27 height=%27195%27/%3E%3Crect x=%271385%27 y=%27170%27 width=%27100%27 height=%27130%27/%3E%3Crect x=%271495%27 y=%27130%27 width=%27105%27 height=%27170%27/%3E%3C/g%3E%3Cg fill=%27%23150d36%27%3E%3Crect x=%27-10%27 y=%27205%27 width=%27120%27 height=%2795%27/%3E%3Crect x=%27125%27 y=%27170%27 width=%2780%27 height=%27130%27/%3E%3Crect x=%27215%27 y=%27220%27 width=%2760%27 height=%2780%27/%3E%3Crect x=%27295%27 y=%27228%27 width=%27115%27 height=%2772%27/%3E%3Cpath d=%27M295 228a57 40 0 0 1 115 0z%27/%3E%3Crect x=%27428%27 y=%27128%27 width=%2754%27 height=%27172%27/%3E%3Cpath d=%27M420 128l35-38 35 38z%27/%3E%3Crect x=%27498%27 y=%27195%27 width=%2790%27 height=%27105%27/%3E%3Crect x=%27600%27 y=%27150%27 width=%2770%27 height=%27150%27/%3E%3Crect x=%27682%27 y=%27215%27 width=%27100%27 height=%2785%27/%3E%3Crect x=%27792%27 y=%27160%27 width=%2765%27 height=%27140%27/%3E%3Crect x=%27868%27 y=%27200%27 width=%2795%27 height=%27100%27/%3E%3Crect x=%27972%27 y=%27138%27 width=%2770%27 height=%27162%27/%3E%3Cpath d=%27M966 138l41-34 41 34z%27/%3E%3Crect x=%271052%27 y=%27210%27 width=%2790%27 height=%2790%27/%3E%3Crect x=%271152%27 y=%27165%27 width=%2775%27 height=%27135%27/%3E%3Crect x=%271238%27 y=%27205%27 width=%27100%27 height=%2795%27/%3E%3Crect x=%271348%27 y=%27150%27 width=%2770%27 height=%27150%27/%3E%3Crect x=%271428%27 y=%27190%27 width=%2790%27 height=%27110%27/%3E%3Crect x=%271528%27 y=%27160%27 width=%2782%27 height=%27140%27/%3E%3C/g%3E%3Ccircle cx=%27455%27 cy=%27168%27 r=%2713%27 fill=%27%23ffd98a%27 opacity=%27.9%27/%3E%3Cg fill=%27%23ffca7a%27 opacity=%27.5%27%3E%3Crect x=%27140%27 y=%27190%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27160%27 y=%27215%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27145%27 y=%27245%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27520%27 y=%27215%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27545%27 y=%27245%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27618%27 y=%27175%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27618%27 y=%27205%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27640%27 y=%27235%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27810%27 y=%27185%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27810%27 y=%27220%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27890%27 y=%27225%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27990%27 y=%27170%27 width=%277%27 height=%2710%27/%3E%3Crect x=%27990%27 y=%27205%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271010%27 y=%27240%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271170%27 y=%27190%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271195%27 y=%27225%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271265%27 y=%27230%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271365%27 y=%27180%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271365%27 y=%27215%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271450%27 y=%27215%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271550%27 y=%27190%27 width=%277%27 height=%2710%27/%3E%3Crect x=%271570%27 y=%27230%27 width=%277%27 height=%2710%27/%3E%3Crect x=%2730%27 y=%27230%27 width=%277%27 height=%2710%27/%3E%3Crect x=%2755%27 y=%27255%27 width=%277%27 height=%2710%27/%3E%3C/g%3E%3Cg fill=%27%230b2b1f%27%3E%3Crect x=%270%27 y=%27290%27 width=%271600%27 height=%2710%27/%3E%3Ccircle cx=%2770%27 cy=%27288%27 r=%2726%27/%3E%3Ccircle cx=%27150%27 cy=%27293%27 r=%2719%27/%3E%3Ccircle cx=%27330%27 cy=%27294%27 r=%2716%27/%3E%3Ccircle cx=%27705%27 cy=%27290%27 r=%2723%27/%3E%3Ccircle cx=%27905%27 cy=%27294%27 r=%2718%27/%3E%3Ccircle cx=%271090%27 cy=%27294%27 r=%2716%27/%3E%3Ccircle cx=%271265%27 cy=%27289%27 r=%2724%27/%3E%3Ccircle cx=%271475%27 cy=%27292%27 r=%2720%27/%3E%3C/g%3E%3C/svg%3E") 50% -6px / min(1560px, 100%) auto no-repeat,
+  radial-gradient(ellipse 135% 62% at 50% 112%, transparent 50%, rgba(45,226,200,.20) 50.5%, rgba(45,226,200,.20) 53%, transparent 54%, rgba(45,226,200,.12) 58%, rgba(45,226,200,.12) 60.5%, transparent 61.5%, rgba(255,205,80,.16) 66%, rgba(255,205,80,.16) 68.5%, transparent 69.5%, rgba(45,226,200,.09) 74%, rgba(45,226,200,.09) 76%, transparent 77%),
+  radial-gradient(ellipse 55% 40% at 50% 100%, rgba(64,224,208,.20), transparent 70%),
+  radial-gradient(ellipse 30% 60% at 6% 100%, rgba(80,190,255,.14), transparent 70%),
+  radial-gradient(ellipse 30% 60% at 94% 100%, rgba(80,190,255,.14), transparent 70%),
+  linear-gradient(180deg, #0a0f2e 0%, #1a1452 30%, #352271 52%, #1a1440 74%, #090820 100%); }
+/* the golden board frame gets a glowing violet neon edge */
+.pz-frame.oval { box-shadow: inset 0 0 0 4px #fff3c2, 0 0 0 4px #7a5a14, 0 0 0 6px rgba(158,118,255,.65), 0 0 38px rgba(132,92,255,.50), 0 18px 40px rgba(0,0,0,.55); }
+/* category bar becomes a ribbon with angled-cut ends (shadow via drop-shadow so the clip can't cut it) */
+body .wf-stage .wcat, body .bonus .wcat { clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 50%, 100% 100%, 0 100%, 15px 50%); box-shadow: none; filter: drop-shadow(0 0 12px rgba(80,140,255,.45)) drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+/* round action buttons: glossier domes and pills */
+.rb .ic { box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.45), inset 0 3px 6px rgba(255,255,255,.45), inset 0 -6px 10px rgba(0,0,0,.30); }
+.rb .lb { box-shadow: 0 4px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.25); }
+/* keyboard: chunkier glossy keys; unavailable and used letters read as light grey keys (vowels stay pink) */
+#letters.letters.qwerty button, #bLetters.letters.qwerty button { border-radius: 10px; box-shadow: 0 4px 0 #2e1278, 0 6px 10px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.35); }
+#letters.letters.qwerty button.v, #bLetters.letters.qwerty button.v { box-shadow: 0 4px 0 #6b0e3a, 0 6px 10px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.35); }
+#letters.letters.qwerty button:disabled, #bLetters.letters.qwerty button:disabled { background: linear-gradient(180deg, #ccd1de, #969db1); color: #454a5c; box-shadow: 0 3px 0 #6d7285, inset 0 2px 0 rgba(255,255,255,.5); opacity: .9; }
+#letters.letters.qwerty button.used, #bLetters.letters.qwerty button.used { background: linear-gradient(180deg, #b9becd, #868da1); color: #3f4454; opacity: .55 !important; box-shadow: 0 2px 0 #6d7285; }
+/* solve / check actions become chunky pills */
+.wf-controls .wh-actions .btn, .bonus .wh-actions .btn { border-radius: 999px; padding-left: 26px; padding-right: 26px; box-shadow: 0 4px 0 rgba(0,0,0,.35), 0 6px 12px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.35); }
+/* wheel chrome: teal dome hub with chrome + gold rings, icy pointer, cyan halo while it is up */
+body .wheel-box .hub { background: radial-gradient(circle at 35% 28%, #c9ffe9, #2fd3a3 34%, #0d8a68 64%, #065f46); box-shadow: 0 0 0 5px #e9edf2, 0 0 0 8px #caa54a, 0 6px 14px rgba(0,0,0,.55), inset 0 -4px 8px rgba(0,0,0,.3); }
+.wheel-box .flapper { background: linear-gradient(90deg, #6fc4f5, #eafcff 45%, #4db2f0 55%, #1c6fb8); }
+.wheel-stage .wheel-box canvas { filter: drop-shadow(0 0 30px rgba(84,200,255,.55)) drop-shadow(0 18px 26px rgba(0,0,0,.55)); }
+
 
 /* =================== ⚡ Trivia Blitz — quiz-show style (modelled on classroom quiz games) =================== */
 body.kq-on { --kq-bg1: #46178f; --kq-bg2: #6a2bd8; }
@@ -2370,10 +2406,11 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 }
 
 /* ===== 🐈 CAT START — wandering cat companion (kitty.js). Remove this block on "REVERT CAT". ===== */
-#kittyLayer { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 45; }
+#kittyLayer { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 10000; }
 #kittyLayer * { pointer-events: none !important; }
-.kitty { position: absolute; bottom: 2px; font-size: clamp(36px, 6.4vh, 56px); line-height: 1; transform: scaleX(var(--dir, 1)); transition: opacity .35s; will-change: left; }
-.k-body { display: inline-block; transform-origin: 50% 95%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.kitty { position: absolute; left: 0; bottom: 2px; font-size: clamp(36px, 6.4vh, 56px); line-height: 1; transform: translateX(var(--kx, 0px)) scaleX(var(--dir, 1)); will-change: transform; }
+.k-body { position: relative; display: inline-block; transform-origin: 50% 95%; }
+.k-emoji { display: inline-block; }
 .kitty.walk .k-body { animation: kWalk .5s ease-in-out infinite; }
 .kitty.run .k-body { animation: kRun .26s ease-in-out infinite; }
 .kitty.sit .k-body { transform: scaleY(.93) translateY(2px); animation: kBreathe 2.4s ease-in-out infinite; }
@@ -2390,7 +2427,7 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 @keyframes kEat { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(18deg) translateY(2px); } }
 @keyframes kSnooze { 0%, 100% { transform: scaleY(.7) scaleX(1.05) translateY(9px); } 50% { transform: scaleY(.74) scaleX(1.05) translateY(8px); } }
 @keyframes kStretch { 0% { transform: scaleY(.7) translateY(9px); } 45% { transform: scaleX(1.18) scaleY(.82) translateY(5px); } 100% { transform: none; } }
-.k-prop { position: absolute; bottom: 4px; line-height: 1; transition: opacity .35s; }
+.k-prop { position: absolute; bottom: 4px; line-height: 1; }
 .k-yarn { font-size: clamp(20px, 3.4vh, 30px); bottom: 3px; }
 .k-fly { font-size: clamp(20px, 3.4vh, 30px); bottom: clamp(40px, 8vh, 70px); animation: kFlutter .7s ease-in-out infinite; }
 @keyframes kFlutter { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 18px; } }
@@ -2399,12 +2436,51 @@ body.theme-classic .tt-card.is-lie { background: linear-gradient(160deg, #a8455a
 .k-nom { font: 800 15px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); bottom: clamp(44px, 8vh, 64px); animation: kFloat 1.4s ease-out forwards; }
 .k-z { font: 900 18px/1 system-ui, sans-serif; color: #cfe3ff; text-shadow: 0 1px 3px rgba(0,0,0,.6); bottom: clamp(34px, 6vh, 52px); animation: kFloat 2.6s ease-out forwards; }
 @keyframes kFloat { 0% { opacity: 0; transform: translateY(0) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.2); } }
-#kittyLayer .k-faded { opacity: .12 !important; }
+/* (Dec 22, 2026: the old .k-faded fade-over-tappable-things rule is GONE — the cat never dims.) */
+/* 🚀 vehicle rigs (plane + sled scenes): inline-SVG vehicles the cat rides in. The rig span is
+   flipped in JS to match the cat emoji's facing; .kitty's own flip aims the whole rig. */
+.k-rig { position: absolute; left: 0; bottom: 0; width: 3.3em; margin-left: -1.65em; line-height: 0; }
+.k-rig svg { width: 100%; display: block; overflow: visible; }
+.kitty.fly { bottom: clamp(84px, 19vh, 160px); }
+.kitty.fly .k-body { position: absolute; left: .5em; bottom: .78em; transform: translateX(-50%); font-size: .82em; }
+.kitty.fly .k-rig svg { animation: kBob 1.8s ease-in-out infinite; }
+.kitty.sled .k-body { position: absolute; left: .1em; bottom: .48em; transform: translateX(-50%); font-size: .82em; }
+.kitty.sled { transform: translateX(var(--kx, 0px)) scaleX(var(--dir, 1)) rotate(3.5deg); }   /* slight downhill tilt (Dec 26, 2026): baked into the travel transform, so it mirrors with the direction of travel */
+.kitty.sled .k-rig svg { animation: kBobS .8s ease-in-out infinite; }
+.k-propeller { transform-box: fill-box; transform-origin: center; animation: kSpin .28s linear infinite; }
+@keyframes kBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes kBobS { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes kSpin { to { transform: rotate(360deg); } }
+/* ❄️ winter chase props + rides (Dec 26, 2026, kitty.js) */
+.k-snowball { width: clamp(26px, 4.6vh, 40px); bottom: 2px; }
+.k-snowball svg { width: 100%; display: block; overflow: visible; }
+.k-flake { font-size: clamp(26px, 4.8vh, 42px); bottom: clamp(48px, 9.5vh, 82px); animation: kFlutter 1.7s ease-in-out infinite; }
+.k-bird { width: clamp(32px, 5.4vh, 48px); bottom: clamp(44px, 8.5vh, 74px); }
+.k-bird svg { width: 100%; display: block; overflow: visible; animation: kBirdBob .38s ease-in-out infinite; }
+@keyframes kBirdBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.k-scarf { width: clamp(42px, 7.4vh, 60px); bottom: clamp(30px, 6vh, 52px); }
+.k-scarf svg { width: 100%; display: block; overflow: visible; animation: kScarfWave 1.1s ease-in-out infinite; }
+@keyframes kScarfWave { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3px); } }
+/* Calm motion: a chased prop fades in/out instead of flying (kitty.js adds .k-calmfade) */
+.k-calmfade { opacity: 0; transition: opacity .5s ease; }
+/* the winter rides: the cat seated on each rig, gentle bob like the sled */
+.kitty.tube .k-body { position: absolute; left: 0; bottom: .46em; transform: translateX(-50%); font-size: .8em; }
+.kitty.ski .k-body { position: absolute; left: .05em; bottom: .3em; transform: translateX(-50%); font-size: .82em; }
+.kitty.board .k-body { position: absolute; left: .05em; bottom: .28em; transform: translateX(-50%); font-size: .82em; }
+.kitty.skate .k-body { position: absolute; left: .05em; bottom: .3em; transform: translateX(-50%); font-size: .82em; }
+.kitty.penguin .k-body { position: absolute; left: 0; bottom: 1.48em; transform: translateX(-50%); font-size: .82em; }
+.kitty.tube .k-rig svg, .kitty.ski .k-rig svg, .kitty.board .k-rig svg, .kitty.skate .k-rig svg { animation: kBobS .9s ease-in-out infinite; }
+.kitty.penguin .k-rig svg { animation: kWaddle .55s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes kWaddle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+/* Calm / reduced motion: ride bobs and prop flourishes settle */
+body.motion-calm .kitty .k-rig svg, body.motion-calm .k-flake, body.motion-calm .k-bird svg, body.motion-calm .k-scarf svg { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .kitty .k-rig svg, .k-flake, .k-bird svg, .k-scarf svg { animation: none !important; }
+}
 /* 📱 no wandering cat on phones (it flickered in iPhone Safari); smartboard + computers keep it */
 @media (max-width: 760px), (max-height: 500px) { #kittyLayer { display: none !important; } }
 /* touch screens: no drop-shadow filter on the cat emoji (Safari can drop filters mid-animation = flicker) */
-@media (pointer: coarse) { #kittyLayer .k-body { filter: none !important; } }
-.kitty { transition: opacity .5s ease; }
+@media (pointer: coarse) { #kittyLayer .k-body, #kittyLayer .k-emoji { filter: none !important; } }
 @media print { #kittyLayer { display: none !important; } }
 /* ===== 🐈 CAT END ===== */
 
@@ -2529,6 +2605,11 @@ body.theme-classic .ci-card { border-radius: 14px; background: linear-gradient(1
 .hm-teams .edit { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.12); }
 .hm-hint { font-size: 15px; color: var(--muted); }
 
+/* header session tools — only displayed in the Classic look (see the Classic
+   home block below); Playful keeps the footer pill + hint exactly as before */
+.hm-tools { display: none; }
+.hm-tool { font: inherit; cursor: pointer; }
+
 /* Classic look: navy cards, slim colour accent, gold details */
 body.theme-classic .hm-head h1 { text-shadow: none; font-weight: 600; }
 body.theme-classic .hm-head h1 :is(.w1, .w2) { color: var(--text); } body.theme-classic .hm-head h1 .w3 { color: var(--gold); }
@@ -2552,6 +2633,64 @@ body.theme-classic .hm-teams { background: rgba(255,255,255,.03); }
 body.theme-classic .hm-teams .chip { font-weight: 500; }
 body.theme-classic .hm-teams .edit { background: transparent; border: 1px solid var(--line); color: var(--gold); }
 body.theme-classic .hm-card:focus-visible, body.theme-classic .hm-act:focus-visible, body.theme-classic .hm-teams:focus-visible { outline-color: var(--gold); }
+
+/* — Classic polish pass (sandbox experiment, Dec 20 2026) —
+   1) per-game colour on the navy cards: accent icon medallions + coloured names
+   2) names in mixed case, allowed to wrap (no more "…"), brighter descriptions
+   3) Teams / Questions / Settings promoted to buttons under the header;
+      the footer pill + hint retire in Classic (Playful is untouched) */
+body.theme-classic .hm-card[data-g="escape"] { --acc: #2f9e7d; } /* teal-green, distinct from the blues around it */
+body.theme-classic .hm-act[data-s="prompts"]    { --acc: #e07b4a; }
+body.theme-classic .hm-act[data-s="checkin"]    { --acc: #a678d8; }
+body.theme-classic .hm-act[data-s="gratjar"]    { --acc: #d9a92e; }
+body.theme-classic .hm-act[data-s="timer"]      { --acc: #5b93d6; }
+body.theme-classic .hm-act[data-s="whiteboard"] { --acc: #3aa985; }
+
+/* 1 — circular medallions filled with the game's accent */
+body.theme-classic .hm-card { padding: 8px 12px; gap: 3px; }
+body.theme-classic .hm-card .ic {
+  width: clamp(42px, 6.2vh, 64px); height: clamp(42px, 6.2vh, 64px);
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--acc); font-size: clamp(23px, 3.6vh, 36px); line-height: 1;
+  filter: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.20), 0 4px 10px rgba(0,0,0,.35);
+}
+body.theme-classic .hm-act .ic {
+  width: clamp(36px, 5.4vh, 52px); height: clamp(36px, 5.4vh, 52px); flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--acc); font-size: clamp(19px, 3.1vh, 30px); line-height: 1;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.20), 0 3px 8px rgba(0,0,0,.3);
+}
+
+/* 1+2 — names in the game's accent, lightened 50% toward white for contrast
+   on navy (worst case ≈ 7.9:1); mixed case, wrap instead of truncating */
+body.theme-classic .hm-card b {
+  color: color-mix(in srgb, var(--acc) 50%, #fff);
+  text-transform: none; letter-spacing: .3px; font-weight: 600; line-height: 1.12;
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
+body.theme-classic .hm-act b {
+  color: color-mix(in srgb, var(--acc) 50%, #fff);
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
+body.theme-classic .hm-act small { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* 2 — descriptions brighter on navy: ≈5.2–6.0:1 before, ≈8.9–10.2:1 now,
+   still secondary to the names (smaller, regular weight, warm grey) */
+body.theme-classic .hm-card small, body.theme-classic .hm-act small { color: rgba(238,233,224,.84); }
+
+/* 3 — session tools under the header. The row is funded by retiring the
+   Classic footer (same vertical space), so the home still fits one screen. */
+body.theme-classic .hm-tools { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+body.theme-classic .hm-tool {
+  background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--text);
+  border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 15px; white-space: nowrap;
+}
+body.theme-classic .hm-tool:hover { background: rgba(255,255,255,.09); border-color: var(--gold); }
+body.theme-classic .hm-tool:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+body.theme-classic .hm-foot { display: none; }
+@media (max-height: 500px) {
+  body.theme-classic .hm-tools { display: none; } /* short screens drop the extras, like the hint today; ☰ Menu still has all three */
+}
 
 /* narrower screens: labels sit above each row, cards wrap */
 @media (max-width: 1100px) {
@@ -2996,7 +3135,7 @@ body.motion-calm .er-door .slab { transition-duration: 1s; }
 .er-kit.on { display: block; }
 .er-kit.hide { opacity: 0; }
 .er-kit-body { position: absolute; left: 0; bottom: 0; font-size: 54px; line-height: 1; transform: scaleX(var(--dir, 1)); }
-.er-kit-body .k-body { display: inline-block; transform-origin: 50% 95%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); }
+.er-kit-body .k-body { position: relative; display: inline-block; transform-origin: 50% 95%; }
 .er-kit-body.walk .k-body { animation: kWalk .5s ease-in-out infinite; }
 .er-kit-body.run .k-body { animation: kRun .26s ease-in-out infinite; }
 .er-kit-body.sit .k-body { transform: scaleY(.93) translateY(2px); animation: kBreathe 2.4s ease-in-out infinite; }
@@ -3274,38 +3413,397 @@ body.motion-calm .er-props *, body.motion-calm .er-garland::after { animation: n
   .brand { white-space: nowrap; }
   .topbar:has(.gb-title) .brand > span { display: none; }
 }
+
+/* =====================================================================
+   ❄️ SEASONAL THEMES START — Winter / Cozy Cats (season.js).
+   EVERY rule below is keyed off body.season-winter / .season-cats,
+   which only season.js sets. With the seasonal theme Off,
+   none of this applies and the app is exactly the Dec 21, 2026 app.
+   Removing this whole block + season.js restores it too. Motion: every
+   animation here stops under body.motion-calm / reduced motion.
+   (The Christmas layer that used to sit on top of Winter — season-xmas
+   rules, twinkle lights, Santa hats — was removed Dec 26, 2026 at
+   Matt's direction. Winter and Cozy Cats are untouched by that removal.)
+   ===================================================================== */
+
+/* header ❄ toggle + smooth mode crossfade (never a flash) */
+.season-btn { flex: none; }
+.season-btn.off { opacity: .45; filter: grayscale(.8); }
+body.season-switch, body.season-switch .topbar, body.season-switch .panel,
+body.season-switch .modal, body.season-switch .menu, body.season-switch .hm-card,
+body.season-switch .hm-act, body.season-switch .btn, body.season-switch .scorebar,
+body.season-switch .hm-teams, body.season-switch .er-room, body.season-switch .input {
+  transition: background-color .7s ease, border-color .7s ease, color .7s ease, box-shadow .7s ease !important;
+}
+
+/* 🧢 the winter beanie (kitty.js / escape.js add it in Winter mode only) */
+/* Dec 26, 2026, first beanie seating — it replaces the Santa hat (removed
+   with the Christmas layer) and its three seatings. The beanie is a DOME:
+   width .8em, top -.19em, so the dome's mass sits ABOVE the crown and only
+   the snug ribbed band touches the crown line (band lands ≈.20–.32em; the
+   old hat's brim bar sat at ≈.46–.59em — mid-face, which is exactly why it
+   kept reading as a visor in Matt's smartboard photos). A gentle
+   rotate(-6deg) gives it a jaunty sit. There is no brim bar to read as a
+   visor — that failure is designed out, not tuned out. The JS left offsets
+   centre the dome over the head end of the emoji for each facing
+   (kitty.js 30%/2%, escape.js helper 26%/1%).
+   No nap override: the beanie inherits the nap squash from .k-body and
+   stays glued on. */
+.k-beanie { position: absolute; top: -.19em; width: .8em; line-height: 0; pointer-events: none; transform: rotate(-6deg); }
+.k-beanie svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.er-kit-beanie { position: absolute; top: -.19em; width: .8em; line-height: 0; pointer-events: none; transform: rotate(-6deg); }
+.er-kit-beanie svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+
+/* ---------- ❄️ WINTER (both looks; Classic is the showcase) ---------- */
+body.season-winter {
+  background:
+    radial-gradient(1000px 620px at 82% -12%, rgba(64,224,190,.16), transparent 55%),
+    radial-gradient(1100px 700px at 8% -6%, rgba(96,165,250,.28), transparent 60%),
+    radial-gradient(900px 700px at 105% 108%, rgba(37,99,235,.20), transparent 55%),
+    linear-gradient(168deg, #071a38, #0c2c58 52%, #0a2148);
+}
+body.season-winter::before { opacity: .14; }
+body.theme-classic.season-winter {
+  --line: rgba(168,208,248,.30);
+  --panel: rgba(190,220,250,.06); --panel-2: rgba(190,220,250,.11);
+  --cyan: #7fd4e8; --blue: #5b93d6;
+  background:
+    radial-gradient(1000px 620px at 82% -12%, rgba(64,224,190,.13), transparent 55%),
+    radial-gradient(1100px 700px at 50% -10%, rgba(212,175,106,.10), transparent 60%),
+    radial-gradient(900px 640px at 4% 0%, rgba(96,165,250,.22), transparent 60%),
+    linear-gradient(180deg, #0d1f3c, #081426);
+}
+/* frosted-glass header with a slow aurora shimmer drifting across it */
+body.season-winter .topbar {
+  position: relative;
+  background: linear-gradient(90deg, rgba(9,28,58,.92), rgba(21,58,105,.88) 48%, rgba(52,96,148,.86));
+  border-bottom: 1px solid rgba(186,220,252,.5);
+  box-shadow: 0 4px 24px rgba(110,180,255,.22);
+  backdrop-filter: blur(6px) saturate(1.25); -webkit-backdrop-filter: blur(6px) saturate(1.25);
+}
+body.season-winter .topbar::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(94,234,212,.14) 42%, rgba(167,139,250,.12) 55%, transparent 78%);
+  background-size: 220% 100%; animation: sfAurora 16s ease-in-out infinite alternate;
+}
+@keyframes sfAurora { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+/* frosted surfaces */
+body.season-winter .panel { background: linear-gradient(180deg, rgba(216,236,255,.10), rgba(160,200,240,.05)); border-color: rgba(186,220,252,.35); backdrop-filter: blur(7px) saturate(1.2); -webkit-backdrop-filter: blur(7px) saturate(1.2); }
+body.theme-classic.season-winter .panel { background: linear-gradient(180deg, rgba(200,226,252,.07), rgba(150,190,235,.04)); }
+body.season-winter .modal { background: linear-gradient(165deg, rgba(23,58,110,.94), rgba(10,28,60,.96)); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+body.theme-classic.season-winter .modal { background: linear-gradient(180deg, rgba(23,42,74,.96), rgba(11,22,42,.97)); }
+body.season-winter .menu { background: linear-gradient(180deg, rgba(16,42,80,.97), rgba(8,22,46,.98)); }
+body.season-winter .scorebar { background: rgba(6,20,44,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* home: icy title glow + snow caps on the game cards */
+body.season-winter .hm-head h1 { text-shadow: 0 0 26px rgba(150,205,255,.35), 0 3px 0 rgba(2,16,40,.35); }
+body.theme-classic.season-winter .hm-head h1 { text-shadow: 0 0 26px rgba(150,205,255,.30); }
+/* the cap is a drippy melting-snow silhouette (our own inline SVG): an uneven
+   bottom edge with drips of different lengths, a white→pale-blue gradient, and
+   a drop-shadow that follows the drips. It spans the card's full width — the
+   card's own overflow: hidden + 20px radius clips it around the top corners.
+   Slimmer than the old 13px slab: body ≈5px, longest drip ≈16px, and the
+   card's centred icon/title sit well below it. (Dec 26, 2026 — Matt: the old
+   cap "doesn't really look like frost or drippy melting snow.") */
+body.season-winter .hm-card::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; width: auto; height: 19px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 20%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%270%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23ffffff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23d7ecff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%27url(%23g)%27 d=%27M0 0H300V5C294 5 293 11 287 11C281 11 280 5 270 5C262 5 261 15 254 15C247 15 246 5 236 5C228 5 227 9 221 9C215 9 214 5 205 5C196 5 195 13 188 13C181 13 180 5 170 5C162 5 161 8 155 8C149 8 148 5 139 5C130 5 129 17 122 17C115 17 114 5 104 5C96 5 95 10 89 10C83 10 82 5 73 5C64 5 63 14 56 14C49 14 48 5 38 5C30 5 29 9 23 9C17 9 16 5 8 5C4 5 2 5 0 5Z%27/%3E%3C/svg%3E") top left / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(150,195,240,.35));
+  pointer-events: none;
+}
+body.theme-classic.season-winter .hm-card { background: linear-gradient(180deg, #22345c, #16233f); border-color: rgba(168,208,248,.40); }
+body.theme-classic.season-winter .hm-card::before { display: none; } /* the snow cap takes the top edge over from the accent stripe */
+body.theme-classic.season-winter .hm-card::after { display: block; }
+/* icy rings on the Classic medallions */
+body.theme-classic.season-winter .hm-card .ic, body.theme-classic.season-winter .hm-act .ic {
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 0 0 3px rgba(165,215,255,.55), 0 0 16px rgba(140,200,255,.45), 0 4px 10px rgba(0,0,0,.35);
+}
+
+/* ---------- 🐾 COZY CATS ---------- */
+body.season-cats {
+  --panel: rgba(146,94,32,.08); --panel-2: rgba(146,94,32,.15); --line: rgba(146,94,32,.38);
+  --text: #4a2f1d; --muted: rgba(74,47,29,.68);
+  --pink: #e07840; --yellow: #f2b138; --cyan: #5f9e8c; --green: #7ba05b; --orange: #e08a3c; --purple: #b08850; --red: #c65b4e; --blue: #6b8cae;
+  background:
+    radial-gradient(900px 620px at 14% -4%, #ffe9c2, transparent 60%),
+    radial-gradient(820px 620px at 104% 106%, #f4cc92, transparent 55%),
+    linear-gradient(160deg, #fdf3e1, #f3ddba);
+  color: var(--text);
+}
+/* a faint trail of paw prints across the room */
+body.season-cats::before {
+  opacity: .55;
+  background-image:
+    radial-gradient(ellipse 13px 10px at 32px 38px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 17px 23px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 27px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 38px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 48px 23px, rgba(190,130,70,.17) 96%, transparent);
+  background-size: 120px 120px; background-position: 10px 16px;
+}
+body.theme-classic.season-cats {
+  --gold: #c07f2e; --gold-2: #a5661f; --line: rgba(146,94,32,.40);
+  --panel: rgba(146,94,32,.07); --panel-2: rgba(146,94,32,.13);
+  --text: #4a2f1d; --muted: rgba(74,47,29,.68);
+  background:
+    radial-gradient(1000px 640px at 50% -10%, rgba(242,177,56,.20), transparent 60%),
+    radial-gradient(820px 620px at 104% 106%, rgba(224,138,60,.20), transparent 55%),
+    linear-gradient(180deg, #fdf3e1, #f1dcba);
+}
+body.theme-classic.season-cats::before { display: block; opacity: .55;
+  background-image:
+    radial-gradient(ellipse 13px 10px at 32px 38px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 17px 23px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 27px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 5px at 38px 15px, rgba(190,130,70,.17) 96%, transparent),
+    radial-gradient(circle 4.6px at 48px 23px, rgba(190,130,70,.17) 96%, transparent);
+  background-size: 120px 120px; background-position: 10px 16px;
+}
+body.season-cats .topbar { background: rgba(255,246,230,.82); border-bottom: 1px solid rgba(146,94,32,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+body.theme-classic.season-cats .topbar { background: rgba(255,246,230,.85); }
+body.season-cats .brand span b { color: #c07f2e; }
+body.season-cats .panel { background: rgba(255,250,238,.78); border-color: rgba(146,94,32,.35); }
+body.season-cats .modal { background: linear-gradient(165deg, #fff8ec, #fbeed3); color: var(--text); }
+body.season-cats .modal .problems { background: rgba(146,94,32,.12); color: #7a2e22; }
+body.season-cats .menu { background: linear-gradient(180deg, #fff6e6, #f7e3c0); color: var(--text); }
+body.season-cats .mi { color: var(--text); background: rgba(146,94,32,.10); }
+body.season-cats .mi:hover { background: rgba(146,94,32,.20); }
+body.season-cats .lk { color: var(--text); background: rgba(146,94,32,.10); }
+body.season-cats .input, body.season-cats select.input, body.season-cats textarea.input { background: rgba(255,255,255,.65); color: var(--text); border-color: rgba(146,94,32,.4); }
+body.season-cats select.input option { background: #fdf3e3; color: var(--text); }
+body.season-cats .btn { background: #e8a34f; color: #42260d; box-shadow: 0 5px 0 rgba(120,72,20,.30); }
+body.season-cats .icon-btn { color: var(--text); }
+body.season-cats .count-pick button { color: var(--text); }
+body.season-cats .scorebar { background: rgba(146,94,32,.12); }
+body.season-cats .toast { color: #fff; }
+body.theme-classic.season-cats .toast { background: var(--gold); color: #2a1a05; }
+body.theme-classic.season-cats .btn { border-color: rgba(146,94,32,.4); }
+body.theme-classic.season-cats .btn.cyan { background: #7d5a33; color: #fdf3e3; }
+body.theme-classic.season-cats :is(.btn.green, .btn.red) { color: #fff; }
+/* home: cream cards, warm names, a ball of yarn by the title, paws on the labels */
+body.season-cats .hm-head { position: relative; }
+body.season-cats .hm-head::after { content: '🧶'; position: absolute; right: 5%; top: 2px; font-size: clamp(28px, 5vh, 46px); transform: rotate(12deg); filter: drop-shadow(0 4px 6px rgba(120,72,20,.3)); }
+body.season-cats .hm-head h1 { text-shadow: 0 3px 0 rgba(146,94,32,.18); }
+body.season-cats .hm-head h1 .w1 { color: #d97b2f; } body.season-cats .hm-head h1 .w2 { color: #7ba05b; } body.season-cats .hm-head h1 .w3 { color: #c65b4e; }
+body.theme-classic.season-cats .hm-head h1 :is(.w1, .w2) { color: var(--text); } body.theme-classic.season-cats .hm-head h1 .w3 { color: #c07f2e; }
+body.season-cats .hm-label { border-left-color: #e08a3c; }
+body.season-cats .hm-label b::after { content: ' 🐾'; font-size: .85em; }
+body.season-cats .hm-card { background: linear-gradient(160deg, #fff6e6, #f9e7c6); color: var(--text); box-shadow: 0 5px 0 rgba(146,94,32,.25), 0 12px 24px rgba(120,72,20,.18); }
+body.season-cats .hm-card::after { background: rgba(224,150,60,.16); }
+body.season-cats .hm-card b { text-shadow: none; color: color-mix(in srgb, var(--a) 52%, #4a2f1d); }
+body.season-cats .hm-card small { color: rgba(74,47,29,.78); opacity: 1; }
+body.season-cats .hm-act { background: rgba(255,250,238,.72); color: var(--text); }
+body.season-cats .hm-teams { background: rgba(146,94,32,.12); }
+body.season-cats .hm-teams .edit { background: rgba(255,255,255,.55); }
+body.theme-classic.season-cats .hm-card, body.theme-classic.season-cats .hm-act { background: linear-gradient(180deg, #fffaf0, #fbeed3); border-color: rgba(146,94,32,.42); box-shadow: 0 10px 24px rgba(120,72,20,.16); }
+body.theme-classic.season-cats .hm-card b, body.theme-classic.season-cats .hm-act b { color: color-mix(in srgb, var(--acc) 42%, #4a2f1d); }
+body.theme-classic.season-cats .hm-card small, body.theme-classic.season-cats .hm-act small { color: rgba(74,47,29,.78); }
+body.theme-classic.season-cats .hm-card .ic, body.theme-classic.season-cats .hm-act .ic { box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 4px 10px rgba(120,72,20,.25); }
+body.theme-classic.season-cats .hm-teams { background: rgba(255,250,238,.6); }
+body.theme-classic.season-cats .hm-teams .edit { background: transparent; }
+
+/* ---------- Calm / reduced motion: every seasonal animation settles ---------- */
+body.motion-calm .topbar::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  body.season-winter .topbar::before { animation: none !important; }
+}
+/* =====================================================================
+   ❄️ SEASONAL THEMES END
+   ===================================================================== */
+
 /* =====================================================================
    💌 KINDNESS CARDS (Prompt Studio) — fillable card stack, kindness.js
-   Decluttered layout (Dec 26, 2026, Matt's ask): slim header row with the
-   pager, one slim For row, small idea chips, compact Pen/Type toggle —
-   so the writing canvas takes most of the card.
    ===================================================================== */
-.kc-card { position: relative; background: #fffdf5; color: #2b2b2b; border-radius: 22px; padding: clamp(12px, 2.2vh, 22px) clamp(16px, 3vw, 44px); box-shadow: 0 10px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.3); text-align: left; display: flex; flex-direction: column; gap: 8px; }
+/* 🧹 DECLUTTER (Dec 26, 2026 — Matt's phone screenshot: the card chrome ate
+   the writing space). The canvas is now the dominant element: the whole
+   Prompt Studio setup fills the screen height in cards mode, the card
+   flexes, and the ink area takes every leftover pixel (flex: 1) instead of
+   its old fixed clamp(170px, 28vh, 280px). Everything above it compacted:
+   small header row with the pager on its right, the for-field on one slim
+   row, small idea chips, and a compact segmented Pen/Type toggle sharing
+   the words-label row. Clear ink moved out of the card into the bottom
+   bar. Layout only — every control keeps its id and behaviour.
+   🧱 CONTAINMENT FIX (Dec 26, 2026, later — Matt's iPhone screenshot):
+   height: 100% on the setup was a FIXED height. On a short portrait phone
+   the card's rows (44px tap floors, three rows of chips, the ink area's
+   190px minimum) add up to more than that fixed height, and a flex column
+   keeps its height — so the words row and the ink area spilled out of the
+   white panel and landed on the bottom bar. The setup is now min-height:
+   100% (margin-bottom: 0 so the fit is exact): the chain still fills the
+   screen when the content is short (smartboard), but when the rows need
+   more room the setup GROWS and #screen scrolls — rows can never overlap.
+   The ink area / textarea floor drops 190px → 150px so the canvas flexes
+   further before the page needs to scroll. */
+.setup.ps:has(> #kcMount) { min-height: 100%; margin-bottom: 0; }
+#kcMount { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.kc-card { position: relative; background: #fffdf5; color: #2b2b2b; border-radius: 22px; padding: clamp(12px, 2vh, 20px) clamp(14px, 2.6vw, 34px); box-shadow: 0 10px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.3); text-align: left; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
 .kc-card.kc-flip { animation: psFlip .45s ease-out; }
-.kc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.kc-label { font-size: clamp(15px, 2.2vh, 20px); font-weight: 800; }
-.kc-pager { display: flex; align-items: center; gap: 6px; }
-.kc-pg { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); min-width: 92px; text-align: center; }
+.kc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kc-label { font-size: clamp(15px, 2.2vh, 20px); font-weight: 800; text-align: left; }
+.kc-pager { display: inline-flex; align-items: center; gap: 6px; }
+.kc-pg { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); min-width: 84px; text-align: center; }
+.kc-pgbtn { padding: 3px 11px; }
 .kc-forrow { display: flex; align-items: center; gap: 10px; }
+.kc-flabel { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); margin-top: 2px; }
 .kc-forrow .kc-flabel { margin-top: 0; white-space: nowrap; }
-.kc-flabel { font-weight: 700; font-size: clamp(13px, 1.9vh, 16px); margin-top: 4px; }
-.kc-to { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-size: clamp(15px, 2.2vh, 20px); padding: 8px 12px; }
-.kc-words { width: 100%; box-sizing: border-box; font-size: clamp(16px, 2.4vh, 22px); padding: 10px 12px; line-height: 1.45; height: clamp(260px, 46vh, 560px); resize: none; }
-/* ✒️ Pen ink on the card: the kind-words area is a canvas the smartboard pen writes
-   on, Whiteboard-style. The canvas itself takes every pointer event — no overlay
-   sits above it — and touch-action: none keeps pen strokes from scrolling. */
-.kc-words-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.kc-to { flex: 1; min-width: 0; width: auto; box-sizing: border-box; font-size: clamp(15px, 2.2vh, 19px); padding: 8px 12px; }
+.kc-card .kc-words { width: 100%; box-sizing: border-box; font-size: clamp(16px, 2.4vh, 21px); padding: 12px 14px; line-height: 1.45; flex: 1; min-height: 150px; resize: none; }
+.kc-words-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 0; }
 .kc-words-head .kc-flabel { margin-top: 0; }
-.kc-modes { display: inline-flex; gap: 6px; }
-.kc-mode { border: 2px solid rgba(0,0,0,.18); background: #fff; color: #2b2b2b; border-radius: 999px; padding: 4px 12px; font-size: clamp(13px, 1.8vh, 16px); font-weight: 700; cursor: pointer; }
-.kc-mode.on { background: #2b50c8; border-color: #2b50c8; color: #fff; }
-.kc-inkwrap { position: relative; height: clamp(260px, 46vh, 560px); border: 2px solid rgba(0,0,0,.12); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
+.kc-modes { display: inline-flex; gap: 0; }
+.kc-mode { border: 2px solid rgba(0,0,0,.18); background: #fff; color: #2b2b2b; padding: 4px 13px; font-size: clamp(12.5px, 1.8vh, 15px); font-weight: 700; cursor: pointer; border-radius: 0; margin-left: -2px; }
+.kc-mode:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.kc-mode:last-child { border-radius: 0 999px 999px 0; }
+.kc-mode.on { background: #2b50c8; border-color: #2b50c8; color: #fff; position: relative; z-index: 1; }
+.kc-inkwrap { position: relative; flex: 1; min-height: 150px; border: 2px solid rgba(0,0,0,.14); border-radius: 12px; background: #fffef9 repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(43,80,200,.14) 33px, rgba(43,80,200,.14) 34px); overflow: hidden; }
 .kc-inkwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
-.kc-inkhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(43,43,43,.38); font-size: clamp(15px, 2.4vh, 22px); font-weight: 600; }
-.kc-inkbar { display: flex; justify-content: flex-end; }
+.kc-inkhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(43,43,43,.38); font-size: clamp(16px, 2.4vh, 22px); font-weight: 600; }
+.kc-inkbar { display: inline-flex; }
 .kc-inkwrap[hidden], .kc-inkbar[hidden], .kc-words[hidden] { display: none; }
-.kc-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.kc-ideas-label { font-size: clamp(12px, 1.7vh, 14px); opacity: .75; font-weight: 600; }
-.kc-chip { border: 2px solid rgba(0,0,0,.18); background: #fff3f8; color: #2b2b2b; border-radius: 999px; padding: 3px 10px; font-size: clamp(12px, 1.7vh, 15px); font-weight: 600; cursor: pointer; }
+.kc-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: clamp(15px, 2.1vh, 18px); }
+.kc-ideas-label { font-size: .9em; opacity: .75; font-weight: 600; }
+.kc-chip { border: 1.5px solid rgba(0,0,0,.18); background: #fff3f8; color: #2b2b2b; border-radius: 999px; padding: 4px 10px; font-size: .85em; font-weight: 600; cursor: pointer; }
 .kc-chip:hover { border-color: #e75480; }
-.kc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.kc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.kc-bar-right { display: inline-flex; align-items: center; gap: 10px; }
+/* narrow screens: chips shrink a touch more so the ideas stay within two rows */
+@media (max-width: 560px) {
+  .kc-chip { font-size: .78em; padding: 3px 8px; }
+  .kc-card { padding: 12px 12px; gap: 7px; }
+}
+
+/* =====================================================================
+   🧹 UI SCRUB (Dec 26, 2026) — touch floors, tablet + phone fit, polish.
+   Presentation only: no mechanics, no layout redesign. Appended last so
+   these rules win at equal specificity. Floors are MINIMUMS — controls
+   that were already bigger keep their size. The smartboard look is
+   unchanged except for the focus ring, selection colour and slimmer
+   scrollbars, which read as polish at any size.
+   ===================================================================== */
+
+/* ---- touch floors (all sizes) ---- */
+.btn { min-height: 48px; }
+.btn.sm { min-height: 44px; }
+.input, select.input, textarea.input { min-height: 44px; }
+.tab { min-height: 48px; }
+.ps-tab { min-height: 44px; }
+.mi { min-height: 44px; }
+.hm-tool { min-height: 44px; }
+.hm-teams { min-height: 44px; }
+.kc-chip { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+.link-btn { min-height: 40px; display: inline-flex; align-items: center; }
+.team-chip.adj button { width: 30px; height: 26px; }
+.tm-step { height: clamp(40px, 4.4vh, 44px); }
+.cw-opts button { padding-top: 12px; padding-bottom: 12px; }
+.wb-color { width: 44px; height: 44px; }
+.wb-size { height: 44px; }
+.wb-btn { min-height: 44px; }
+.mode-pick .mode { min-height: 44px; }
+.cw-nav { min-width: 40px; min-height: 40px; }
+
+/* ---- polish: visible keyboard focus, friendly selection, slim scrollbars ---- */
+button:focus-visible, a:focus-visible, .btn:focus-visible, .tab:focus-visible,
+.ps-tab:focus-visible, .mi:focus-visible, .kc-chip:focus-visible,
+.input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--cyan); outline-offset: 2px;
+}
+::selection { background: rgba(255, 210, 63, .4); }
+#screen, .scorebar, .menu, .cw-clues { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+#screen::-webkit-scrollbar, .scorebar::-webkit-scrollbar, .menu::-webkit-scrollbar, .cw-clues::-webkit-scrollbar { width: 10px; height: 10px; }
+#screen::-webkit-scrollbar-thumb, .scorebar::-webkit-scrollbar-thumb, .menu::-webkit-scrollbar-thumb, .cw-clues::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+#screen::-webkit-scrollbar-track, .scorebar::-webkit-scrollbar-track, .menu::-webkit-scrollbar-track, .cw-clues::-webkit-scrollbar-track { background: transparent; }
+.gf-menu { min-width: min(300px, 86vw); }
+
+/* ---- tablets: the top bar breathes before it crowds ---- */
+@media (max-width: 900px) {
+  .brand { font-size: 20px; }
+  .brand.logo { width: 34px; height: 34px; }
+  .topbar { padding: 10px 16px; }
+  #screen { padding: 18px 20px; }
+}
+
+/* ---- small screens, any height: whiteboard + Hot Seat floors ---- */
+@media (max-width: 760px) {
+  .wb-color { width: 40px; height: 40px; }
+  .wb-size { height: 44px; }
+  .wb-btn { min-height: 44px; }
+  .wb-menu-btn { height: 44px; }
+  .hs-life { height: 44px; }
+}
+
+/* ---- portrait phones: everything reachable at thumb size ---- */
+@media (max-width: 760px) and (min-height: 501px) {
+  .fs-btn, .nav-arrow { width: 44px; height: 44px; }
+  .menu-btn { min-height: 44px; }
+  .judge.jt button { width: 44px; height: 44px; }
+  .clue-x { width: 44px; height: 44px; }
+  .cw-nav { width: 40px; height: 40px; }
+  .award.tpick { padding: 10px 14px; font-size: 16px; }
+  .cw-keys button { height: 44px !important; }
+  .demo-row { grid-template-columns: 1fr; gap: 10px; }
+  .demo-row .btn { justify-self: stretch; }
+}
+
+/* ---- short screens (phones sideways): compact floors so games still fit ---- */
+@media (max-height: 500px) {
+  .btn { min-height: 40px; }
+  .btn.sm { min-height: 36px; }
+  .wg.input { min-height: 36px; }
+  .letters.qwerty button { height: 32px; }
+  .wg-kb .k { height: 38px; }
+  .cw-nav { width: 36px; height: 36px; }
+  .letters.qwerty.cw-keys button { height: 30px !important; }
+  .judge.jt button { width: 38px; height: 36px; }
+  .clue-x { width: 40px; height: 40px; }
+  .fs-btn, .nav-arrow { width: 40px; height: 40px; }
+  .menu-btn { min-height: 40px; }
+}
+/* =====================================================================
+   🧹 UI SCRUB END
+   ===================================================================== */
+
+/* =====================================================================
+   📱 HEADER OVERLAP FIX + 💌 KINDNESS ROUND 3 (Dec 26, 2026)
+   =====================================================================
+   HEADER: Matt's phone screenshot — on the Editor / Teams / Settings
+   screens the gold "Done ✓" button (a .btn inside #topActions, gold in
+   Classic) slid UNDER the 🔊 sound and ⛶ fullscreen buttons, garbling
+   its label. Root cause: at phone widths the topbar's fixed chrome
+   (brand, nav, sound, fullscreen, menu) leaves ~25px for #topActions;
+   the container may shrink (min-width: 0) but its child button cannot
+   (min-width: auto = its full label), so the button overflowed its box
+   to the right and the later header buttons painted over it. Fix: when
+   #topActions holds an actual button, it drops to its own full-width
+   row under the header on narrow screens — nothing overlaps, nothing
+   is hidden, every control stays reachable. Game bars (title + turn
+   pill, no button) are untouched and keep today's single row. */
+@media (max-width: 900px) {
+  .topbar:has(#topActions > button) { flex-wrap: wrap; row-gap: 6px; }
+  .topbar:has(#topActions > button) #topActions { order: 10; flex: 1 1 100%; justify-content: flex-end; }
+}
+/* the toast is a notification, never a control: let taps pass through it
+   so it can never sit on a header button and swallow the tap */
+.toast { pointer-events: none; }
+
+/* 💌 KINDNESS CARDS ROUND 3 — more room to write (Matt, Dec 26, 2026).
+   The idea chips now hide behind their "Need an idea?" toggle (kindness.js),
+   so the row costs one slim toggle instead of up to three rows of chips.
+   The rest is chrome tightening: smaller Prompt Studio heading in cards
+   mode, tighter setup gaps, slimmer card padding/gaps, and the pager
+   buttons join the chips and Pen/Type toggle as Kindness Cards' own 36px
+   compact controls (the scrub's deliberate compact floor for this card)
+   instead of the generic 44px .btn.sm floor. The containment fix from
+   v20261226-2137 is untouched: min-height chain, in-flow rows, the page
+   scrolls rather than anything overlapping. */
+.setup.ps:has(> #kcMount) { gap: 8px; }
+.setup.ps:has(> #kcMount) h1 { font-size: clamp(24px, 3.6vh, 36px); }
+.kc-card { padding: clamp(10px, 1.5vh, 16px) clamp(14px, 2.6vw, 34px); gap: 6px; }
+.kc-pager .kc-pgbtn { min-height: 36px; }
+.kc-mode { padding-top: 3px; padding-bottom: 3px; }
+.kc-bar { margin-top: 8px; }
+.kc-ideas-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 4px 12px; border: 1.5px dashed rgba(0,0,0,.22); background: rgba(255,243,248,.55); color: #2b2b2b; border-radius: 999px; font-size: .88em; font-weight: 700; cursor: pointer; }
+.kc-ideas-toggle:hover { border-color: #e75480; }
+.kc-ideas-caret { font-size: .85em; transition: transform .18s; }
+.kc-ideas-toggle.open .kc-ideas-caret { transform: rotate(180deg); }
+.kc-ideas-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 260px; }
+.kc-ideas-chips[hidden] { display: none; }

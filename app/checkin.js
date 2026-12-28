@@ -101,7 +101,11 @@ App.screens.checkin = (el) => {
     </div>`;
   const wheel = $('#ciRot', el);
   const acts = (h, hs = {}) => { $('#ciActs', el).innerHTML = h; Object.entries(hs).forEach(([id, fn]) => { const b = $('#' + id, el); if (b) b.onclick = fn; }); };
-  const pickQ = s => { const opts = s.q.filter(q => q !== lastQ[s.k]); const q = opts[Math.floor(Math.random() * opts.length)]; lastQ[s.k] = q; return q; };
+  // 🔁 no-repeat cycle (same App.cycles system as the question games): each slice's
+  // questions are dealt without repeats — across sessions too — until that slice's
+  // pool runs out, then a fresh shuffled cycle begins. Settings → Reset all question
+  // cycles covers check-ins as well, since it's the same storage.
+  const pickQ = s => { const q = Cycles.draw('checkin', s.k, s.q, 1)[0]; lastQ[s.k] = q; return q; };
   function idle() {
     acts(`<button class="btn lg pink ci-btn" id="ciSpin">🎡 Spin</button>`, { ciSpin: spin });
   }

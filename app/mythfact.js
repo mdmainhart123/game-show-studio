@@ -18,7 +18,7 @@ App.screens.mythSetup = (el) => {
         <div class="field-row">
           <label class="field"><span>How to play</span><select class="input" id="mfMode">
             <option value="teams">${d.teams.length > 1 ? 'Teams take turns (with points)' : `${esc(d.teams[0]?.name || 'Group')} (with points)`}</option>
-            <option value="all">Everyone together — just for fun</option></select></label>
+            <option value="all" selected>Everyone together — just for fun</option></select></label>
           <label class="field"><span>How many?</span><select class="input" id="mfN">
             ${[10, 15, 20].map(n => `<option value="${n}" ${n === (s.mfN || 10) ? 'selected' : ''}>${n} statements</option>`).join('')}
             <option value="0" ${s.mfN === 0 ? 'selected' : ''}>All of them</option></select></label>

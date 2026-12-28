@@ -4,7 +4,11 @@
 // Built-in prompts live in activities-data.js.
 App.screens.prompts = (el) => {
   const A = window.GS_ACTIVITIES, d = App.data, s = d.settings;
-  let kind = ['journal', 'cards'].includes(s.psKind) ? s.psKind : 'letters';
+  // Prompt Studio always opens on 💌 Letters (Matt, Dec 26, 2026): the tab
+  // last used is still saved by save() below, but it is no longer restored on
+  // entry — fresh visits and return visits alike land on Letters, and
+  // switching tabs within a visit works exactly as before.
+  let kind = 'letters';
   let kcCleanup = null;
   let cat = s.psCat || 'any', prompt = null, timerId, left = 0, total = 0, spinning = false, spinT;
   const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -21,7 +25,7 @@ App.screens.prompts = (el) => {
         if (m) x.prompts.forEach(p => { if (!m.prompts.includes(p)) m.prompts.push(p); });
         else base.push({ id: 'my-' + norm(x.name).replace(/ /g, '-'), icon: x.icon || '⭐', name: x.name, greet: x.greet || 'Dear ________,', prompts: [...x.prompts], mine: true });
       });
-      CATS[k] = base.filter(c => c.prompts.length && !c.parked);   // parked packages (e.g. Christmas, Dec 26, 2026) stay in the data but out of the picker/rotation until their flag is removed
+      CATS[k] = base.filter(c => c.prompts.length && !c.parked);   // 🅿️ parked sets (activities-data.js) stay stored but unoffered — restore = remove the flag
     }
   }
   buildCats();
@@ -259,6 +263,8 @@ App.screens.prompts = (el) => {
   // cards mode has no prompt pool to pick from (CATS only holds letters/journal) —
   // pick() unguarded here threw on any return visit with psKind='cards' saved,
   // leaving the whole Prompt Studio screen blank (Dec 23, 2026, Matt's board).
+  // Entry now always starts on Letters (above), but the guard stays: kind can
+  // never be 'cards' at this line, and pick() must never run against cards.
   if (kind !== 'cards') pick();
   draw();
   return () => { if (kcCleanup) { kcCleanup(); kcCleanup = null; } clearInterval(timerId); clearTimeout(spinT); document.removeEventListener('click', closeMenus); document.removeEventListener('keydown', onKey); };

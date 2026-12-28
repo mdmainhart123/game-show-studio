@@ -59,16 +59,26 @@ App.screens.whiteboard = (el) => {
     if (!r.width || !r.height) return;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     WB.aspect = r.height / r.width;
+    rect = cv.getBoundingClientRect();   // keep the cached board position fresh for pen input
     redraw();
   };
+  // Strokes render as smooth midpoint-quadratic curves, not straight segments, so live ink,
+  // page flips, undo, resize redraws and the PDF export all draw the same path. `from` is the
+  // index of the last point already inked: drawing resumes at the midpoint just before it,
+  // curves through each newer point, and ends with a short straight tail to the newest point
+  // (the next draw overdraws that tail with the finished curve — same colour/width/round caps).
   const line = (ctx, W, H, st, from) => {
     const k = W / 1000;   // pen sizes scale with the board
     ctx.strokeStyle = st.erase ? '#ffffff' : st.color; ctx.lineWidth = (st.erase ? Math.max(st.size * 3, 18) : st.size) * k;
     ctx.lineCap = ctx.lineJoin = 'round';
-    const p = st.pts;
-    if (p.length === 1) { ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(p[0][0] * W, p[0][1] * H, ctx.lineWidth / 2, 0, 7); ctx.fill(); return; }
-    ctx.beginPath(); const a = Math.max(0, from - 1); ctx.moveTo(p[a][0] * W, p[a][1] * H);
-    for (let i = a + 1; i < p.length; i++) ctx.lineTo(p[i][0] * W, p[i][1] * H);
+    const p = st.pts, n = p.length;
+    if (n === 1) { ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(p[0][0] * W, p[0][1] * H, ctx.lineWidth / 2, 0, 7); ctx.fill(); return; }
+    const X = i => p[i][0] * W, Y = i => p[i][1] * H;
+    const MX = i => (p[i][0] + p[i + 1][0]) / 2 * W, MY = i => (p[i][1] + p[i + 1][1]) / 2 * H;
+    ctx.beginPath();
+    if (from <= 0) ctx.moveTo(X(0), Y(0)); else ctx.moveTo(MX(from - 1), MY(from - 1));
+    for (let i = Math.max(1, from); i < n - 1; i++) ctx.quadraticCurveTo(X(i), Y(i), MX(i), MY(i));
+    ctx.lineTo(X(n - 1), Y(n - 1));
     ctx.stroke();
   };
   const paintPage = (ctx, W, H, page) => { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); page.forEach(st => line(ctx, W, H, st, 0)); };
@@ -81,15 +91,36 @@ App.screens.whiteboard = (el) => {
     nextB.disabled = WB.at >= n - 1;
     delB.disabled = n === 1 && !strokes().length;
   }
-  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  let cur = null;
+  // Pen input, built to keep up with a smartboard pen: browsers drop most pen samples
+  // between frames, so pointermove asks for them back with getCoalescedEvents(); positions
+  // use the board rect cached at pointerdown (refreshed by fit) instead of a layout read per
+  // event; and painting happens once per animation frame, not once per event.
+  let rect = null;
+  const pos = (cx, cy) => { const r = rect || cv.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; };
+  let cur = null, drawnTo = 0, rafId = 0;
+  const flush = () => {
+    rafId = 0;
+    if (cur && cur.pts.length - 1 > drawnTo) { line(g, cv.width, cv.height, cur, drawnTo); drawnTo = cur.pts.length - 1; }
+  };
+  const queueDraw = () => { if (!rafId) rafId = requestAnimationFrame(flush); };
   cv.onpointerdown = e => {
     if (!$('#wbFinBox', el).hidden) return;
     e.preventDefault(); cv.setPointerCapture(e.pointerId);
-    cur = { color: pen.color, size: pen.size, erase: pen.erase, pts: [pos(e)] }; strokes().push(cur); line(g, cv.width, cv.height, cur, 0); pager();
+    rect = cv.getBoundingClientRect();
+    cur = { color: pen.color, size: pen.size, erase: pen.erase, pts: [pos(e.clientX, e.clientY)] }; strokes().push(cur); drawnTo = 0; line(g, cv.width, cv.height, cur, 0); pager();
   };
-  cv.onpointermove = e => { if (!cur) return; e.preventDefault(); cur.pts.push(pos(e)); line(g, cv.width, cv.height, cur, cur.pts.length - 1); };
-  cv.onpointerup = cv.onpointercancel = () => { cur = null; };
+  cv.onpointermove = e => {
+    if (!cur) return; e.preventDefault();
+    let evs = [e];
+    if (e.getCoalescedEvents) { const c = e.getCoalescedEvents(); if (c && c.length) evs = c; }
+    for (const ev of evs) cur.pts.push(pos(ev.clientX, ev.clientY));
+    queueDraw();
+  };
+  cv.onpointerup = cv.onpointercancel = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (cur && cur.pts.length - 1 > drawnTo) { line(g, cv.width, cv.height, cur, drawnTo); drawnTo = cur.pts.length - 1; }
+    cur = null;
+  };
 
   // the Options menu — same as Draw It
   const menu = $('#wbMenu', el), mbtn = $('#wbMenuBtn', el);
@@ -176,7 +207,7 @@ App.screens.whiteboard = (el) => {
   document.addEventListener('fullscreenchange', onFs); window.addEventListener('resize', onFs);
   place();
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
-  return () => { document.removeEventListener('fullscreenchange', onFs); window.removeEventListener('resize', onFs); tr.remove(); ro.disconnect(); document.body.classList.remove('wb-drawing'); document.removeEventListener('keydown', onKey); document.removeEventListener('click', closeMenu); };
+  return () => { if (rafId) cancelAnimationFrame(rafId); document.removeEventListener('fullscreenchange', onFs); window.removeEventListener('resize', onFs); tr.remove(); ro.disconnect(); document.body.classList.remove('wb-drawing'); document.removeEventListener('keydown', onKey); document.removeEventListener('click', closeMenu); };
 };
 
 // A small PDF writer: one landscape letter page per board page, each holding a JPEG of the board.
