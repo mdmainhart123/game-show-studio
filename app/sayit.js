@@ -63,7 +63,7 @@ App.screens.sayitPlay = (el, opts) => {
   const sayPool = GameFiles.pick('draw').filter(w => opts.level === 'mix' || w.level === opts.level);
   const cycleKey = (GameFiles.chosen('draw') || 'everything') + '|' + opts.level;
   let deck = Cycles.order('sayit', cycleKey, sayPool); // 🔁 unplayed words (across sessions) first
-  let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, got = [];
+  let wi = -1, word, turn = 0, turnsDone = 0, phase, timerId, left, paused = false, peekT, got = [], repeekT = null, repeekShown = false;
   const totalTurns = teamsMode ? opts.rounds * teams.length : Infinity;
   const team = () => teams[turn % teams.length];
 
@@ -76,7 +76,7 @@ App.screens.sayitPlay = (el, opts) => {
 
   el.innerHTML = `
     <div class="dr si">
-      <div class="dr-top"><span class="dr-count" id="sCount"></span><div class="spacer"></div><span class="pill si-left" id="sLeft"></span><span class="pill si-tally" id="sTally"></span></div>
+      <div class="dr-top"><span class="dr-count" id="sCount"></span><div class="spacer"></div><span class="pill si-left" id="sLeft"></span><span class="pill si-tally" id="sTally"></span><button class="btn sm ghost si-repeek" id="sRepeek" hidden>👀 Peek again</button></div>
       <div class="dr-card" id="sCard"></div>
       <div class="dr-msg" id="sMsg"></div>
       <div class="wh-actions dr-actions" id="sActs"></div>
@@ -84,12 +84,49 @@ App.screens.sayitPlay = (el, opts) => {
   const card = html => { $('#sCard', el).innerHTML = html; };
   const msg = html => { $('#sMsg', el).innerHTML = html; };
   const acts = (html, hs = {}) => { $('#sActs', el).innerHTML = html; Object.entries(hs).forEach(([id, fn]) => { const b = $('#' + id, el); if (b) b.onclick = fn; }); };
-  const stop = () => { clearInterval(timerId); clearTimeout(peekT); };
+  const stop = () => { clearInterval(timerId); clearTimeout(peekT); clearTimeout(repeekT); repeekT = null; repeekShown = false; };
   const leftPill = on => { const p = $('#sLeft', el); if (p) p.textContent = on && opts.time ? `⏸ ${Math.ceil(left)}s left` : ''; };
   const tally = () => { $('#sTally', el).textContent = phase === 'ready' || phase === 'over' ? '' : `✓ ${got.length} word${got.length === 1 ? '' : 's'} this turn`; };
   const badge = () => teamsMode ? `<span class="dr-team" style="--tc:${team().color}">${esc(team().name)}</span>` : '';
   const clock = () => opts.time ? RingClock.html('sClock', left) : '';
   const liveCard = on => { const c = $('#sCard', el); c.classList.toggle('si-live', on); if (teamsMode) c.style.setProperty('--tc', team().color); };
+  // 👀 Peek again lives in the top bar, and only while describing (phase 'say')
+  const repeekUI = () => { const b = $('#sRepeek', el); if (b) b.hidden = phase !== 'say'; };
+  // the peek card, shared by the first peek and Peek again (countdown = the timed first look)
+  const peekCardHTML = countdown => {
+    const extra = sayExtra(word);
+    return `<div class="si-peek">
+      <div class="si-label">Your word</div>
+      <div class="si-word" style="--len:${word.word.length}">${esc(word.word)}</div>
+      <div class="si-rule-line">🚫 Don't say any word above${extra.length ? ', or these:' : '.'}</div>
+      ${extra.length ? `<div class="si-chips">${extra.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
+      ${countdown ? `<div class="si-hide"><div class="si-hide-bar" style="animation-duration:5s"></div></div>
+      <div class="si-hide-txt" id="sHide">Hiding in 5…</div>` : `<div class="si-hide"><div class="si-hide-bar" style="animation-duration:3s"></div></div>
+      <div class="si-hide-txt">👀 Tap Peek again to hide sooner</div>`}
+    </div>`;
+  };
+  const sayCardHTML = () => `<div class="dr-ready">${badge()}<div class="dr-big"><span class="si-talk">🗣️</span> Describe it!</div>
+      ${opts.time ? clock() : `<div class="si-big-tally">✓ ${got.length}</div><div class="dr-sub">word${got.length === 1 ? '' : 's'} so far</div>`}</div>`;
+  // tap to re-read the word mid-turn: purely visual — never pauses the clock, hides itself in 3s.
+  // (Press-and-hold was tried first and dropped Dec 29: on Matt's board a long press pops the OS menu.)
+  const rpHide = () => {
+    clearTimeout(repeekT); repeekT = null;
+    if (!repeekShown) return;
+    repeekShown = false;
+    if (phase === 'say') { card(sayCardHTML()); if (opts.time) RingClock.set($('#sClock', el), left, opts.time, paused); }
+  };
+  const rpToggle = () => {
+    if (phase !== 'say') return;
+    if (repeekShown) { rpHide(); return; }
+    repeekShown = true;
+    card(peekCardHTML(false));
+    clearTimeout(repeekT); repeekT = setTimeout(rpHide, 3000);
+  };
+  const rpBtn = $('#sRepeek', el);
+  rpBtn.addEventListener('click', rpToggle);
+  // no long-press OS menu anywhere on this play screen (the button, the peek card, the actions)
+  const onCtx = e => { if (e.target.closest && e.target.closest('.si')) e.preventDefault(); };
+  el.addEventListener('contextmenu', onCtx);
 
   function setTurnUI() {
     if (!teamsMode) return;
@@ -107,7 +144,7 @@ App.screens.sayitPlay = (el, opts) => {
 
   // 1. a new turn: the team picks a clue-giver
   function ready() {
-    stop(); phase = 'ready'; paused = false; got = []; liveCard(false); leftPill(false);
+    stop(); phase = 'ready'; paused = false; got = []; liveCard(false); leftPill(false); repeekUI();
     if (teamsMode && turnsDone >= totalTurns) { App.endGame("Say It, Don't Say It", 'sayitSetup'); return; }
     setTurnUI(); tally();
     $('#sCount', el).textContent = teamsMode ? `Turn ${turnsDone + 1} of ${totalTurns}` : `Turn ${turnsDone + 1}`;
@@ -120,7 +157,7 @@ App.screens.sayitPlay = (el, opts) => {
   }
   // 2. between words the clock is paused and the clue-giver peeks at the next one
   function between(flash) {
-    stop(); phase = 'peek'; nextWord(); tally(); liveCard(false);
+    stop(); phase = 'peek'; nextWord(); tally(); liveCard(false); repeekUI();
     card(`<div class="dr-ready">${flash ? `<div class="si-flash">${flash}</div>` : ''}
       <div class="dr-big">👀 Clue-giver only!</div>
       <div class="dr-sub">Everyone else, look away — then tap <b>Peek</b> to see the ${flash ? 'next' : 'first'} word.</div></div>`);
@@ -128,15 +165,8 @@ App.screens.sayitPlay = (el, opts) => {
     acts(`<button class="btn lg pink" id="sPeek">👀 Peek</button>`, { sPeek: peek });
   }
   function peek() {
-    const SECS = 5, extra = sayExtra(word);
-    card(`<div class="si-peek">
-      <div class="si-label">Your word</div>
-      <div class="si-word" style="--len:${word.word.length}">${esc(word.word)}</div>
-      <div class="si-rule-line">🚫 Don't say any word above${extra.length ? ', or these:' : '.'}</div>
-      ${extra.length ? `<div class="si-chips">${extra.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
-      <div class="si-hide"><div class="si-hide-bar" style="animation-duration:${SECS}s"></div></div>
-      <div class="si-hide-txt" id="sHide">Hiding in ${SECS}…</div>
-    </div>`);
+    const SECS = 5;
+    card(peekCardHTML(true));
     acts(`<button class="btn lg green" id="sReady">I'm ready — go! ▶</button>`, { sReady: say });
     let n = SECS;
     const tick = () => { n--; if (n > 0) { const h = $('#sHide', el); if (h) h.textContent = `Hiding in ${n}…`; peekT = setTimeout(tick, 1000); } else say(); };
@@ -144,9 +174,8 @@ App.screens.sayitPlay = (el, opts) => {
   }
   // 3. describing: the clock runs
   function say() {
-    stop(); phase = 'say'; msg(''); leftPill(false);
-    card(`<div class="dr-ready">${badge()}<div class="dr-big"><span class="si-talk">🗣️</span> Describe it!</div>
-      ${opts.time ? clock() : `<div class="si-big-tally">✓ ${got.length}</div><div class="dr-sub">word${got.length === 1 ? '' : 's'} so far</div>`}</div>`);
+    stop(); phase = 'say'; msg(''); leftPill(false); repeekUI();
+    card(sayCardHTML());
     liveCard(true);
     if (opts.time) RingClock.set($('#sClock', el), left, opts.time, paused);
     acts(`<button class="btn lg green" id="sGot">✓ Got it!${teamsMode ? ` <small>+${SAY_POINTS}</small>` : ''}</button>
@@ -169,7 +198,7 @@ App.screens.sayitPlay = (el, opts) => {
   const buzz = () => { const c = $('#sCard', el); c.classList.remove('si-buzz'); void c.offsetWidth; c.classList.add('si-buzz'); };
   // 4. time's up: show how they did, next team
   function turnOver(ended) {
-    stop(); phase = 'over'; liveCard(false); leftPill(false);
+    stop(); phase = 'over'; liveCard(false); leftPill(false); repeekUI();
     if (ended) Sfx.click(); else { Sfx.buzz(); setTimeout(buzz, 0); }
     const n = got.length;
     card(`<div class="dr-ready">${badge()}<div class="dr-big">${ended ? '⏹ Turn over!' : "⏰ Time's up!"}</div>
@@ -191,5 +220,5 @@ App.screens.sayitPlay = (el, opts) => {
   };
   document.addEventListener('keydown', onKey);
   ready();
-  return () => { stop(); document.removeEventListener('keydown', onKey); Scores.setActive(null); };
+  return () => { stop(); document.removeEventListener('keydown', onKey); el.removeEventListener('contextmenu', onCtx); Scores.setActive(null); };
 };

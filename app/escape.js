@@ -409,6 +409,15 @@ App.screens.escapePlay = (el, opts) => {
       h.style.left = Kitty.facesRight ? '26%' : '1%';
       $('.er-kit-body .k-body', c).appendChild(h);
     }
+    // 🎆 NEW YEAR: in New Year mode the helper wears the gold party hat
+    // instead of the beanie — same .k-body anchoring and left offsets as the
+    // wandering cat's party hat (see kitty.js).
+    if (document.body.classList.contains('season-newyear') && Kitty.PARTYHAT) {
+      const h = document.createElement('span');
+      h.className = 'er-kit-partyhat'; h.innerHTML = Kitty.PARTYHAT;
+      h.style.left = Kitty.facesRight ? '26%' : '1%';
+      $('.er-kit-body .k-body', c).appendChild(h);
+    }
     root.appendChild(c);
     const body = $('.er-kit-body', c), bub = $('.er-kit-bub', c);
     let x = 40, y = 0, run = 0, bubT;

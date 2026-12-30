@@ -28,6 +28,15 @@ const Kitty = {
   // Matt's smartboard photos — the beanie is a DOME: its mass sits ABOVE the
   // band, on top of the head, and only the snug band touches the crown line.
   BEANIE: `<svg viewBox="0 0 64 44"><circle cx="32" cy="6" r="6.5" fill="#f4f8fb"/><circle cx="29.5" cy="4" r="2.2" fill="#ffffff"/><path d="M9 33 C9 17 20 8 32 8 C44 8 55 17 55 33 Z" fill="#2e7ea6"/><path d="M20 13 L19 31 M32 10 L32 31 M44 13 L45 31" stroke="#256a8c" stroke-width="2.4" opacity=".55" stroke-linecap="round"/><rect x="5" y="31" width="54" height="9.5" rx="4.75" fill="#256a8c"/><path d="M13 33.5 L13 38 M21 33.5 L21 38 M29 33.5 L29 38 M37 33.5 L37 38 M45 33.5 L45 38 M52 33.5 L52 38" stroke="#1d5673" stroke-width="2" stroke-linecap="round"/></svg>`,
+  // 🎆 NEW YEAR PARTY HAT: a gold cone hat with a violet sash + band, a pale
+  // star and a gold pom-pom (inline SVG), worn in New Year mode only — by
+  // this cat in his ground scenes, and by the Escape Room helper cat
+  // (escape.js). Added Dec 28, 2026 with the New Year theme. Same seating
+  // discipline as the beanie (see the .k-partyhat note in styles.css): the
+  // cone's mass sits ABOVE the crown and only the band touches the crown
+  // line, so there is no band across the face to read as a visor. Paper and
+  // sparkle only — the New Year vocabulary has no drinks in it, ever.
+  PARTYHAT: `<svg viewBox="0 0 64 56"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f2a81d"/></linearGradient></defs><circle cx="32" cy="6" r="6" fill="#ffd23f"/><circle cx="30" cy="4" r="2" fill="#fff3c4"/><path d="M13 44 Q20 22 32 9 Q44 22 51 44 Z" fill="url(#phg)"/><path d="M19.5 33 Q32 27.5 44.5 33 L47 39.5 Q32 34 17 39.5 Z" fill="#7c5cd6" opacity=".92"/><path d="M32 15.5 L33.7 19.8 L38.2 20 L34.9 22.9 L36 27.3 L32 24.9 L28 27.3 L29.1 22.9 L25.8 20 L30.3 19.8 Z" fill="#fff3c4"/><rect x="9" y="42" width="46" height="9.5" rx="4.75" fill="#7c5cd6"/><circle cx="18" cy="46.75" r="1.8" fill="#ffd23f"/><circle cx="32" cy="46.75" r="1.8" fill="#ffd23f"/><circle cx="46" cy="46.75" r="1.8" fill="#ffd23f"/></svg>`,
   set(on) { on ? this.start() : this.stop(); },
   // phones (small screens) get no wandering cat; the smartboard and computers keep him
   phone() { return matchMedia('(max-width: 760px), (max-height: 500px)').matches; },
@@ -95,6 +104,15 @@ const Kitty = {
     if (document.body.classList.contains('season-winter')) {
       const h = document.createElement('span');
       h.className = 'k-beanie'; h.innerHTML = this.BEANIE;
+      h.style.left = this.facesRight ? '30%' : '2%';
+      cat.querySelector('.k-body').appendChild(h);
+    }
+    // 🎆 NEW YEAR: in New Year mode he wears the gold party hat instead of
+    // the beanie — same .k-body anchoring, same left offsets, same seating
+    // discipline (cone mass above the crown, band at the crown line).
+    if (document.body.classList.contains('season-newyear')) {
+      const h = document.createElement('span');
+      h.className = 'k-partyhat'; h.innerHTML = this.PARTYHAT;
       h.style.left = this.facesRight ? '30%' : '2%';
       cat.querySelector('.k-body').appendChild(h);
     }

@@ -66,7 +66,7 @@ App.screens.hotseatSetup = (el, opts = {}) => {
       <h1>🪑 Hot Seat</h1>
       ${d.trivia.length >= 10 ? `
       <div class="panel">
-        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines (six when the whole group plays), and you can <b>walk away</b> with what you've won at any time.</p>
+        <p style="font-size:20px;margin:0 0 14px">Climb the ladder one question at a time — each is worth more than the last. Pass a <b>🛡 milestone</b> and you keep that amount. Four lifelines, and you can <b>walk away</b> with what you've won at any time.</p>
         <label class="field"><span>Questions from</span><select class="input" id="hSrc">
           <option value="all" ${src === 'all' ? 'selected' : ''}>${esc(sources[0].label)}</option>
           ${Archive.options(hsList.map(o => ({ value: o.id, name: o.name, label: o.label, selected: o.id === src })))}</select></label>
@@ -102,17 +102,25 @@ App.screens.hotseatPlay = (el, opts) => {
   const who = teams.find(t => t.id === opts.who);
   App.inGame = !!who;
   if (who) Scores.setActive(who.id);
-  // Whole group (or no teams): Ask the Group / Phone a Peer don't fit a room that shouts answers
+  // Whole group (or no teams): Ask the Group doesn't fit a room that shouts answers
   // together, so the group gets Switch the Question, Silent Vote and Quiet Voice instead.
   // Group play or a single team (Matt, Dec 22, 2026): there is nobody else to ask, so the
-  // Ask the Group slot becomes a SECOND Google It — two independent look-ups. The line-up is
-  // fixed here, at game start, from the configuration the game was started in.
+  // Ask the Group slot becomes a SECOND Google It — two independent look-ups.
+  // Whole group (Matt, Dec 29, 2026): the group line-up is two Google Its, a 50:50 and a
+  // 📞 Phone a Peer (60 seconds) — "Let's try those lifelines."
+  // Trimmed the same day (Matt, on the options widget: "Trim group Hot Seat to just the
+  // four"): the whole-group line-up is now EXACTLY those four. 🔄 Switch the Question,
+  // 🤫 Silent Vote and 🎤 Quiet Voice are out of the group line-up — their buttons are no
+  // longer rendered and their entries are gone from LIFE below, but their implementations
+  // stay in this file (wired only if a button ever renders again), so the trim is
+  // restorable. The line-up is fixed here, at game start, from the configuration
+  // the game was started in.
   const solo = !who || teams.length <= 1;
   const LIFE = who
     ? (solo
       ? [['hFifty', 'fifty'], ['hGoogle2', 'google2'], ['hPhone', 'phone'], ['hGoogle', 'google']]
       : [['hFifty', 'fifty'], ['hAsk', 'ask'], ['hPhone', 'phone'], ['hGoogle', 'google']])
-    : [['hFifty', 'fifty'], ['hGoogle', 'google'], ['hGoogle2', 'google2'], ['hSwitch', 'swap'], ['hSilent', 'silent'], ['hQuiet', 'quiet']];
+    : [['hFifty', 'fifty'], ['hGoogle', 'google'], ['hGoogle2', 'google2'], ['hPhone', 'phone']];
   let qi = 0, q, answers, pick = null, phase, used = { fifty: false, ask: false, phone: false, google: false, google2: false, swap: false, silent: false, quiet: false }, hidden = new Set(), timerId, left, paused = false, sT;
   const L = ['A', 'B', 'C', 'D'];
   const won = () => qi > 0 ? ladder[qi - 1] : 0;
@@ -133,11 +141,11 @@ App.screens.hotseatPlay = (el, opts) => {
             <button class="hs-life" id="hFifty" title="50:50 — remove two wrong answers">50:50</button>
             ${who && !solo ? `<button class="hs-life" id="hAsk" title="Ask the Group — everyone votes">👥</button>` : ''}
             ${solo ? `<button class="hs-life" id="hGoogle2" title="Google It — 30 seconds to look it up">🔍</button>` : ''}
-            ${who ? `<button class="hs-life" id="hPhone" title="Phone a Peer — 60 seconds with one person">📞</button>` : ''}
+            <button class="hs-life" id="hPhone" title="Phone a Peer — 60 seconds with one person">📞</button>
             <button class="hs-life" id="hGoogle" title="Google It — 30 seconds to look it up">🔍</button>
-            ${who ? '' : `<button class="hs-life" id="hSwitch" title="Switch the Question — swap it for a new one worth the same">🔄</button>
-            <button class="hs-life" id="hSilent" title="Silent Vote — everyone holds up 1–4 fingers at once">🤫</button>
-            <button class="hs-life" id="hQuiet" title="Quiet Voice — someone who hasn't answered yet makes the call">🎤</button>`}
+            <!-- Trimmed Dec 29, 2026: the three extra whole-group lifeline buttons
+                 (🔄 / 🤫 / 🎤) are no longer rendered — Matt: "just the four". Their
+                 handlers further down stay in the file, guarded on the button existing. -->
           </div>
           <div class="hs-for" id="hFor"></div>
           <div class="spacer"></div>
@@ -301,10 +309,14 @@ App.screens.hotseatPlay = (el, opts) => {
     draw();
   };
   if (who && !solo) $('#hAsk', el).onclick = poll('ask', '👥 Ask the Group', 'Show of hands — tap a bar to count each vote.', '👥 The group says');
-  if (!who) $('#hSilent', el).onclick = poll('silent', '🤫 Silent Vote',
+  // 🔄 Switch the Question, 🤫 Silent Vote and 🎤 Quiet Voice were trimmed from the
+  // whole-group line-up on Dec 29, 2026 (Matt: "Trim group Hot Seat to just the four").
+  // Their implementations stay below, wired only if their button is ever rendered
+  // again — restoring one is just its render line + its LIFE entry.
+  if (!who && $('#hSilent', el)) $('#hSilent', el).onclick = poll('silent', '🤫 Silent Vote',
     'No talking! On the count of three, everyone holds up fingers at once: <b>1 = A · 2 = B · 3 = C · 4 = D</b>. Tap a bar to count each vote.', '🤫 The silent vote');
   // Quiet Voice: someone who hasn't answered yet gets 20 seconds to make the call
-  if (!who) $('#hQuiet', el).onclick = () => {
+  if (!who && $('#hQuiet', el)) $('#hQuiet', el).onclick = () => {
     if (used.quiet || phase !== 'ask') return;
     used.quiet = true; lifelines(); Sfx.ding();
     const over = $('#hOver', el); over.hidden = false;
@@ -318,7 +330,7 @@ App.screens.hotseatPlay = (el, opts) => {
     qT = setInterval(() => { t = Math.max(0, t - 0.1); RingClock.set($('#hQuietClock', over), t, 20, false); if (t <= 0) { clearInterval(qT); Sfx.buzz(); setTimeout(end, 900); } }, 100);
   };
   // Switch the Question: a fresh question worth the same amount (same set and level when possible)
-  if (!who) $('#hSwitch', el).onclick = () => {
+  if (!who && $('#hSwitch', el)) $('#hSwitch', el).onclick = () => {
     if (used.swap || phase !== 'ask') return;
     const taken = new Set(opts.qs.map(x => x.id)), T = App.data.trivia.filter(x => !taken.has(x.id));
     const sets = q.sets || [], same = x => (x.sets || []).some(n => sets.includes(n));
@@ -329,7 +341,7 @@ App.screens.hotseatPlay = (el, opts) => {
     ask();
     msg('🔄 Switched! Here\'s a new question for the same amount.');
   };
-  if (who) $('#hPhone', el).onclick = () => {
+  $('#hPhone', el).onclick = () => {
     if (used.phone || phase !== 'ask') return;
     used.phone = true; lifelines(); Sfx.ding();
     const over = $('#hOver', el); over.hidden = false;
