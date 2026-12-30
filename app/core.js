@@ -1,4 +1,4 @@
-const APP_VERSION = '20261229-1955'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20261230-1023'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -928,7 +928,7 @@ App.screens.settings = (el) => {
         <label class="field"><span>🐈 Wandering cat</span>${sel('sKitty', [[1, 'On'], [0, 'Off']], s.kitty !== false ? 1 : 0)}</label>
         <label class="field"><span>✨ Animations</span>${sel('sMotion', [['auto', 'Automatic'], ['full', 'Full — bounces & celebrations'], ['calm', 'Calm — gentle fades only']], s.motion || 'auto')}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
-        <label class="field"><span>❄️ Seasonal theme</span>${sel('sSeason', [['auto', '✨ Auto — Winter'], ['winter', '❄️ Winter'], ['newyear', '🎆 New Year'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
+        <label class="field"><span>❄️ Seasonal theme</span>${sel('sSeason', [['auto', typeof Season !== 'undefined' && Season.autoLabel ? Season.autoLabel() : '✨ Auto — Winter'], ['winter', '❄️ Winter'], ['newyear', '🎆 New Year'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
       <div class="panel"><h3>🔁 Question cycles</h3>

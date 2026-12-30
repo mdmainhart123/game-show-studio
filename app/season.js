@@ -6,7 +6,8 @@
 // season-cats), and this file changes nothing else. The mode is Matt's in-room
 // failsafe switch: Settings → Every game → ❄️ Seasonal theme, or the ❄ header
 // button (tap to cycle).
-// Persisted in localStorage key 'gss-season'. Auto = Winter.
+// Persisted in localStorage key 'gss-season'. Auto = 🎆 New Year through
+// Jan 2, 2027, then Winter (Dec 30, 2026 — see resolved()).
 // (Dec 26, 2026: the Christmas layer — the old 'xmas' mode, its red/green
 // dressing and its Dec 26 cutoff — was removed at Matt's direction. A stored
 // 'xmas' preference now reads as Winter; see pref().)
@@ -28,17 +29,22 @@ const Season = {
     try { const v = localStorage.getItem(this.KEY); if (v === 'xmas') return 'winter'; return this.MODES.includes(v) ? v : 'auto'; } catch (e) { return 'auto'; }
   },
   // what the preference means right now: 'winter' | 'newyear' | 'cats' | 'off'
+  // what Auto means right now, whoever is asking: 🎆 New Year for visits
+  // through Jan 2, 2027 (visitor-local), then ❄️ Winter (Dec 30, 2026, Matt)
+  autoResolved() { return new Date() < new Date(2027, 0, 3) ? 'newyear' : 'winter'; },
   resolved() {
     const p = this.pref();
-    return p === 'auto' ? 'winter' : p;
+    return p === 'auto' ? this.autoResolved() : p;
   },
+  // the Settings picker's Auto entry, naming what Auto resolves to right now
+  autoLabel() { return `✨ Auto — ${this.LABEL[this.autoResolved()]}`; },
   set(mode, silent) {
     if (!this.MODES.includes(mode)) return;
     try { localStorage.setItem(this.KEY, mode); } catch (e) {}
     this.apply(true);
     if (!silent && typeof toast === 'function') {
       toast(mode === 'auto'
-        ? `❄️ Seasonal theme: Auto — showing ${this.LABEL[this.resolved()]}`
+        ? `${this.ICON[this.resolved()]} Seasonal theme: Auto — showing ${this.LABEL[this.resolved()]}`
         : `${this.ICON[mode]} Seasonal theme: ${this.LABEL[mode]}`);
     }
   },
@@ -68,7 +74,7 @@ const Season = {
     // header button face follows the mode
     const btn = document.getElementById('seasonBtn');
     if (btn) {
-      btn.textContent = this.ICON[this.pref()];
+      btn.textContent = this.ICON[this.pref() === 'auto' ? this.resolved() : this.pref()];
       btn.title = `Seasonal theme: ${this.LABEL[this.pref()]} — tap to change`;
       btn.classList.toggle('off', this.pref() === 'off');
     }
