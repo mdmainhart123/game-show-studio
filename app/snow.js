@@ -51,11 +51,9 @@ const Snow = {
     cv.id = 'snowLayer'; cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv);
     const ctx = cv.getContext('2d');
-    const fit = () => { const r = devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
-    fit(); this.onResize = fit; addEventListener('resize', fit);
     this.soft = this.boost;
     if (this.soft) this.makeSprites();
-    const n = Math.round(this.soft
+    const countFor = () => Math.round(this.soft
       ? Math.min(88, innerWidth * innerHeight / 13500)   // ❄️ soft snow: ≈85 flakes at 1586×721 (Dec 26 prevalence round 2)
       : Math.min(90, innerWidth * innerHeight / 16000)); // original Falling-snow count, untouched
     const mk = (y) => {
@@ -69,7 +67,30 @@ const Snow = {
         a: near ? 0.40 + Math.random() * 0.30 : 0.20 + Math.random() * 0.15,
         sp: near ? (r < 3.4 ? 1 : 2) : (r < 1.5 ? 0 : 1) };
     };
-    this.flakes = Array.from({ length: n }, () => mk());
+    // 📐 fit sizes the canvas — and, since Jan 1, 2027, keeps the SKY matched
+    // to the window too (the same fix confetti.js got the same day). The
+    // flakes are scattered from innerWidth/innerHeight and the count comes
+    // from the window's area, so after a resize that followed start() (the
+    // ⛶ fullscreen button, maximising the window, a resolution change) the
+    // snow used to keep falling at the OLD, smaller count — the spread
+    // self-healed as flakes recycled, but the density never recovered (at
+    // 1586×721 it stayed at the ~28 flakes of a 760×500 start instead of
+    // ~85). On a real size change, re-scatter the flakes across the new
+    // viewport and top the count up (or trim it down) to the new size's
+    // number. Flake look, depth layers, speeds and the Calm gate unchanged.
+    const fit = () => {
+      const r = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+      const changed = cv.width !== Math.floor(W * r) || cv.height !== Math.floor(H * r);
+      cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      if (changed && this.flakes && this.flakes.length) {
+        const n = countFor();
+        while (this.flakes.length < n) this.flakes.push(mk());
+        if (this.flakes.length > n) this.flakes.length = n;
+        for (const f of this.flakes) { f.x = Math.random() * W; f.y = Math.random() * H; }
+      }
+    };
+    fit(); this.onResize = fit; addEventListener('resize', fit);
+    this.flakes = Array.from({ length: countFor() }, () => mk());
     // ❄️ soft-snow readability falloff: full strength at the top and side edges,
     // floor .60 over the centre of the play area where the game lives
     // (Dec 26, 2026: floor raised .25 → .45 in the first prevalence bump, then
