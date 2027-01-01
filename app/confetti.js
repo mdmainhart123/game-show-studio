@@ -24,10 +24,7 @@ const Confetti = {
     cv.id = 'confettiLayer'; cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv);
     const ctx = cv.getContext('2d');
-    const fit = () => { const r = devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
-    fit(); this.onResize = fit; addEventListener('resize', fit);
     const COLORS = ['#ffd23f', '#f2b138', '#ffe9a8', '#e8ecf4', '#c9d2e0', '#a78bfa', '#7c5cd6'];
-    const n = Math.round(Math.min(88, innerWidth * innerHeight / 13500)); // 🎆 ≈85 pieces at 1586×721 (same cap as snow boost round 2)
     const mk = (y) => ({
       x: Math.random() * innerWidth, y: y ?? Math.random() * innerHeight,
       w: 5 + Math.random() * 4, h: 8 + Math.random() * 6,
@@ -38,7 +35,27 @@ const Confetti = {
       c: COLORS[Math.floor(Math.random() * COLORS.length)],
       a: 0.75 + Math.random() * 0.25,
     });
-    this.pieces = Array.from({ length: n }, () => mk());
+    // 📐 fit sizes the canvas — and, since Dec 31, 2026, keeps the SKY matched
+    // to the window too. The pieces are scattered from innerWidth/innerHeight
+    // and the count comes from the window's area, so after a resize that
+    // followed start() (the ⛶ fullscreen button, maximising the window, a
+    // resolution change) the confetti used to keep falling inside the OLD
+    // window's box at the OLD, smaller count — Matt's "confetti moved to that
+    // box" glitch. On a real size change, re-scatter the pieces across the new
+    // viewport and top the count up (or trim it down) to the new size's number.
+    const fit = () => {
+      const r = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+      const changed = cv.width !== Math.floor(W * r) || cv.height !== Math.floor(H * r);
+      cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      if (changed && this.pieces && this.pieces.length) {
+        const n = Math.round(Math.min(88, W * H / 13500)); // 🎆 ≈85 pieces at 1586×721 (same cap as snow boost round 2)
+        while (this.pieces.length < n) this.pieces.push(mk());
+        if (this.pieces.length > n) this.pieces.length = n;
+        for (const p of this.pieces) { p.x = Math.random() * W; p.y = Math.random() * H; }
+      }
+    };
+    fit(); this.onResize = fit; addEventListener('resize', fit);
+    this.pieces = Array.from({ length: Math.round(Math.min(88, innerWidth * innerHeight / 13500)) }, () => mk());
     let last = performance.now();
     const tick = (t) => {
       const dt = Math.min(3, (t - last) / 16.7); last = t;
