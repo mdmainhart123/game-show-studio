@@ -1,4 +1,4 @@
-const APP_VERSION = '20270101-1505'; // shown at the bottom of the ☰ Menu
+const APP_VERSION = '20270101-2330'; // shown at the bottom of the ☰ Menu
 // Core: storage, teams, screens, scoreboard, modals, sound, confetti.
 const TEAM_COLORS = ['#ff3d8b', '#2f7bff', '#f5a300', '#1fb866', '#9b5bff', '#ff7a1f', '#0fb5c9', '#e0303f', '#72b51c', '#c0399f'];
 const MAX_TEAMS = TEAM_COLORS.length;
@@ -63,9 +63,11 @@ const App = {
     this.paintSound();
     this.applyMotion();
     try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => this.applyMotion()); } catch (e) {}
-    if (this.data.settings.snow) Snow.set(true);
-    if (this.data.settings.kitty !== false) Kitty.set(true);   // 🐈 CAT
-    if (typeof Season !== 'undefined') Season.init();   // ❄️ SEASON: seasonal theme layer (inert when Off)
+    // Decorative layers are isolated: if one ever throws during init, the app
+    // (and deep-link routing below) must still land — never a dead page.
+    try { if (this.data.settings.snow) Snow.set(true); } catch (e) {}
+    try { if (this.data.settings.kitty !== false) Kitty.set(true); } catch (e) {}   // 🐈 CAT
+    try { if (typeof Season !== 'undefined') Season.init(); } catch (e) {}   // ❄️ SEASON: seasonal theme layer (inert when Off)
     $('#menuBtn').onclick = () => { if (!(typeof Demo !== 'undefined' && Demo.running)) Menu.open(); };
     document.addEventListener('keydown', e => {
       if (e.key === 'F11') { e.preventDefault(); this.toggleFullscreen(); }
@@ -77,7 +79,22 @@ const App = {
         if (e.key === 'ArrowRight' && this.nav.nextOn) { e.preventDefault(); this.nav.next(); }
       }
     });
-    this.show('home');
+    // 🔗 A deep link must also land when its hash arrives AFTER load: an
+    // already-open page (in-app browser reuse, a restored tab snapshot) takes
+    // a fragment-only change as a same-document hashchange with NO reload, so
+    // load-time routing alone never fires (Matt's iPhone, Jan 1, 2027: the
+    // Lubbock link landed on Home in both the in-app browser and Safari).
+    // Listen for the hash, for a back/forward-cache restore (pageshow), and
+    // re-check once shortly after load in case a webview applies the
+    // fragment a beat late. The app itself never sets location.hash, so
+    // these only ever fire for a real inbound link.
+    if (!this._dlWired) {
+      this._dlWired = true;
+      window.addEventListener('hashchange', () => { try { this.routeDeepLink(false); } catch (e) {} });
+      window.addEventListener('pageshow', e => { if (e.persisted) { try { this.routeDeepLink(false); } catch (e2) {} } });
+      setTimeout(() => { try { this.routeDeepLink(false); } catch (e) {} }, 800);
+    }
+    if (!this.openDeepLink()) this.show('home'); // 🔗 a deep link (see openDeepLink) lands in its game instead
     if (added.length && !fresh) { // first-time visitors just get everything, no pop-up
       Modal.open({
         title: '🎉 New questions added!',
@@ -284,6 +301,62 @@ const App = {
     b.textContent = `🌟 You're up, ${name}!`;
     document.body.appendChild(b);
     setTimeout(() => b.remove(), 1800);
+  },
+
+  // 🔗 Deep links (Jan 1, 2027, sandbox): a link can open the Studio straight into one game —
+  // e.g. …/#myth-or-fact, or …/#myth-or-fact/lubbock to preset a Myth or Fact? topic. The hash
+  // is read at load AND whenever it changes afterwards (see the hashchange /
+  // pageshow wiring in start()): a known slug replaces the usual Home landing with that game's entry
+  // screen, as a fresh start (no saved in-progress game is resumed; other games' saved state is
+  // untouched). No hash or an unknown hash → Home, exactly as before. Navigation after landing
+  // is the ordinary app navigation. Slug → entry screen:
+  //   trivia → Trivia Blitz · quiz-board → Quiz Board · hot-seat → Hot Seat ·
+  //   myth-or-fact → Myth or Fact? · two-truths → Two Truths & a Lie · spin-solve → Spin & Solve ·
+  //   word-guess → Word Guess · crossword → Crossword · match-it → Match It · draw-it → Draw It ·
+  //   say-it → Say It, Don't Say It · charades → Charades · would-you-rather → Would You Rather? ·
+  //   escape-room → Escape Room · play-together → Play Together · prompt-studio → Prompt Studio ·
+  //   check-in → Check-In Wheel · gratitude-jar → Gratitude Jar · timer → Timer ·
+  //   whiteboard → Whiteboard · home → Home
+  openDeepLink() { return this.routeDeepLink(true); },
+
+  // Route from the CURRENT hash. The load-time call passes true (its caller
+  // falls back to Home on a false). Later calls (hashchange / pageshow /
+  // delayed re-check) pass false: an empty or unknown hash then means
+  // "nothing to do" — never yank a session back Home — and a hash that
+  // already landed is not routed twice.
+  routeDeepLink(atLoad) {
+    const LINKS = {
+      'trivia': 'triviaSetup', 'quiz-board': 'boardSetup', 'hot-seat': 'hotseatSetup',
+      'myth-or-fact': 'mythSetup', 'two-truths': 'ttSetup', 'spin-solve': 'wheelSetup',
+      'word-guess': 'wordsSetup', 'crossword': 'crossSetup', 'match-it': 'matchSetup',
+      'draw-it': 'drawSetup', 'say-it': 'sayitSetup', 'charades': 'charadesSetup',
+      'would-you-rather': 'wyrSetup', 'escape-room': 'escapeSetup', 'play-together': 'playTogether',
+      'prompt-studio': 'prompts', 'check-in': 'checkin', 'gratitude-jar': 'gratjar',
+      'timer': 'timer', 'whiteboard': 'whiteboard', 'home': 'home',
+    };
+    let parts = [];
+    try { parts = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).split('/').map(x => x.trim().toLowerCase()).filter(Boolean); } catch (e) { return false; }
+    const screen = LINKS[parts[0]];
+    if (!screen || !this.screens[screen]) return false;
+    const key = parts.join('/');
+    if (!atLoad && this._dlHash === key) return true;   // this exact link already landed
+    if (parts[0] === 'myth-or-fact' && parts[1]) {
+      // Preset segment: the start of the topic's slug ("lubbock" for "Lubbock, Texas", slug
+      // "lubbock-texas") or the full slug. Selects the topic, sets the count to the whole deck,
+      // and resets that topic's no-repeat cycle — the linked deck starts fresh and complete.
+      const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const cats = [...new Set((window.GS_ACTIVITIES?.myths || []).map(m => m.cat))];
+      const cat = cats.find(c => slugify(c) === parts[1]) || cats.find(c => slugify(c).startsWith(parts[1] + '-'));
+      if (cat) {
+        this.data.settings.mfCat = cat;
+        this.data.settings.mfN = 0; // 0 = "All of them" in the setup picker
+        this.save();
+        Cycles.reset('mythfact', cat);
+      }
+    }
+    this._dlHash = key;
+    this.show(screen);
+    return true;
   },
 
   show(name, ...args) {
@@ -784,6 +857,7 @@ const HOME_GROUPS = [
   ] },
 ];
 const HOME_ACTS = [
+  ['playTogether', '🌐', 'Play Together (beta)', 'Friends join on their phones'],
   ['prompts', '✍️', 'Prompt Studio', 'Letter &amp; journal prompts'],
   ['checkin', '💬', 'Check-In Wheel', 'Spin to open group'],
   ['gratjar', '🫙', 'Gratitude Jar', 'Pull a slip &amp; share'],
@@ -928,7 +1002,7 @@ App.screens.settings = (el) => {
         <label class="field"><span>🐈 Wandering cat</span>${sel('sKitty', [[1, 'On'], [0, 'Off']], s.kitty !== false ? 1 : 0)}</label>
         <label class="field"><span>✨ Animations</span>${sel('sMotion', [['auto', 'Automatic'], ['full', 'Full — bounces & celebrations'], ['calm', 'Calm — gentle fades only']], s.motion || 'auto')}</label>
         <label class="field"><span>❄️ Falling snow</span>${sel('sSnow', [[1, 'On'], [0, 'Off']], s.snow ? 1 : 0)}</label>
-        <label class="field"><span>❄️ Seasonal theme</span>${sel('sSeason', [['auto', typeof Season !== 'undefined' && Season.autoLabel ? Season.autoLabel() : '✨ Auto — Winter'], ['winter', '❄️ Winter'], ['newyear', '🎆 New Year'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
+        <label class="field"><span>❄️ Seasonal theme</span>${sel('sSeason', [['auto', typeof Season !== 'undefined' && Season.autoLabel ? Season.autoLabel() : '✨ Auto — 🥳 Party Time'], ['winter', '❄️ Winter'], ['newyear', '🥳 Party Time'], ['cats', '🐾 Cozy Cats'], ['off', 'Off']], typeof Season !== 'undefined' ? Season.pref() : 'auto')}</label>
         <label class="field"><span>Look</span>${sel('sTheme', [['classic', '🎩 Classic — navy & gold'], ['playful', '🎈 Playful — the original bright look']], App.look)}</label>
       </div>
       <div class="panel"><h3>🔁 Question cycles</h3>

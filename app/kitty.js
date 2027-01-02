@@ -210,7 +210,7 @@ const Kitty = {
       } else if (scene === 'nap') {
         await go(corner, 100); if (!alive()) return;
         await pose('sit', 1200); if (!alive()) return;
-        cat.className = 'kitty nap' + cls;
+        cat.className = 'kitty nap';
         for (let i = 0; i < 6 && alive(); i++) { const z = prop('k-z', 'z', corner + 30 + Math.random() * 16); setTimeout(() => z.remove(), 2600); await sleep(1300); }
         if (!alive()) return;
         await pose('stretch', 1300); if (!alive()) return;

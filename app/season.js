@@ -1,13 +1,13 @@
 // ❄️ SEASONAL THEMES — an additive layer on top of the Classic / Playful looks.
-// Modes: Auto · Winter · New Year · Cozy Cats · Off.
+// Modes: Auto · Winter · Party Time · Cozy Cats · Off.
 // OFF BY DEFAULT in spirit: with the mode Off (or this file removed), the app is
 // exactly the app of Dec 21, 2026 — every seasonal style in styles.css is keyed
 // off the body classes this file sets (season-winter / season-newyear /
 // season-cats), and this file changes nothing else. The mode is Matt's in-room
 // failsafe switch: Settings → Every game → ❄️ Seasonal theme, or the ❄ header
 // button (tap to cycle).
-// Persisted in localStorage key 'gss-season'. Auto = 🎆 New Year through
-// Jan 2, 2027, then Winter (Dec 30, 2026 — see resolved()).
+// Persisted in localStorage key 'gss-season'. Auto = 🥳 Party Time at every
+// date (Jan 1, 2027 — see autoResolved()).
 // (Dec 26, 2026: the Christmas layer — the old 'xmas' mode, its red/green
 // dressing and its Dec 26 cutoff — was removed at Matt's direction. A stored
 // 'xmas' preference now reads as Winter; see pref().)
@@ -16,11 +16,16 @@
 // New Year = midnight-navy + gold dressing, falling confetti (confetti.js —
 // snow never falls in this mode), a sparkle band on the home cards instead of
 // snow caps, and a gold party hat on the cats instead of the beanie.)
+// (Jan 1, 2027: Matt renamed the mode 🥳 Party Time and held the season flip —
+// the look is a party, not a holiday. The internal id stays 'newyear' so every
+// stored preference keeps working; only the label, icon and banner changed.
+// Auto, which was going to hand over to Winter on Jan 3, 2027, now resolves to
+// Party Time at all dates until Matt says otherwise.)
 const Season = {
   KEY: 'gss-season',
   MODES: ['auto', 'winter', 'newyear', 'cats', 'off'],
-  LABEL: { auto: '✨ Auto (seasonal)', winter: '❄️ Winter', newyear: '🎆 New Year', cats: '🐾 Cozy Cats', off: 'Off' },
-  ICON: { auto: '❄️', winter: '❄️', newyear: '🎆', cats: '🐾', off: '❄️' },
+  LABEL: { auto: '✨ Auto (seasonal)', winter: '❄️ Winter', newyear: '🥳 Party Time', cats: '🐾 Cozy Cats', off: 'Off' },
+  ICON: { auto: '❄️', winter: '❄️', newyear: '🥳', cats: '🐾', off: '❄️' },
   _resolved: null, _wired: false,
 
   // the saved preference ('auto' unless Matt picked something). A stored
@@ -29,9 +34,10 @@ const Season = {
     try { const v = localStorage.getItem(this.KEY); if (v === 'xmas') return 'winter'; return this.MODES.includes(v) ? v : 'auto'; } catch (e) { return 'auto'; }
   },
   // what the preference means right now: 'winter' | 'newyear' | 'cats' | 'off'
-  // what Auto means right now, whoever is asking: 🎆 New Year for visits
-  // through Jan 2, 2027 (visitor-local), then ❄️ Winter (Dec 30, 2026, Matt)
-  autoResolved() { return new Date() < new Date(2027, 0, 3) ? 'newyear' : 'winter'; },
+  // what Auto means right now, whoever is asking: 🥳 Party Time at every
+  // date. (Was: New Year through Jan 2, 2027, then Winter — Matt held the
+  // flip and renamed the mode on Jan 1, 2027.)
+  autoResolved() { return 'newyear'; },
   resolved() {
     const p = this.pref();
     return p === 'auto' ? this.autoResolved() : p;
@@ -62,14 +68,14 @@ const Season = {
     b.dataset.season = r;
     // ❄️ snow: Winter gets the richer seasonal snowfall; Cozy Cats / Off
     // hand the snow layer back to Matt's own Falling snow setting.
-    // 🎆 New Year is the exception: snow NEVER falls in that mode (confetti
+    // 🥳 Party Time is the exception: snow NEVER falls in that mode (confetti
     // takes the sky instead), whatever the Falling snow setting says.
     if (typeof Snow !== 'undefined') {
       if (r === 'winter') { Snow.boost = true; Snow.set(true); }
       else if (r === 'newyear') { Snow.boost = false; Snow.set(false); }
       else { Snow.boost = false; Snow.set(!!(typeof App !== 'undefined' && App.data && App.data.settings.snow)); }
     }
-    // 🎆 confetti: New Year mode only — it never falls in any other mode.
+    // 🥳 confetti: Party Time mode only — it never falls in any other mode.
     if (typeof Confetti !== 'undefined') Confetti.set(r === 'newyear');
     // header button face follows the mode
     const btn = document.getElementById('seasonBtn');

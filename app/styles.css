@@ -690,6 +690,13 @@ button, .btn, [role="button"], summary,
   .fs-btn { width: 38px; height: 38px; font-size: 18px; }
   .menu-btn { padding: 7px 12px; font-size: 18px; }
   .menu-btn .mlabel { display: none; }
+  /* 📱 header fit (Jan 1, 2027): at 390px the full brand row pushed ⛶/☰ off
+     the right edge — the BETA pill gives up its width and the header
+     buttons take the smaller phone size, so every control stays on screen */
+  .brand .beta-badge { display: none; }
+  .brand .icon-btn { width: 38px; height: 38px; }
+  .nav-btns { gap: 4px; margin-left: 0; }
+  .nav-btn, .snd-btn { width: 38px; height: 38px; font-size: 17px; }
   .turn-pill, .turn-pill.sm { font-size: 13px; padding: 5px 10px; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
   #screen { padding: 12px; }
   .btn { font-size: 16px; padding: 10px 16px; }
@@ -821,6 +828,14 @@ button, .btn, [role="button"], summary,
   /* demo strip */
   .demo-strip { height: auto; flex-wrap: wrap; padding: 6px 10px; gap: 6px; }
   .demo-caption { order: 3; flex-basis: 100%; font-size: 14px; }
+}
+
+/* ---------- Very narrow portrait phones: the wordmark steps aside ---------- */
+@media (max-width: 480px) and (min-height: 501px) {
+  /* 📱 header fit, part 2 (Jan 1, 2027): under ~480px the "Game Show Studio"
+     wordmark text itself is what crowds the controls out — the logo and the
+     season button stay as the brand (still the Home tap target) */
+  .brand > span:not(.beta-badge) { display: none; }
 }
 
 /* ---------- Landscape phones (short) ---------- */
@@ -2027,6 +2042,33 @@ body.theme-classic .act-card { background: linear-gradient(180deg, var(--navy-2)
 .mf-btn.fact { background: linear-gradient(145deg, #4fe3a0, #1a9e63); }
 body.theme-classic .mf-btn { box-shadow: none; border-radius: 12px; }
 @media (max-width: 760px) { .mf-btn { flex: 1; padding: 14px 10px; } .mf-stamp { border-width: 4px; padding: 0 14px; } }
+/* 📱 MYTH OR FACT PHONE FIT (Jan 1, 2027 — Matt's iPhone screenshot of the
+   Lubbock deck, reveal state): the play screen overflowed a portrait phone
+   three ways at once. (1) The stamp's font-size is driven by viewport
+   HEIGHT (11vh ≈ 93px on a 390×844 phone), so "🧐 MYTH!" carried a ~550px
+   min-content width — and a flex item never shrinks below its min-content,
+   so the card frame spilled past both edges of the screen. (2) .mf was
+   height:100% with the card at flex:1 / min-height:0, so a reveal taller
+   than the screen stayed locked in a screen-height box and its centred
+   content spilled out of the card — up under the header, and down over the
+   Next button (the button never floated; the why-text was painting over
+   its row). Fixes, portrait phones only, following the Kindness
+   containment pattern: .mf becomes min-height:100% so it GROWS and #screen
+   scrolls; the card is flex:1 0 auto so it can never be shorter than its
+   content (no spill in either direction — and it still fills the screen
+   and centres when the content is short); the stamp is sized off viewport
+   WIDTH and capped to the card; the statement, why and vote buttons drop
+   a notch so a whole reveal sits closer to one screenful. Nothing here
+   matches ≥761px wide or ≤500px tall, so the smartboard is untouched. */
+@media (max-width: 760px) and (min-height: 501px) {
+  .mf { height: auto; min-height: 100%; }
+  .mf .mf-card { flex: 1 0 auto; min-width: 0; }
+  .mf .mf-card > * { min-width: 0; max-width: 100%; }
+  .mf .mf-stamp { font-size: clamp(30px, 12vw, 52px); letter-spacing: 1px; }
+  .mf .mf-s { font-size: clamp(28px, 5vh, 44px); }
+  .mf .mf-why { font-size: clamp(18px, 2.9vh, 26px); padding: 10px 16px; }
+  .mf .mf-btn { font-size: clamp(21px, 3.6vh, 32px); letter-spacing: 1px; }
+}
 
 /* ===== 🫙 Gratitude Jar ===== */
 .gj { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 70px); height: 100%; max-width: 1400px; margin: 0 auto; }
@@ -3700,9 +3742,15 @@ body.season-newyear .modal { background: linear-gradient(165deg, rgba(26,20,64,.
 body.theme-classic.season-newyear .modal { background: linear-gradient(180deg, rgba(22,17,54,.96), rgba(9,7,26,.97)); }
 body.season-newyear .menu { background: linear-gradient(180deg, rgba(18,14,48,.97), rgba(8,6,24,.98)); }
 body.season-newyear .scorebar { background: rgba(8,6,26,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-/* home: golden title glow, a small Happy New Year banner by the title, and the sparkle band on the cards */
+/* home: golden title glow, a small Party Time banner by the title, and the sparkle band on the cards */
 body.season-newyear .hm-head { position: relative; }
-body.season-newyear .hm-head::after { content: '🎆 Happy New Year!'; position: absolute; right: 5%; top: 2px; font-size: clamp(17px, 3vh, 26px); font-weight: 800; letter-spacing: .02em; color: #ffd23f; transform: rotate(-2deg); text-shadow: 0 0 14px rgba(255,210,63,.45), 0 2px 0 rgba(40,24,0,.35); }
+body.season-newyear .hm-head::after { content: '🥳 Party Time!'; position: absolute; right: 5%; top: 2px; font-size: clamp(17px, 3vh, 26px); font-weight: 800; letter-spacing: .02em; color: #ffd23f; transform: rotate(-2deg); text-shadow: 0 0 14px rgba(255,210,63,.45), 0 2px 0 rgba(40,24,0,.35); }
+/* 📱 portrait phones (Jan 1, 2027): the floated corner banner lands ON TOP of
+   "LET'S PLAY!" at phone widths — there it takes its own line above the title */
+@media (max-width: 760px) and (min-height: 501px) {
+  body.season-newyear .hm-head { display: flex; flex-direction: column; }
+  body.season-newyear .hm-head::after { position: static; order: -1; align-self: center; transform: none; font-size: 17px; margin: 0 0 2px; white-space: nowrap; }
+}
 body.season-newyear .hm-head h1 { text-shadow: 0 0 26px rgba(255,210,63,.35), 0 3px 0 rgba(24,14,0,.35); }
 body.theme-classic.season-newyear .hm-head h1 { text-shadow: 0 0 26px rgba(255,210,63,.30); }
 /* the sparkle band: our own inline-SVG four-point stars + dots in gold /
@@ -3931,3 +3979,47 @@ button:focus-visible, a:focus-visible, .btn:focus-visible, .tab:focus-visible,
 .kc-ideas-toggle.open .kc-ideas-caret { transform: rotate(180deg); }
 .kc-ideas-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 260px; }
 .kc-ideas-chips[hidden] { display: none; }
+
+/* ================================================================
+   🌐 PLAY TOGETHER (beta) — sandbox prototype (Jan 1, 2027).
+   Online Myth or Fact?: host screen + phone player screens, built on
+   remote.js. Everything is .pt- prefixed; deleting this block (plus
+   remote.js / playtogether.js and the one HOME_ACTS line) removes the
+   feature cleanly. Tap targets ≥48px; no press-and-hold controls.
+   ================================================================ */
+.pt-choice { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.pt-choice .btn { min-height: 64px; }
+.pt-center { text-align: center; }
+.pt-joinline { font-size: 19px; margin-bottom: 4px; }
+.pt-code { font-size: clamp(64px, 14vh, 120px); font-weight: 900; letter-spacing: 14px; line-height: 1.05; color: var(--yellow, #ffd23f); text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.pt-ok { font-size: 16px; opacity: .9; }
+.pt-warn { font-size: 16px; background: rgba(255, 170, 0, .16); border: 1.5px dashed rgba(255, 170, 0, .7); border-radius: 12px; padding: 8px 12px; }
+.pt-ptitle { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.pt-players { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pt-chip { background: #2f7bff; border-radius: 99px; padding: 6px 16px; font-weight: 700; font-size: 17px; color: #fff; }
+.pt-chip.away { opacity: .45; filter: grayscale(.6); }
+.pt-none { font-size: 17px; opacity: .8; margin: 4px 0; }
+.pt-codein { text-transform: uppercase; letter-spacing: 6px; font-size: 26px !important; font-weight: 800; text-align: center; }
+.pt-err { color: #ff8f8f; font-size: 17px; font-weight: 700; margin: 8px 0 0; }
+.pt-bars { display: flex; flex-direction: column; gap: 10px; margin: 10px auto 4px; max-width: 760px; width: 100%; }
+.pt-bar { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+.pt-bar-n { flex: 0 0 118px; font-weight: 800; text-align: right; }
+.pt-track { flex: 1; height: 26px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+.pt-fill { height: 100%; border-radius: 99px; transition: width .35s ease; }
+.pt-fill.fact { background: linear-gradient(90deg, #4fe3a0, #1a9e63); }
+.pt-fill.myth { background: linear-gradient(90deg, #ffa25e, #e0651f); }
+.pt-voted { text-align: center; font-size: 16px; opacity: .85; }
+.pt-results { display: flex; flex-direction: column; gap: 6px; }
+.pt-result { display: flex; align-items: center; gap: 12px; font-size: 19px; padding: 8px 14px; border-radius: 12px; background: rgba(255,255,255,.07); }
+.pt-result b { flex: 0 1 auto; }
+.pt-result span { opacity: .9; }
+.pt-result .pt-pts { margin-left: auto; font-weight: 800; }
+.pt-result.ok { background: rgba(46, 204, 113, .18); }
+.pt-scores { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 2px; }
+.pt-player .mf-btn { min-height: 76px; width: 100%; }
+.pt-vote { display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto; width: 100%; }
+.pt-host .btn:disabled, .pt-player .btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 600px) {
+  .pt-code { letter-spacing: 8px; }
+  .pt-bar-n { flex-basis: 92px; font-size: 17px; }
+}
